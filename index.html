@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacómons väg</title>
+<meta name="claude:search" content="Ett skoldagsspel där dagens lektioner är stopp på en lysande stig över flytande öar i skymning. Eleven loggar in, följer stigen med eldvarelsen Embrix och den sura isvarelsen Frostle, samlar mynt och samlarkort och handlar i en butik. Vuxna har en egen vy för schema och godkännanden. Ser ut som ett mysigt mobilspel i 3D-stil.">
+<link rel="icon" href="bilder/embrix.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday game: cosy, bright against dusk, calm enough for a school day
+   IDEA a mobile adventure map: the school day is a glowing trail across floating islands
+   PICTURE the trail itself, drawn over the painted island sky, stops as glassy tiles
+   COLOUR dusk plum/indigo glass panels, coral for "now", gold coins, mint for done
+   TYPE Fredoka for game lettering + Nunito for reading
+   LAYOUT laptop: map left, guide and day list right; phone: HUD, map, guide, list, bottom bar */
+:root{color-scheme:dark;--ink:#FFF7EE;--mut:#E3D6EE;--glass:rgba(38,26,58,.72);--glass2:rgba(58,40,84,.78);--edge:rgba(255,255,255,.16);--coral:#FF7A5C;--gold:#FFC94D;--mint:#7FE0B5;--ice:#9EE3F2;--deep:#1B1530}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;background:#2A2048 url(bilder/bakgrund.jpg) center/cover fixed;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(27,21,48,.55),rgba(27,21,48,.15) 40%,rgba(27,21,48,.6));pointer-events:none;z-index:0}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(10,6,24,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px)) 110px max(16px,env(safe-area-inset-right,0px))}
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding:8px 10px 8px 16px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.brand b{font-family:Fredoka,sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-.01em}
+.brand i{width:34px;height:34px;border-radius:50%;background:url(bilder/embrix.jpg) center/cover;box-shadow:0 0 0 2px var(--coral);flex:none}
+.coin{display:inline-flex;align-items:center;gap:7px;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.1rem;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(255,255,255,.08);font-variant-numeric:tabular-nums;white-space:nowrap}
+.coin::before{content:"";width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF0B8,#FFC94D 55%,#E09A1A);box-shadow:inset 0 -2px 0 rgba(150,80,0,.35)}
+.lvl{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:800;font-size:.9rem;white-space:nowrap}
+.lvl span{display:block;width:clamp(70px,12vw,140px);height:10px;border-radius:999px;background:rgba(0,0,0,.35);overflow:hidden}
+.lvl span i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--mint),#C7F7A0)}
+.who{border:0;background:rgba(255,255,255,.1);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem;min-height:40px}
+</style>
+<div id="app">
+<header class="hud glass" id="hud" hidden>
+  <a class="brand" href="#vag"><i></i><b>Pacómons väg</b></a>
+  <span class="coin" id="coins">0</span>
+  <span class="lvl" id="lvlBox">Nivå 4 <span><i id="lvl"></i></span></span>
+  <button class="who" id="logout" type="button">Logga ut</button>
+</header>
+
+<style>
+.login{min-height:calc(100svh - 40px);display:grid;place-items:center;padding:20px 0}
+.lcard{width:min(440px,100%);padding:28px 26px 24px;display:flex;flex-direction:column;gap:16px}
+.lcard h1{font-size:clamp(2rem,6vw,2.6rem);font-weight:700;text-align:center}
+.duo{display:flex;justify-content:center;gap:0;margin-top:-80px}
+.duo img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid var(--coral);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.duo img+img{border-color:var(--ice);margin-left:-18px;transform:translateY(10px)}
+.lead{text-align:center;color:var(--mut);font-weight:600}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;border-radius:18px;background:rgba(0,0,0,.25)}
+.roles button{border:0;border-radius:14px;min-height:48px;background:none;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.1rem;color:var(--mut)}
+.roles button[aria-pressed=true]{background:linear-gradient(#FF9A7E,var(--coral));color:#2A1020;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.95rem}
+.f input{min-height:50px;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.1);padding:0 14px;font-size:16px}
+.big{min-height:56px;border:0;border-radius:18px;background:linear-gradient(#FFD877,var(--gold));color:#3A2200;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.25rem;box-shadow:0 5px 0 #B9761A}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #B9761A}
+.small{font-size:.85rem;color:var(--mut);text-align:center}
+</style>
+<section class="login" id="v-login" hidden>
+  <form class="lcard glass" id="loginForm">
+    <div class="duo"><img src="bilder/embrix.jpg" alt="Embrix"><img src="bilder/frostle.jpg" alt="Frostle"></div>
+    <h1>Pacómons väg</h1>
+    <p class="lead">Följ stigen genom dagen, samla mynt och kort.</p>
+    <div class="roles" role="group" aria-label="Jag är">
+      <button type="button" data-role="elev" aria-pressed="true">Elev</button>
+      <button type="button" data-role="vuxen" aria-pressed="false">Vuxen</button>
+    </div>
+    <label class="f">Användarnamn<input id="user" autocomplete="username" required></label>
+    <label class="f">Lösenord<input id="pass" type="password" autocomplete="current-password" required></label>
+    <button class="big" type="submit">Logga in</button>
+    <p class="small">Förhandsversion: inloggningen är inte kopplad ännu, alla namn och lösenord fungerar.</p>
+  </form>
+</section>
+
+<style>
+.day{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.map{position:relative;min-height:620px;border-radius:28px;overflow:hidden;border:1px solid var(--edge);box-shadow:0 18px 40px rgba(10,6,24,.35)}
+.map::before{content:"";position:absolute;inset:0;background:url(bilder/bakgrund.jpg) center 60%/cover}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.mhead{position:absolute;left:16px;top:14px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;z-index:2}
+.mhead h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700;text-shadow:0 2px 12px rgba(20,10,40,.7)}
+.tag{padding:6px 12px;border-radius:999px;background:var(--glass);font-weight:800;font-size:.9rem;white-space:nowrap}
+.stop{position:absolute;z-index:2;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:22px;border:0;display:grid;place-items:center;background:linear-gradient(160deg,#FFF5EA,#F8D9C4);box-shadow:0 6px 0 rgba(90,40,60,.55),0 12px 22px rgba(0,0,0,.35),inset 0 2px 0 #fff;color:#4A2A3A;transition:transform .15s}
+.stop:hover{transform:translate(-50%,-54%)}
+.stop svg{width:38px;height:38px}
+.stop.done{background:linear-gradient(160deg,#E4FFF3,#9FE9C7)}
+.stop.now{box-shadow:0 0 0 4px var(--coral),0 0 34px 8px rgba(255,122,92,.7),0 6px 0 rgba(90,40,60,.55)}
+.stop.sel{outline:3px solid #fff;outline-offset:4px}
+.stop .ck{position:absolute;right:-8px;top:-8px;width:26px;height:26px;border-radius:50%;background:#2FB57E;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.stop .ck svg{width:16px;height:16px}
+.stop small{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:.82rem;padding:2px 9px;border-radius:999px;background:var(--glass);color:var(--ink)}
+.stop.home{background:linear-gradient(160deg,#FFE9A8,var(--gold));width:84px;height:84px}
+.now-ring{position:absolute;inset:-10px;border-radius:28px;border:2px solid var(--coral);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(.92)}to{opacity:0;transform:scale(1.25)}}
+</style>
+<section id="v-vag" hidden>
+  <div class="day">
+    <div class="map" id="map">
+      <div class="mhead"><h2 id="dayTitle">Torsdag</h2><span class="tag" id="dayCount">2 av 6 klara</span></div>
+      <svg id="trail" aria-hidden="true"></svg>
+      <div id="stops"></div>
+    </div>
+
+<style>
+.side{display:flex;flex-direction:column;gap:14px}
+.guide{padding:16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
+.guide img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--coral)}
+.bub{position:relative;background:#FFF7EE;color:#3A2333;border-radius:18px;padding:12px 14px;font-weight:700;font-size:1.02rem}
+.bub::before{content:"";position:absolute;left:-8px;top:24px;width:16px;height:16px;background:#FFF7EE;transform:rotate(45deg);border-radius:3px}
+.bub b{display:block;font-family:Fredoka,sans-serif;font-weight:600;color:#D4533A;font-size:.9rem;margin-bottom:2px}
+.cold{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:999px;background:rgba(158,227,242,.14);border:1px solid rgba(158,227,242,.35);font-weight:600;font-size:.92rem;color:#DDF6FC;grid-column:1/-1}
+.cold img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--ice);flex:none}
+.now{padding:18px;display:flex;flex-direction:column;gap:12px}
+.now h3{font-size:1.6rem;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700;font-size:.9rem;white-space:nowrap}
+.plan{background:rgba(0,0,0,.22);border-radius:16px;padding:12px 14px;color:var(--mut);font-weight:600;white-space:pre-line}
+.list{padding:8px;display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:58px 30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:14px;border:0;background:none;text-align:left;font-weight:700}
+.row:hover{background:rgba(255,255,255,.07)}
+.row .t{color:var(--mut);font-variant-numeric:tabular-nums}
+.row svg{width:26px;height:26px}
+.row em{font-style:normal;font-size:.8rem;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.row.done em{background:rgba(127,224,181,.2);color:var(--mint)}
+.row.now em{background:rgba(255,122,92,.25);color:#FFB7A6}
+.sample{font-size:.82rem;color:var(--mut);padding:0 6px}
+</style>
+    <aside class="side">
+      <div class="guide glass">
+        <img src="bilder/embrix.jpg" alt="Embrix">
+        <p class="bub" id="say"><b>Embrix</b>Hej! Nästa stopp lyser rött. Vi tar ett i taget.</p>
+        <p class="cold"><img src="bilder/frostle.jpg" alt="Frostle"><span id="cold">Jag sitter på min isbit. Stör inte.</span></p>
+      </div>
+      <div class="now glass" id="detail"></div>
+      <div class="list glass" id="list"></div>
+      <p class="sample">Exempeldata: schema och lärare är påhittade.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:22px 4px 14px}
+.head h1{font-size:clamp(2rem,5vw,2.8rem);font-weight:700;text-shadow:0 2px 14px rgba(20,10,40,.7)}
+.head p{color:var(--mut);font-weight:700}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.card{position:relative;aspect-ratio:5/7;border-radius:18px;padding:7px;background:var(--fr);box-shadow:0 10px 0 -2px rgba(0,0,0,.35),0 16px 26px rgba(0,0,0,.35)}
+.card .in{position:relative;height:100%;border-radius:12px;overflow:hidden;background:#FFF7EE;color:#3A2333;display:flex;flex-direction:column}
+.card .art{flex:1;background:var(--img) center 30%/cover}
+.card .holo{position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:250% 250%;mix-blend-mode:soft-light;animation:holo 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes holo{from{background-position:0 0}to{background-position:100% 100%}}
+.card .cap{padding:7px 9px 9px;display:flex;flex-direction:column;gap:3px}
+.card .cap b{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.02rem;line-height:1.1}
+.card .cap span{font-size:.78rem;font-weight:800;color:#7A5A6A}
+.card.lock .in{background:linear-gradient(160deg,#3B2D5C,#241A3C);color:var(--mut);display:grid;place-items:center;text-align:center}
+.card.lock .in>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.card.lock .in b{font-family:Fredoka,sans-serif;font-size:3rem;line-height:1;color:rgba(255,255,255,.35)}
+.card.lock .in span{font-size:.8rem;font-weight:800;padding:0 8px}
+.tabs{display:inline-flex;gap:6px;padding:5px;border-radius:999px;background:var(--glass)}
+.tabs button{border:0;border-radius:999px;background:none;min-height:42px;padding:0 16px;font-family:Fredoka,sans-serif;font-weight:600;font-size:1rem;color:var(--mut)}
+.tabs button[aria-pressed=true]{background:#FFF7EE;color:#3A2333}
+</style>
+<section id="v-kort" hidden>
+  <div class="head"><div><h1>Mina kort</h1><p id="cardCount"></p></div><div class="tabs" id="cardTabs"><button type="button" data-k="embrix" aria-pressed="true">Embrix</button><button type="button" data-k="frostle" aria-pressed="false">Frostle</button></div></div>
+  <div class="album" id="album"></div>
+</section>
+
+<style>
+.shop{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.item{padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.item .ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--c)}
+.item .ic svg{width:38px;height:38px}
+.item b{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.1rem;line-height:1.15}
+.item .buy{margin-top:auto;min-height:44px;border:0;border-radius:14px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#FFD877,var(--gold));color:#3A2200;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.05rem;box-shadow:0 4px 0 #B9761A}
+.item .buy:disabled{background:rgba(255,255,255,.12);color:var(--mut);box-shadow:none;cursor:default}
+.keeper{padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.keeper img{width:min(240px,70%);border-radius:24px}
+.keeper .bub::before{left:50%;top:-8px;margin-left:-8px}
+</style>
+<section id="v-butik" hidden>
+  <div class="head"><div><h1>Butiken</h1><p>Byt mynt mot något roligt.</p></div></div>
+  <div class="shop">
+    <div class="items" id="items"></div>
+    <div class="keeper glass"><img src="bilder/frostle-hel.jpg" alt="Frostle på sin isbit"><p class="bub" id="shopSay"><b>Frostle</b>Köp något eller gå. Jag har inte hela dagen. Jo, det har jag.</p></div>
+  </div>
+</section>
+
+<style>
+.feel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fb{min-height:110px;border:0;border-radius:22px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;background:var(--c);color:#2A1830;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.2rem;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.fb i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55)}
+.show{margin-top:18px;padding:22px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.show img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--coral)}
+.show h3{font-size:1.8rem;font-weight:700}
+</style>
+<section id="v-mabra" hidden>
+  <div class="head"><div><h1>Hur mår du?</h1><p>Tryck på ett kort och visa det för en vuxen.</p></div></div>
+  <div class="feel" id="feel"></div>
+  <div class="show glass" id="feelShow" hidden><img src="bilder/embrix.jpg" alt="Embrix"><div><h3 id="feelT"></h3><p id="feelS" style="font-weight:700;color:var(--mut)"></p></div></div>
+</section>
+
+<style>
+.adm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.pan{padding:18px;display:flex;flex-direction:column;gap:12px}
+.pan h2{font-size:1.35rem;font-weight:600}
+.prow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--edge)}
+.prow:first-of-type{border-top:0}
+.prow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.prow textarea{width:100%;min-height:54px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.08);padding:8px 10px;font-size:16px;resize:vertical}
+.req{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);font-weight:700}
+.req button{min-height:40px;border:0;border-radius:12px;padding:0 12px;font-weight:800}
+.ok{background:var(--mint);color:#0D3A28}.no{background:rgba(255,255,255,.14)}
+.att{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-weight:800;font-size:.85rem}
+.att span{padding:10px 0;border-radius:10px}
+.a3{background:var(--mint);color:#0D3A28}.a2{background:var(--gold);color:#3A2200}.a1{background:#FF9A86;color:#3A1010}.a0{border:1px dashed var(--edge);color:var(--mut)}
+</style>
+<section id="v-vuxen" hidden>
+  <div class="head"><div><h1>Vuxenvy</h1><p>Planera dagen och godkänn förfrågningar.</p></div></div>
+  <div class="adm">
+    <div class="pan glass"><h2>Dagens pass</h2><div id="admPlan"></div></div>
+    <div class="side">
+      <div class="pan glass"><h2>Förfrågningar</h2><div id="reqs" style="display:flex;flex-direction:column;gap:8px"></div></div>
+      <div class="pan glass"><h2>Veckan</h2><div class="att" id="att"></div><p class="sample">Grön: alla pass, gul: några, röd: inga. Exempeldata.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.nav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;padding:7px;border-radius:999px;width:max-content;max-width:calc(100% - 24px)}
+.nb{border:0;background:none;border-radius:999px;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 16px;color:var(--mut);font-family:Fredoka,sans-serif;font-weight:600;font-size:1.02rem;text-decoration:none}
+.nb svg{width:24px;height:24px;flex:none}
+.nb[aria-current=page]{background:linear-gradient(#FF9A7E,var(--coral));color:#2A1020}
+#toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#FFF7EE;color:#3A2333;font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35);white-space:nowrap}
+@media (max-width:900px){.day,.shop,.adm{grid-template-columns:minmax(0,1fr)}.map{min-height:560px}}
+@media (max-width:600px){.nb span{display:none}.nb{padding:0 14px}.lvl{display:none}.brand b{font-size:1.05rem;white-space:nowrap}.hud{gap:6px;padding-left:10px}.who{padding:6px 10px;font-size:.8rem}.coin{padding:4px 10px 4px 6px}.map{min-height:520px}.stop{width:62px;height:62px;border-radius:18px}.stop svg{width:32px;height:32px}.stop.home{width:70px;height:70px}.guide{grid-template-columns:64px minmax(0,1fr)}.guide img{width:64px;height:64px}.prow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav class="nav glass" id="nav" aria-label="Meny" hidden></nav>
+<div id="toast" hidden></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const P='fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+const IC={
+book:'<svg viewBox="0 0 24 24" '+P+'><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg>',
+pen:'<svg viewBox="0 0 24 24" '+P+'><path d="M16 3l5 5L8 21H3v-5z"/><path d="M13 6l5 5"/></svg>',
+globe:'<svg viewBox="0 0 24 24" '+P+'><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+food:'<svg viewBox="0 0 24 24" '+P+'><path d="M5 3v8a3 3 0 0 0 3 3v7M11 3v8a3 3 0 0 1-3 3M8 3v6"/><path d="M18 21V3c-2.5 1.5-4 4.5-4 8h4"/></svg>',
+num:'<svg viewBox="0 0 24 24" '+P+'><path d="M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 16h6M14 19h6"/></svg>',
+star:'<svg viewBox="0 0 24 24" '+P+'><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>',
+home:'<svg viewBox="0 0 24 24" '+P+'><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+map:'<svg viewBox="0 0 24 24" '+P+'><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+cards:'<svg viewBox="0 0 24 24" '+P+'><rect x="7" y="3" width="12" height="16" rx="2"/><path d="M5 6.5V19a2 2 0 0 0 2 2h9"/></svg>',
+bag:'<svg viewBox="0 0 24 24" '+P+'><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+heart:'<svg viewBox="0 0 24 24" '+P+'><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/></svg>',
+gear:'<svg viewBox="0 0 24 24" '+P+'><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>',
+pack:'<svg viewBox="0 0 24 24" '+P+'><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8l1.4 2.8 3 .4-2.2 2.1.5 3L12 14.9 9.3 16.3l.5-3-2.2-2.1 3-.4z"/></svg>',
+play:'<svg viewBox="0 0 24 24" '+P+'><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>',
+dice:'<svg viewBox="0 0 24 24" '+P+'><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/></svg>',
+pad:'<svg viewBox="0 0 24 24" '+P+'><path d="M7 8h10a4 4 0 0 1 3.9 4.8l-.8 3.6a2.3 2.3 0 0 1-4 .9L14.5 15h-5L8 17.3a2.3 2.3 0 0 1-4-.9l-.8-3.6A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3"/></svg>',
+cup:'<svg viewBox="0 0 24 24" '+P+'><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>'};
+
+const S={role:null,coins:23,done:2,sel:2,card:'embrix'};
+const DAY=[
+ {t:'08:30',to:'09:45',n:'Engelska',w:'Anna',ic:'book',plan:'Läsförståelse: en kort text om rymden.\nSedan ordspelet i lektionssidan.'},
+ {t:'09:45',to:'11:00',n:'Svenska',w:'Karim',ic:'pen',plan:'Skriv fem meningar om helgen.'},
+ {t:'11:00',to:'12:00',n:'Geografi',w:'Lena',ic:'globe',plan:'Upptäcksresan: stoppen i Sydamerika.\nTa det i din egen takt.'},
+ {t:'12:00',to:'12:40',n:'Lunch',w:'',ic:'food',plan:'Mat! Ta gärna en lugn stund efteråt.'},
+ {t:'12:40',to:'13:40',n:'Matte',w:'Lena',ic:'num',plan:'Räkna med trion: plus med minnessiffra.'},
+ {t:'13:40',to:'14:30',n:'Spelpasset',w:'Karim',ic:'star',plan:'Fritt val: kortspel, brädspel eller bygg.'}];
+const PTS=[[17,88],[50,79],[82,67],[52,54],[18,42],[48,28],[80,14]];
+const SAY={done:['Snyggt! Tre mynt till dig.','Du gjorde det. Vi går vidare.','Jag är så glad att jag sprakar!','Stark! Ett stopp närmare hem.'],
+ cold:['Jag sitter på min isbit. Stör inte.','Bra jobbat. Säg inget till Embrix att jag sa det.','Embrix åt en sten igen. Den var krispig, tydligen.','Det är kallt här. Precis som jag vill ha det.','Hm. Inte illa.'],
+ home:['Hela dagen klar! Nu går vi hem.','Du klarade allt. Jag ska äta en sten och vila.']};
+const NAV={elev:[['vag','Väg','map'],['kort','Kort','cards'],['butik','Butik','bag'],['mabra','Må bra','heart']],vuxen:[['vuxen','Vuxenvy','gear'],['vag','Elevens väg','map']]};
+
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2200)}
+function hud(){$('coins').textContent=S.coins;$('lvl').style.width=(40+S.done*9)+'%'}
+
+/* trail */
+function drawTrail(){
+ const svg=$('trail'),m=$('map'),W=m.clientWidth,H=m.clientHeight;if(!W)return;
+ const p=PTS.map(([x,y])=>[x/100*W,y/100*H]);
+ let d='M'+p[0][0]+' '+p[0][1];
+ for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
+  d+=' C'+(b[0]+(c[0]-a[0])/3.2)+' '+(b[1]+(c[1]-a[1])/3.2)+' '+(c[0]-(e[0]-b[0])/3.2)+' '+(c[1]-(e[1]-b[1])/3.2)+' '+c[0]+' '+c[1]}
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ svg.innerHTML='<defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE7A3"/><stop offset="1" stop-color="#FFB08A"/></linearGradient><filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter></defs>'+
+ '<path d="'+d+'" fill="none" stroke="#FFC94D" stroke-opacity=".55" stroke-width="30" stroke-linecap="round" filter="url(#gl)"/>'+
+ '<path d="'+d+'" fill="none" stroke="#3A2546" stroke-opacity=".55" stroke-width="22" stroke-linecap="round"/>'+
+ '<path d="'+d+'" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round"/>'+
+ '<path d="'+d+'" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>';
+}
+const ro=new ResizeObserver(drawTrail);ro.observe($('map'));
+
+function renderDay(){
+ const now=S.done;
+ $('stops').innerHTML=DAY.map((s,i)=>{const st=i<now?'done':i===now?'now':'';
+  return '<button type="button" class="stop '+st+(i===S.sel?' sel':'')+'" data-i="'+i+'" style="left:'+PTS[i][0]+'%;top:'+PTS[i][1]+'%" aria-label="'+esc(s.t+' '+s.n)+'">'+(st==='now'?'<span class="now-ring"></span>':'')+IC[s.ic]+(st==='done'?'<span class="ck">'+IC.check+'</span>':'')+'<small>'+esc(s.t+' '+s.n)+'</small></button>'}).join('')+
+ '<button type="button" class="stop home'+(now>=DAY.length?' done':'')+'" style="left:'+PTS[6][0]+'%;top:'+PTS[6][1]+'%" aria-label="Hem 14:30">'+IC.home+'<small>14:30 Hem</small></button>';
+ $('dayCount').textContent=Math.min(now,DAY.length)+' av '+DAY.length+' klara';
+ $('list').innerHTML=DAY.map((s,i)=>{const st=i<now?'done':i===now?'now':'';
+  return '<button type="button" class="row '+st+'" data-i="'+i+'"><span class="t">'+s.t+'</span>'+IC[s.ic]+'<span>'+esc(s.n)+'</span>'+(st==='done'?'<em>Klar</em>':st==='now'?'<em>Nu</em>':'<span></span>')+'</button>'}).join('');
+ const s=DAY[S.sel],st=S.sel<now?'done':S.sel===now?'now':'later';
+ $('detail').innerHTML=s?('<h3>'+esc(s.n)+'</h3><div class="meta"><span>'+s.t+'–'+s.to+'</span>'+(s.w?'<span>Med '+esc(s.w)+'</span>':'')+'</div><p class="plan">'+esc(s.plan)+'</p>'+
+  (st==='now'?'<button type="button" class="big" id="go">Jag är klar!</button>':st==='done'?'<p style="font-weight:800;color:var(--mint)">Klart! Bra jobbat.</p>':'<p style="font-weight:700;color:var(--mut)">Det här kommer senare idag.</p>')):'<h3>Hemma!</h3><p class="plan">Hela dagen är klar. Vila nu.</p>';
+ const g=$('go');if(g)g.onclick=finish;
+ hud();
+}
+function finish(){
+ S.done++;S.coins+=3;S.sel=Math.min(S.done,DAY.length);if(S.sel>=DAY.length)S.sel=DAY.length;
+ $('say').innerHTML='<b>Embrix</b>'+esc(S.done>=DAY.length?rnd(SAY.home):rnd(SAY.done));
+ $('cold').textContent=rnd(SAY.cold);toast('+3 mynt');renderDay();save();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.stop[data-i],.row[data-i]');if(b){S.sel=+b.dataset.i;renderDay()}});
+
+/* cards */
+const TIERS={embrix:['Basic','Common','Rare','Hyper rare','Ultra rare','Epic','Ultra epic','Mythic','Ultra mythic','Legendary','Ultra legendary','One of One'],
+ frostle:['Holo','Reverse holo','Rainbow rare','Gold rare','Prismatic','Starlight rare','Shiny rare','Shiny ultra rare','One of One']};
+const FR=['#C9B8A8','#9FD4C0','#7FB3F2','#B99CFF','#FF9AC8','#FFB15C','#FF7A5C','#E05AFF','linear-gradient(135deg,#7F5AF0,#2CB1FF)','linear-gradient(135deg,#FFE27A,#F7A91C)','conic-gradient(from 200deg,#FFE27A,#FF8FB8,#8FD8FF,#B4F59A,#FFE27A)','conic-gradient(from 0deg,#fff,#FFD84D,#FF8A2E,#fff)'];
+const OWN={embrix:5,frostle:3};
+function renderCards(){
+ const k=S.card,t=TIERS[k],own=OWN[k],img=k==='embrix'?'bilder/embrix-hel.jpg':'bilder/frostle-hel.jpg',name=k==='embrix'?'Embrix':'Frostle';
+ $('cardCount').textContent=own+' av '+t.length+' '+name+'-kort';
+ $('album').innerHTML=t.map((n,i)=>{const fr=FR[Math.round(i*(FR.length-1)/(t.length-1))];
+  return i<own?'<div class="card" style="--fr:'+fr+';--img:url('+img+')"><div class="in"><div class="art"></div><div class="cap"><b>'+name+'</b><span>'+esc(n)+'</span></div>'+(i>=2?'<div class="holo"></div>':'')+'</div></div>'
+  :'<div class="card lock" style="--fr:rgba(255,255,255,.18)"><div class="in"><div><b>?</b><span>'+esc(n)+'</span></div></div></div>'}).join('');
+ document.querySelectorAll('#cardTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+}
+$('cardTabs').onclick=e=>{const b=e.target.closest('button');if(b){S.card=b.dataset.k;renderCards()}};
+
+/* shop */
+const SHOP=[['Kortpaket','pack',10,'#FFB15C'],['Titta på film 15 min','play',15,'#7FB3F2'],['Du väljer aktivitet','dice',20,'#9FD4C0'],['10 extra spelminuter','pad',25,'#B99CFF'],['Fika med en vuxen','cup',30,'#FF9AC8']];
+function renderShop(){
+ $('items').innerHTML=SHOP.map(([n,ic,c,col],i)=>'<div class="item glass"><span class="ic" style="--c:'+col+';color:#2A1830">'+IC[ic]+'</span><b>'+esc(n)+'</b><button type="button" class="buy" data-i="'+i+'"'+(S.coins<c?' disabled':'')+'>'+c+' mynt</button></div>').join('');
+}
+$('items').onclick=e=>{const b=e.target.closest('.buy');if(!b||b.disabled)return;const it=SHOP[+b.dataset.i];S.coins-=it[2];hud();renderShop();save();
+ $('shopSay').innerHTML='<b>Frostle</b>'+esc(rnd(['Köpt. Visa en vuxen.','Bra val. Antar jag.','Okej. Visa det för en vuxen.']));toast(it[0]+' köpt')};
+
+/* feelings */
+const FEEL=[['Bra','#9FE9C7','Vad bra! Det gör mig glad.'],['Okej','#BFE3F7','Okej räcker gott.'],['Trött','#C9B8F2','Ta det lugnt. Säg till en vuxen om du behöver vila.'],['Orolig','#FFD9A0','Tack för att du säger det. Visa kortet för en vuxen.'],['Arg','#FFB0A0','Det är okej att vara arg. Visa kortet för en vuxen.'],['Ledsen','#A8C8FF','Jag är här. Visa kortet för en vuxen.'],['Behöver paus','#F2C2E0','Bra att du säger det. Visa kortet för en vuxen.'],['Vill prata','#FFE68A','Bra! Visa kortet för en vuxen.']];
+$('feel').innerHTML=FEEL.map(([n,c],i)=>'<button type="button" class="fb" data-i="'+i+'" style="--c:'+c+'"><i></i>'+esc(n)+'</button>').join('');
+$('feel').onclick=e=>{const b=e.target.closest('.fb');if(!b)return;const f=FEEL[+b.dataset.i];$('feelT').textContent='Jag känner mig: '+f[0];$('feelS').textContent=f[2];$('feelShow').hidden=false};
+
+/* adult */
+function renderAdult(){
+ $('admPlan').innerHTML=DAY.map((s,i)=>'<div class="prow"><b>'+s.t+' '+esc(s.n)+'</b><textarea id="plan'+i+'" aria-label="Planering '+esc(s.n)+'">'+esc(s.plan)+'</textarea></div>').join('');
+ $('reqs').innerHTML=[['Jobbat 30 min i Nomp','1 mynt-kort'],['Köpt: Kortpaket','Visa och bekräfta']].map(([a,b],i)=>'<div class="req" data-i="'+i+'"><span>'+esc(a)+'<br><small style="color:var(--mut)">'+esc(b)+'</small></span><button type="button" class="ok">Godkänn</button><button type="button" class="no">Neka</button></div>').join('');
+ $('att').innerHTML=['Mån','Tis','Ons','Tor','Fre'].map(d=>'<span style="color:var(--mut)">'+d+'</span>').join('')+['a3','a2','a3','a1','a0'].map((c,i)=>'<span class="'+c+'">'+['4/4','3/5','4/4','2/6','–'][i]+'</span>').join('');
+}
+$('reqs').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.closest('.req').remove();toast(b.classList.contains('ok')?'Godkänt':'Nekat')};
+document.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('plan')){DAY[+e.target.id.slice(4)].plan=e.target.value}});
+
+/* login + routing */
+let role='elev';
+document.querySelector('.roles').onclick=e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.role;document.querySelectorAll('.roles button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('loginForm').onsubmit=e=>{e.preventDefault();S.role=role;save();location.hash=role==='vuxen'?'vuxen':'vag';route()};
+$('logout').onclick=()=>{S.role=null;save();location.hash='logga-in';route()};
+function save(){try{sessionStorage.setItem('pv',JSON.stringify({role:S.role,coins:S.coins,done:S.done}))}catch(e){}}
+try{const o=JSON.parse(sessionStorage.getItem('pv')||'{}');if(o.role){S.role=o.role;S.coins=o.coins??S.coins;S.done=o.done??S.done;S.sel=Math.min(S.done,DAY.length-1)}}catch(e){}
+function route(){
+ let v=location.hash.slice(1)||'vag';
+ if(!S.role)v='logga-in';
+ const views=['logga-in','vag','kort','butik','mabra','vuxen'];if(!views.includes(v))v='vag';
+ if(v==='vuxen'&&S.role!=='vuxen')v='vag';
+ views.forEach(x=>{const el=$(x==='logga-in'?'v-login':'v-'+x);if(el)el.hidden=x!==v});
+ $('hud').hidden=$('nav').hidden=v==='logga-in';
+ if(S.role){const n=NAV[S.role];$('nav').innerHTML=n.map(([h,l,ic])=>'<a class="nb" href="#'+h+'"'+(h===v?' aria-current="page"':'')+'>'+IC[ic]+'<span>'+l+'</span></a>').join('')}
+ const wd=['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'][new Date().getDay()];$('dayTitle').textContent=wd==='Lördag'||wd==='Söndag'?'Måndag':wd;
+ if(v==='vag'){renderDay();requestAnimationFrame(drawTrail)}
+ if(v==='kort')renderCards();if(v==='butik')renderShop();if(v==='vuxen')renderAdult();
+ hud();window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
