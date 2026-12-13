@@ -110,9 +110,10 @@ button{cursor:pointer;touch-action:manipulation}
 .stop .ck svg{width:16px;height:16px}
 .stop small{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:.88rem;line-height:1.3;padding:3px 11px;border-radius:999px;background:rgba(27,21,48,.94);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .stop.now,.stop.sel{z-index:4}.stop:hover{z-index:5}
-.stop.home{background:linear-gradient(160deg,#FFE9A8,var(--gold));width:50px;height:50px}
+.stop.home{background:none;width:50px;height:50px;box-shadow:0 0 0 3px var(--gold),0 6px 0 rgba(90,40,60,.55),0 0 26px rgba(255,201,77,.55)}
 .stop>img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;display:block}
 .stop:not(.home){background:none}
+.stop.home.done{box-shadow:0 0 0 3px var(--mint),0 0 30px rgba(127,224,181,.7)}
 .stop.done:not(.home){box-shadow:0 0 0 3px var(--mint),0 6px 0 rgba(90,40,60,.55),0 12px 22px rgba(0,0,0,.35)}
 .stop.done:not(.home)>img{filter:saturate(.75) brightness(.92)}
 .row img{width:30px;height:30px;border-radius:8px}
@@ -354,7 +355,7 @@ function renderDay(){
  const now=S.done;
  $('stops').innerHTML=DAY.map((s,i)=>{const st=i<now?'done':i===now?'now':'';
   return '<button type="button" class="stop '+st+(i===S.sel?' sel':'')+'" data-i="'+i+'" aria-label="'+esc(s.t+' '+s.n)+'">'+(st==='now'?'<span class="now-ring"></span>':'')+ikon(s.ic)+(st==='done'?'<span class="ck">'+IC.check+'</span>':'')+'<small><span class="tm">'+esc(s.t)+' </span>'+esc(s.n)+'</small></button>'}).join('')+
- '<button type="button" class="stop home'+(now>=DAY.length?' done':'')+'" aria-label="Hem 14:30">'+IC.home+'<small>14:30 Hem</small></button>';
+ '<button type="button" class="stop home'+(now>=DAY.length?' done':'')+'" aria-label="Hem 14:30">'+ikon('hem')+'<small>14:30 Hem</small></button>';
  place();
  $('dayCount').textContent=Math.min(now,DAY.length)+' av '+DAY.length+' klara';
  $('list').innerHTML=DAY.map((s,i)=>{const st=i<now?'done':i===now?'now':'';
