@@ -384,9 +384,9 @@ dialog.pop::backdrop{background:rgba(12,8,28,.7);backdrop-filter:blur(4px)}
 </section>
 
 <style>
-.feel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.fb{min-height:110px;border:0;border-radius:22px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;background:var(--c);color:#2A1830;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.2rem;box-shadow:0 5px 0 rgba(0,0,0,.3)}
-.fb i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.55)}
+.feel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media (max-width:600px){.feel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fb{min-height:140px;gap:8px;border:0;border-radius:22px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;background:var(--c);color:#2A1830;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.2rem;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.fb img{width:72px;height:72px;border-radius:50%;box-shadow:0 4px 10px rgba(0,0,0,.18)}
 .show{margin-top:18px;padding:22px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
 .show img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--coral)}
 .show h3{font-size:1.8rem;font-weight:700}
@@ -394,7 +394,7 @@ dialog.pop::backdrop{background:rgba(12,8,28,.7);backdrop-filter:blur(4px)}
 <section id="v-mabra" hidden>
   <div class="head"><div><h1>Hur mår du?</h1><p>Tryck på ett kort och visa det för en vuxen.</p></div></div>
   <div class="feel" id="feel"></div>
-  <div class="show glass" id="feelShow" hidden><img src="bilder/embrix.jpg" alt="Embrix"><div><h3 id="feelT"></h3><p id="feelS" style="font-weight:700;color:var(--mut)"></p></div></div>
+  <div class="show glass" id="feelShow" hidden><img id="feelImg" src="bilder/kanslor/glad.webp" alt="" style="border:0"><div><h3 id="feelT"></h3><p id="feelS" style="font-weight:700;color:var(--mut)"></p></div></div>
   <div class="chat glass">
     <h2 style="font-size:1.35rem">Prata med en vuxen</h2>
     <div class="msgs" id="msgs"></div>
@@ -759,9 +759,10 @@ $('items').onclick=e=>{const b=e.target.closest('.buy');if(!b||b.disabled)return
  $('shopSay').innerHTML='<b>Frostle</b>'+esc(rnd(['Köpt. Visa en vuxen.','Bra val. Antar jag.','Okej. En vuxen måste säga ja.']));toast(it[0]+' köpt')};
 
 /* ---------- feelings + chat ---------- */
-const FEEL=[['Bra','#9FE9C7','Vad bra! Det gör mig glad.'],['Okej','#BFE3F7','Okej räcker gott.'],['Trött','#C9B8F2','Ta det lugnt. Säg till en vuxen om du behöver vila.'],['Orolig','#FFD9A0','Tack för att du säger det. Visa kortet för en vuxen.'],['Arg','#FFB0A0','Det är okej att vara arg. Visa kortet för en vuxen.'],['Ledsen','#A8C8FF','Jag är här. Visa kortet för en vuxen.'],['Behöver paus','#F2C2E0','Bra att du säger det. Visa kortet för en vuxen.'],['Vill prata','#FFE68A','Bra! Visa kortet för en vuxen, eller skriv här nedanför.']];
-$('feel').innerHTML=FEEL.map(([n,c],i)=>'<button type="button" class="fb" data-i="'+i+'" style="--c:'+c+'"><i></i>'+esc(n)+'</button>').join('');
-$('feel').onclick=e=>{const b=e.target.closest('.fb');if(!b)return;const f=FEEL[+b.dataset.i];$('feelT').textContent='Jag känner mig: '+f[0];$('feelS').textContent=f[2];$('feelShow').hidden=false;
+const FEEL=[['Glad','#9FE9C7','Vad bra! Det gör mig glad.'],['Okej','#BFE3F7','Okej räcker gott.'],['Trött','#C9B8F2','Ta det lugnt. Säg till en vuxen om du behöver vila.'],['Orolig','#FFD9A0','Tack för att du säger det. Visa kortet för en vuxen.'],['Arg','#FFB0A0','Det är okej att vara arg. Visa kortet för en vuxen.'],['Ledsen','#A8C8FF','Jag är här. Visa kortet för en vuxen.'],['Behöver en paus','#F2C2E0','Bra att du säger det. Visa kortet för en vuxen.'],['Vill prata','#FFE68A','Bra! Visa kortet för en vuxen, eller skriv här nedanför.']];
+const FEEL_IMG=['glad','okej','trott','orolig','arg','ledsen','paus','prata'];
+$('feel').innerHTML=FEEL.map(([n,c],i)=>'<button type="button" class="fb" data-i="'+i+'" style="--c:'+c+'"><img src="bilder/kanslor/'+FEEL_IMG[i]+'.webp" alt="">'+esc(n)+'</button>').join('');
+$('feel').onclick=e=>{const b=e.target.closest('.fb');if(!b)return;const f=FEEL[+b.dataset.i];$('feelT').textContent='Jag känner mig: '+f[0].toLowerCase();$('feelImg').src='bilder/kanslor/'+FEEL_IMG[+b.dataset.i]+'.webp';$('feelS').textContent=f[2];$('feelShow').hidden=false;
  prog().feel.push(f[0]+' '+new Date().toTimeString().slice(0,5));saveD()};
 function msgHTML(m,mine,adult){const v=safeUrl(m.video||''),who=m.from==='elev'?(adult?'Eleven':'Du'):m.from,to=m.to&&m.to!=='elev'?' → '+(m.to==='alla'?'alla lärare':m.to):'';return '<div class="msg'+(mine?' me':'')+'"><small>'+esc(who+to)+' · '+esc(m.t)+'</small>'+esc(m.text)+(v?'<video src="'+esc(v)+'" controls preload="none" playsinline></video>':'')+'</div>'}
 function nowLessonTeacher(){const s=DAY[Math.min(prog().done,DAY.length-1)];return s&&s.w?s.w:''}
