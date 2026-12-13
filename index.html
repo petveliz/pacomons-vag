@@ -139,6 +139,7 @@ button{cursor:pointer;touch-action:manipulation}
 .stop.lunch{box-shadow:0 0 0 3px var(--gold),0 6px 0 rgba(90,40,60,.55),0 12px 22px rgba(0,0,0,.35)}
 .stop.fav{box-shadow:0 0 0 3px #B98CFF,0 0 26px rgba(185,140,255,.8),0 6px 0 rgba(90,40,60,.55)}
 .stop.chg::after{content:"!";position:absolute;left:-8px;top:-8px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#3A2200;font-weight:900;font-size:.85rem;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.stop.rast{width:22px;height:22px;border-radius:50%;background:linear-gradient(160deg,#FFF7EE,#BFE3F7)!important}
 .stop .tile{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;background:linear-gradient(160deg,#E9F7FF,#BFE3F7);color:#2A4A6A}
 .stop .tile svg{width:60%;height:60%}
 .away{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:24px;background:rgba(27,21,48,.55)}
@@ -430,7 +431,7 @@ dialog.pop::backdrop{background:rgba(12,8,28,.7);backdrop-filter:blur(4px)}
 .nb[aria-current=page]{background:linear-gradient(#FF9A7E,var(--coral));color:#2A1020}
 #toast{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#FFF7EE;color:#3A2333;font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35);white-space:nowrap}
 @media (max-width:900px){.day,.shop,.adm{grid-template-columns:minmax(0,1fr)}.map{aspect-ratio:1/1.09}}
-@media (max-width:600px){.nb span{display:none}.nb{padding:0 12px}.lvl{display:none}.brand b{font-size:1.05rem;white-space:nowrap}.hud{gap:6px;padding-left:10px}.avatar{width:34px;height:34px}.brand{overflow:hidden}.brand b{overflow:hidden;text-overflow:ellipsis}.who{padding:6px 10px;font-size:.8rem}.coin{padding:4px 10px 4px 6px}.map{aspect-ratio:4/5}.stop{width:28px;height:28px;border-radius:9px}.stop svg{width:16px;height:16px}.stop.home{width:36px;height:36px}.stop small{font-size:.76rem;padding:2px 8px}.stop .tm{display:none}.stop.now .tm,.stop.sel .tm{display:inline}.stop .ck{width:20px;height:20px;right:-6px;top:-6px}.stop .ck svg{width:12px;height:12px}.stop.chg::after{width:16px;height:16px;font-size:.7rem;left:-6px;top:-6px}.stop:not(.now):not(.sel):not(.home) small{display:none}.guide{grid-template-columns:64px minmax(0,1fr)}.guide img{width:64px;height:64px}}
+@media (max-width:600px){.nb span{display:none}.nb{padding:0 12px}.lvl{display:none}.brand b{font-size:1.05rem;white-space:nowrap}.hud{gap:6px;padding-left:10px}.avatar{width:34px;height:34px}.brand{overflow:hidden}.brand b{overflow:hidden;text-overflow:ellipsis}.who{padding:6px 10px;font-size:.8rem}.coin{padding:4px 10px 4px 6px}.map{aspect-ratio:4/5}.stop{width:28px;height:28px;border-radius:9px}.stop svg{width:16px;height:16px}.stop.home{width:36px;height:36px}.stop small{font-size:.76rem;padding:2px 8px}.stop .tm{display:none}.stop.now .tm,.stop.sel .tm{display:inline}.stop .ck{width:20px;height:20px;right:-6px;top:-6px}.stop .ck svg{width:12px;height:12px}.stop.chg::after{width:16px;height:16px;font-size:.7rem;left:-6px;top:-6px}.stop.rast{width:16px;height:16px}.stop:not(.now):not(.sel):not(.home) small{display:none}.guide{grid-template-columns:64px minmax(0,1fr)}.guide img{width:64px;height:64px}}
 </style>
 <nav class="nav glass" id="nav" aria-label="Meny" hidden></nav>
 <div id="toast" hidden></div>
@@ -472,7 +473,7 @@ const WD_NAMES=['Måndag','Tisdag','Onsdag','Torsdag','Fredag'];
 const AMNEN={'Hemkunskap':'hemkunskap','Matte':'matte','Svenska':'svenska','Studion':'studion','Engelska':'engelska','NO':'no','SO':'so','Idrott och hälsa':'idrott','Textilslöjd':'textilslojd','Trä- och metallslöjd':'tra-och-metallslojd','Musik':'musik','Spanska':'spanska','Tyska':'tyska','Franska':'franska','Extra svenska':'extra-svenska','Modersmål':'modersmal','Lunch':'lunch','Teknik':'teknik'};
 const ikon=k=>'<img src="bilder/ikoner/'+esc(k)+'.webp" alt="" loading="lazy">';
 const isRast=s=>s.n==='Rast';
-const icFor=s=>isRast(s)?'<span class="rest">'+IC.sun+'</span>':ikon(AMNEN[s.n]||'studion');
+const icFor=s=>isRast(s)?'<span></span>':ikon(AMNEN[s.n]||'studion');
 
 /* ---------- shared data (one device for now; a real backend comes later) ---------- */
 const DATA_KEY='pv-data';
@@ -621,8 +622,8 @@ function renderDay(){
  if(day.away){$('awayT').textContent='Borta idag';$('awayS').textContent=day.away}
  if(S.sel>DAY.length)S.sel=now;
  $('stops').innerHTML=day.away?'':DAY.map((s,i)=>{const st=i<now?'done':i===now?'now':'';
-  const cl=['stop',st,i===S.sel?'sel':'',s.n==='Lunch'?'lunch':'',s.fav?'fav':'',hasChg(s)?'chg':''].filter(Boolean).join(' ');
-  return '<button type="button" class="'+cl+'" data-i="'+i+'" aria-label="'+esc(s.t+' '+s.n)+'">'+(st==='now'?'<span class="now-ring"></span>':'')+(isRast(s)?'<span class="tile">'+IC.sun+'</span>':ikon(AMNEN[s.n]||'studion'))+(st==='done'?'<span class="ck">'+IC.check+'</span>':'')+'<small><span class="tm">'+esc(s.t)+' </span>'+esc(s.n)+'</small></button>'}).join('')+
+  const cl=['stop',st,i===S.sel?'sel':'',s.n==='Lunch'?'lunch':'',s.fav?'fav':'',hasChg(s)?'chg':'',isRast(s)?'rast':''].filter(Boolean).join(' ');
+  return '<button type="button" class="'+cl+'" data-i="'+i+'" aria-label="'+esc(s.t+' '+s.n)+'">'+(st==='now'?'<span class="now-ring"></span>':'')+(isRast(s)?'':ikon(AMNEN[s.n]||'studion'))+(st==='done'?'<span class="ck">'+IC.check+'</span>':'')+'<small><span class="tm">'+esc(s.t)+' </span>'+esc(s.n)+'</small></button>'}).join('')+
  '<button type="button" class="stop home'+(now>=DAY.length?' done':'')+'" data-i="'+DAY.length+'" aria-label="Hem '+esc(day.home)+'">'+ikon('hem')+'<small>'+esc(day.home?day.home+' Hem':'Hem')+'</small></button>';
  place();
  $('dayCount').textContent=day.away?'Bortadag':now+' av '+DAY.length+' klara';
