@@ -48,11 +48,26 @@ button{cursor:pointer;touch-action:manipulation}
 .av-wrap{position:relative;flex:none}
 .avatar{width:40px;height:40px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.14) center/cover no-repeat;color:var(--ink);box-shadow:0 0 0 2px var(--mint)}
 .avatar[data-has] svg{display:none}
+.avpick{border:0;padding:0;background:none;color:var(--ink);max-width:min(560px,94vw);width:100%}
+.avpick::backdrop{background:rgba(12,8,28,.6);backdrop-filter:blur(4px)}
+.avpick .box{padding:20px;border-radius:24px}
+.avpick h2{margin:0 0 4px;font-size:1.3rem}
+.avpick p{margin:0 0 14px;color:var(--mut);font-size:.9rem}
+.avgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-height:min(56vh,420px);overflow:auto;padding:4px}
+.avgrid button{border:0;padding:0;background:none;border-radius:50%;aspect-ratio:1;transition:transform .12s}
+.avgrid button:hover{transform:scale(1.06)}
+.avgrid button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(255,201,77,.6)}
+.avgrid img{width:100%;height:100%;display:block;border-radius:50%}
+.avrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.avrow button{border:0;border-radius:999px;padding:9px 16px;font-weight:800;background:rgba(255,255,255,.12);color:var(--ink)}
+.avrow .end{margin-left:auto;background:var(--gold);color:#2A1830}
+@media (max-width:600px){.avgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .avx{position:absolute;right:-6px;top:-6px;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:#2A1830;color:#fff;font-size:14px;line-height:20px;box-shadow:0 0 0 2px rgba(255,255,255,.3)}
 </style>
 <div id="app">
 <header class="hud glass" id="hud" hidden>
-  <span class="av-wrap"><button class="avatar" id="avatar" type="button" aria-label="Byt profilbild" title="Byt profilbild"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button><button class="avx" id="avatarX" type="button" aria-label="Ta bort profilbilden" title="Ta bort profilbilden" hidden>×</button><input type="file" id="avatarFile" accept="image/*" hidden></span>
+  <span class="av-wrap"><button class="avatar" id="avatar" type="button" aria-label="Välj avatar" title="Välj avatar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button><button class="avx" id="avatarX" type="button" aria-label="Ta bort profilbilden" title="Ta bort profilbilden" hidden>×</button><input type="file" id="avatarFile" accept="image/*" hidden></span>
+  <dialog class="avpick" id="avPick" aria-labelledby="avTitle"><div class="box glass"><h2 id="avTitle">Välj din avatar</h2><p>Tryck på den du gillar. Du kan byta när du vill.</p><div class="avgrid" id="avGrid"></div><div class="avrow"><button type="button" id="avUpload">Egen bild</button><button type="button" id="avNone">Ingen bild</button><button type="button" class="end" id="avClose">Klar</button></div></div></dialog>
   <a class="brand" href="#vag"><b>Pacómons väg</b></a>
   <span class="coin" id="coins">0</span>
   <span class="lvl" id="lvlBox">Nivå 4 <span><i id="lvl"></i></span></span>
@@ -170,6 +185,27 @@ button{cursor:pointer;touch-action:manipulation}
 .head h1{font-size:clamp(2rem,5vw,2.8rem);font-weight:700;text-shadow:0 2px 14px rgba(20,10,40,.7)}
 .head p{color:var(--mut);font-weight:700}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.tier{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
+.tier h2{margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.15rem}
+.tier span{color:var(--mut);font-weight:700;font-size:.85rem}
+.kc{position:relative;border:0;padding:0;background:none;border-radius:14px;aspect-ratio:2/3;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.35);transition:transform .15s}
+.kc:hover{transform:translateY(-3px) rotate(-.6deg)}
+.kc img{width:100%;height:100%;object-fit:cover;display:block}
+.kc.soon{display:grid;place-items:center;text-align:center;padding:10px;background:linear-gradient(160deg,#3B2D5C,#241A3C);border:2px dashed rgba(255,255,255,.2);color:var(--mut);box-shadow:none}
+.kc.soon b{display:block;font-family:Fredoka,sans-serif;color:#fff;font-size:1rem;margin:4px 0}
+.kc.soon small{font-weight:800;font-size:.75rem}
+.kc .own{position:absolute;top:8px;right:8px;background:var(--mint);color:#1B3A2C;font-weight:800;font-size:.72rem;padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.kc.not img{filter:saturate(.35) brightness(.6)}
+.empty{padding:40px 20px;text-align:center;color:var(--mut);font-weight:700;border-radius:24px}
+.cardbox{border:0;padding:0;background:none;max-width:min(440px,92vw);width:100%}
+.cardbox::backdrop{background:rgba(12,8,28,.75);backdrop-filter:blur(5px)}
+.cb-in{display:flex;flex-direction:column;gap:12px}
+.cb-in img{width:auto;max-width:100%;max-height:74vh;margin:0 auto;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5);display:block}
+.cb-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#fff;font-weight:700}
+.cb-row span{flex:1;min-width:140px}
+.cb-row button{border:0;border-radius:999px;padding:10px 16px;font-weight:800;background:rgba(255,255,255,.15);color:#fff}
+.cb-row .end{background:var(--gold);color:#2A1830}
+.cb-row #cbGive{background:var(--mint);color:#1B3A2C}
 .card{position:relative;aspect-ratio:5/7;border-radius:18px;padding:7px;background:var(--fr);box-shadow:0 10px 0 -2px rgba(0,0,0,.35),0 16px 26px rgba(0,0,0,.35)}
 .card .in{position:relative;height:100%;border-radius:12px;overflow:hidden;background:#FFF7EE;color:#3A2333;display:flex;flex-direction:column}
 .card .art{flex:1;background:var(--img) center 30%/cover}
@@ -187,8 +223,9 @@ button{cursor:pointer;touch-action:manipulation}
 .tabs button[aria-pressed=true]{background:#FFF7EE;color:#3A2333}
 </style>
 <section id="v-kort" hidden>
-  <div class="head"><div><h1>Mina kort</h1><p id="cardCount"></p></div><div class="tabs" id="cardTabs"><button type="button" data-k="embrix" aria-pressed="true">Embrix</button><button type="button" data-k="frostle" aria-pressed="false">Frostle</button></div></div>
-  <div class="album" id="album"></div>
+  <div class="head"><div><h1 id="cardTitle">Mina kort</h1><p id="cardCount"></p></div><div class="tabs" id="cardTabs"><button type="button" data-k="embrix" aria-pressed="true">Embrix</button><button type="button" data-k="frostle" aria-pressed="false">Frostle</button></div></div>
+  <div id="album"></div>
+  <dialog class="cardbox" id="cardBox" aria-label="Kort"><div class="cb-in"><img id="cbImg" alt=""><div class="cb-row"><span id="cbInfo"></span><button type="button" id="cbGive" hidden></button><button type="button" class="end" id="cbClose">Stäng</button></div></div></dialog>
 </section>
 
 <style>
@@ -329,7 +366,7 @@ function place(){const g=geo();if(!g.W)return;const c=$("stops").children;for(le
 const SAY={done:['Snyggt! Tre mynt till dig.','Du gjorde det. Vi går vidare.','Jag är så glad att jag sprakar!','Stark! Ett stopp närmare hem.'],
  cold:['Jag sitter på min isbit. Stör inte.','Bra jobbat. Säg inget till Embrix att jag sa det.','Embrix åt en sten igen. Den var krispig, tydligen.','Det är kallt här. Precis som jag vill ha det.','Hm. Inte illa.'],
  home:['Hela dagen klar! Nu går vi hem.','Du klarade allt. Jag ska äta en sten och vila.']};
-const NAV={elev:[['vag','Väg','map'],['kort','Kort','cards'],['butik','Butik','bag'],['mabra','Må bra','heart']],vuxen:[['vuxen','Vuxenvy','gear'],['vag','Elevens väg','map']]};
+const NAV={elev:[['vag','Väg','map'],['kort','Kort','cards'],['butik','Butik','bag'],['mabra','Må bra','heart']],vuxen:[['vuxen','Vuxenvy','gear'],['vag','Elevens väg','map'],['kort','Alla kort','cards']]};
 
 function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2200)}
 function hud(){$('coins').textContent=S.coins;$('lvl').style.width=(40+S.done*9)+'%'}
@@ -374,18 +411,41 @@ function finish(){
 document.addEventListener('click',e=>{const b=e.target.closest('.stop[data-i],.row[data-i]');if(b){S.sel=+b.dataset.i;renderDay()}});
 
 /* cards */
-const TIERS={embrix:['Basic','Common','Rare','Hyper rare','Ultra rare','Epic','Ultra epic','Mythic','Ultra mythic','Legendary','Ultra legendary','One of One'],
- frostle:['Holo','Reverse holo','Rainbow rare','Gold rare','Prismatic','Starlight rare','Shiny rare','Shiny ultra rare','One of One']};
-const FR=['#C9B8A8','#9FD4C0','#7FB3F2','#B99CFF','#FF9AC8','#FFB15C','#FF7A5C','#E05AFF','linear-gradient(135deg,#7F5AF0,#2CB1FF)','linear-gradient(135deg,#FFE27A,#F7A91C)','conic-gradient(from 200deg,#FFE27A,#FF8FB8,#8FD8FF,#B4F59A,#FFE27A)','conic-gradient(from 0deg,#fff,#FFD84D,#FF8A2E,#fff)'];
-const OWN={embrix:5,frostle:3};
+/* the 115 cards of series 1: [nr, E/F, name, tier]; READY = cards that have a finished picture in bilder/kort */
+const CARDS=[[1,"E","Gnistan","Basic"],[2,"E","Stenmumsaren","Basic"],[3,"E","Sömntuss","Basic"],[4,"E","Pölskräcken","Basic"],[5,"E","Lyktvännen","Basic"],[6,"E","Brasbagaren","Common"],[7,"E","Stighopparen","Common"],[8,"E","Lövjägaren","Common"],[9,"E","Fiskaren","Common"],[10,"E","Tornbyggaren","Common"],[11,"E","Glödhoppare","Rare"],[12,"E","Askmålaren","Rare"],[13,"E","Vulkanvakten","Rare"],[14,"E","Låtsasdraken","Rare"],[15,"E","Stjärnfångaren","Rare"],[16,"E","Eldvirveln","Hyper rare"],[17,"E","Smeden","Hyper rare"],[18,"E","Lavasurfaren","Hyper rare"],[19,"E","Lyktvärden","Hyper rare"],[20,"E","Rökringaren","Hyper rare"],[21,"E","Klipphjälten","Ultra rare"],[22,"E","Stormlöparen","Ultra rare"],[23,"E","Kometryttaren","Ultra rare"],[24,"E","Fyrverkaren","Ultra rare"],[25,"E","Grottutforskaren","Ultra rare"],[26,"E","Eldringen","Epic"],[27,"E","Magmavakten","Epic"],[28,"E","Glödvingen","Epic"],[29,"E","Vulkantrummisen","Epic"],[30,"E","Solnedgångsvakten","Epic"],[31,"E","Eldspiralen","Ultra epic"],[32,"E","Vulkanhjärtat","Ultra epic"],[33,"E","Eldtromben","Ultra epic"],[34,"E","Ljusbringaren","Ultra epic"],[35,"E","Lavafallet","Ultra epic"],[36,"E","Tempelväktaren","Mythic"],[37,"E","Runskrivaren","Mythic"],[38,"E","Spådomsglöden","Mythic"],[39,"E","Stjärntemplet","Mythic"],[40,"E","Askans ande","Mythic"],[41,"E","Kometsvansen","Ultra mythic"],[42,"E","Nebulosömnen","Ultra mythic"],[43,"E","Solvindsseglaren","Ultra mythic"],[44,"E","Planetjonglören","Ultra mythic"],[45,"E","Galaxhjärtat","Ultra mythic"],[46,"E","Guldflamman","Legendary"],[47,"E","Glödkungen","Legendary"],[48,"E","Drakvännen","Legendary"],[49,"E","Solsmeden","Legendary"],[50,"E","Skattväktaren","Legendary"],[51,"E","Eldkronan","Ultra legendary"],[52,"E","Gyllene fenix","Ultra legendary"],[53,"E","Vulkankejsaren","Ultra legendary"],[54,"E","Solporten","Ultra legendary"],[55,"E","Den gyllene stigen","Ultra legendary"],[56,"E","Blågnistan","Shiny rare"],[57,"E","Månglöden","Shiny rare"],[58,"E","Snölågan","Shiny rare"],[59,"E","Nattfjärilen","Shiny rare"],[60,"E","Spegelsjön","Shiny rare"],[61,"E","Blå komet","Shiny ultra rare"],[62,"E","Norrskensdansaren","Shiny ultra rare"],[63,"E","Kristallvulkanen","Shiny ultra rare"],[64,"E","Stjärnregnet","Shiny ultra rare"],[65,"E","Silverstormen","Shiny ultra rare"],[66,"E","Stjärnfödd","One of One"],[67,"E","Första gnistan","One of One"],[68,"E","Svart sol","One of One"],[69,"E","Vänskapen","One of One"],[70,"E","Den eviga lågan","One of One"],[71,"F","Isbitsvakten","Holo"],[72,"F","Morgonsuren","Holo"],[73,"F","Snöbollsträffen","Holo"],[74,"F","Lådsittaren","Holo"],[75,"F","Solskyddet","Holo"],[76,"F","Snöflingedomaren","Reverse holo"],[77,"F","Igloobyggaren","Reverse holo"],[78,"F","Skridskoprinsen","Reverse holo"],[79,"F","Snögubbskritikern","Reverse holo"],[80,"F","Isbadaren","Reverse holo"],[81,"F","Regnbågsbrytaren","Rainbow rare"],[82,"F","Glasskiosken","Rainbow rare"],[83,"F","Regnbågsbron","Rainbow rare"],[84,"F","Såpbubblan","Rainbow rare"],[85,"F","Sockerväddsmolnet","Rainbow rare"],[86,"F","Isvakten","Gold rare"],[87,"F","Guldsnöstormen","Gold rare"],[88,"F","Isgrottans skatt","Gold rare"],[89,"F","Vinterträdet","Gold rare"],[90,"F","Guldmedaljen","Gold rare"],[91,"F","Kristallgrottan","Prismatic"],[92,"F","Spegelsalen","Prismatic"],[93,"F","Diamantpansaret","Prismatic"],[94,"F","Ljuskaskaden","Prismatic"],[95,"F","Kristallträdgården","Prismatic"],[96,"F","Norrskensvakten","Starlight rare"],[97,"F","Stjärnfiskaren","Starlight rare"],[98,"F","Månvilan","Starlight rare"],[99,"F","Polstjärnan","Starlight rare"],[100,"F","Stjärnsnön","Starlight rare"],[101,"F","Lavendelfrostle","Shiny rare"],[102,"F","Blomvintern","Shiny rare"],[103,"F","Kakaostunden","Shiny rare"],[104,"F","Tiaran","Shiny rare"],[105,"F","Frostfjärilarna","Shiny rare"],[106,"F","Guldvirveln","Shiny ultra rare"],[107,"F","Isslottet","Shiny ultra rare"],[108,"F","Isflaket","Shiny ultra rare"],[109,"F","Glaciärraset","Shiny ultra rare"],[110,"F","Vinterstjärnan","Shiny ultra rare"],[111,"F","Iskronan","One of One"],[112,"F","Första snöflingan","One of One"],[113,"F","Den stilla vintern","One of One"],[114,"F","Isbiten för två","One of One"],[115,"F","Det frusna hjärtat","One of One"]];
+const READY=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,25,26,30,31,32,33,35,36,37,38,41,44,45,46,54,55,56,58,60,61,62,63,64,65,66,67,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,98,99,100,101,104,106,107,108,109,110,112,113,115]);
+const KORT_KEY='pv-kort';
+let OWNED=new Set([1,2,3,6,11,71,72,76]);
+try{const o=JSON.parse(localStorage.getItem(KORT_KEY)||'null');if(Array.isArray(o))OWNED=new Set(o.filter(n=>Number.isInteger(n)))}catch(e){}
+function saveOwned(){try{localStorage.setItem(KORT_KEY,JSON.stringify([...OWNED]))}catch(e){}}
+const nr3=n=>String(n).padStart(3,'0');
+function cardHTML(c,adult){const[n,,name,tier]=c,own=OWNED.has(n);
+ if(!READY.has(n))return '<button type="button" class="kc soon" data-n="'+n+'"><span><small>'+nr3(n)+' · '+esc(tier)+'</small><b>'+esc(name)+'</b><small>Bilden kommer snart</small></span>'+(adult&&own?'<span class="own">Elevens</span>':'')+'</button>';
+ return '<button type="button" class="kc'+(adult&&!own?' not':'')+'" data-n="'+n+'" aria-label="'+esc(name)+', '+esc(tier)+'"><img src="bilder/kort/'+nr3(n)+'.webp" alt="" loading="lazy">'+(adult&&own?'<span class="own">Elevens</span>':'')+'</button>'}
 function renderCards(){
- const k=S.card,t=TIERS[k],own=OWN[k],img=k==='embrix'?'bilder/embrix-hel.jpg':'bilder/frostle-hel.jpg',name=k==='embrix'?'Embrix':'Frostle';
- $('cardCount').textContent=own+' av '+t.length+' '+name+'-kort';
- $('album').innerHTML=t.map((n,i)=>{const fr=FR[Math.round(i*(FR.length-1)/(t.length-1))];
-  return i<own?'<div class="card" style="--fr:'+fr+';--img:url('+img+')"><div class="in"><div class="art"></div><div class="cap"><b>'+name+'</b><span>'+esc(n)+'</span></div>'+(i>=2?'<div class="holo"></div>':'')+'</div></div>'
-  :'<div class="card lock" style="--fr:rgba(255,255,255,.18)"><div class="in"><div><b>?</b><span>'+esc(n)+'</span></div></div></div>'}).join('');
+ const k=S.card,L=k==='embrix'?'E':'F',name=k==='embrix'?'Embrix':'Frostle',adult=S.role==='vuxen';
+ const all=CARDS.filter(c=>c[1]===L),mine=all.filter(c=>OWNED.has(c[0]));
+ $('cardTitle').textContent=adult?'Alla kort':'Mina kort';
+ if(adult){
+  $('cardCount').textContent=all.length+' '+name+'-kort · eleven har '+mine.length+' · tryck på ett kort för att ge eller ta tillbaka';
+  const groups=[];all.forEach(c=>{const g=groups[groups.length-1];if(g&&g.t===c[3])g.c.push(c);else groups.push({t:c[3],c:[c]})});
+  $('album').innerHTML=groups.map(g=>'<div class="tier"><h2>'+esc(g.t)+'</h2><span>'+nr3(g.c[0][0])+'–'+nr3(g.c[g.c.length-1][0])+'</span></div><div class="album">'+g.c.map(c=>cardHTML(c,true)).join('')+'</div>').join('');
+ }else{
+  $('cardCount').textContent=mine.length+' av '+all.length+' '+name+'-kort';
+  $('album').innerHTML=mine.length?'<div class="album">'+mine.map(c=>cardHTML(c,false)).join('')+'</div>':'<div class="empty glass">Du har inga '+name+'-kort än. Följ stigen och samla mynt, så kommer de!</div>';
+ }
  document.querySelectorAll('#cardTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
 }
+function openCard(n){const c=CARDS.find(x=>x[0]===n);if(!c)return;const adult=S.role==='vuxen',d=$('cardBox');
+ const img=$('cbImg');img.hidden=!READY.has(n);if(READY.has(n))img.src='bilder/kort/'+nr3(n)+'.webp';img.alt=c[2];
+ $('cbInfo').textContent=nr3(n)+' · '+c[2]+' · '+c[3];
+ const g=$('cbGive');g.hidden=!adult;g.dataset.n=n;g.textContent=OWNED.has(n)?'Ta tillbaka':'Ge till eleven';
+ if(d.showModal)d.showModal();else d.setAttribute('open','')}
+function closeCard(){const d=$('cardBox');if(d.close)d.close();else d.removeAttribute('open')}
+$('album').onclick=e=>{const b=e.target.closest('.kc[data-n]');if(b)openCard(+b.dataset.n)};
+$('cbClose').onclick=closeCard;
+$('cardBox').onclick=e=>{if(e.target===$('cardBox'))closeCard()};
+$('cbGive').onclick=()=>{const n=+$('cbGive').dataset.n;if(OWNED.has(n)){OWNED.delete(n);toast('Kortet togs tillbaka')}else{OWNED.add(n);toast('Kortet finns nu hos eleven')}saveOwned();closeCard();renderCards()};
 $('cardTabs').onclick=e=>{const b=e.target.closest('button');if(b){S.card=b.dataset.k;renderCards()}};
 
 /* shop */
@@ -432,10 +492,23 @@ function route(){
 }
 /* own profile picture: cropped square, kept on this device only */
 const AV_KEY='pv-avatar';
-function setAvatar(url){const ok=typeof url==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(url);
- const b=$('avatar');b.style.backgroundImage=ok?'url("'+url+'")':'';b.toggleAttribute('data-has',ok);$('avatarX').hidden=!ok}
+const AVS={elev:20,vuxen:20};
+function avSrc(v){const m=typeof v==='string'&&/^av:(elev|vuxen)-(\d\d)$/.exec(v);return m?'bilder/avatarer/'+m[1]+'-'+m[2]+'.webp':null}
+function setAvatar(url){const pick=avSrc(url),ok=!!pick||(typeof url==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(url));
+ const b=$('avatar');b.style.backgroundImage=ok?'url("'+(pick||url)+'")':'';b.toggleAttribute('data-has',ok);$('avatarX').hidden=!ok;setAvatar.cur=ok?url:''}
+function saveAv(v){setAvatar(v);try{v?localStorage.setItem(AV_KEY,v):localStorage.removeItem(AV_KEY)}catch(err){}}
+function openPick(){const r=S.role==='vuxen'?'vuxen':'elev',g=$('avGrid');let h='';
+ for(let i=1;i<=AVS[r];i++){const id='av:'+r+'-'+String(i).padStart(2,'0');h+='<button type="button" data-av="'+id+'" aria-label="Avatar '+i+'" aria-pressed="'+(setAvatar.cur===id)+'"><img src="'+avSrc(id)+'" alt="" loading="lazy"></button>'}
+ g.innerHTML=h;const d=$('avPick');if(d.showModal)d.showModal();else d.setAttribute('open','')}
+function closePick(){const d=$('avPick');if(d.close)d.close();else d.removeAttribute('open')}
+$('avGrid').onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;saveAv(b.dataset.av);
+ $('avGrid').querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',x===b));}
+$('avUpload').onclick=()=>{closePick();$('avatarFile').click()};
+$('avNone').onclick=()=>{saveAv('');closePick();toast('Ingen bild vald')};
+$('avClose').onclick=closePick;
+$('avPick').onclick=e=>{if(e.target===$('avPick'))closePick()};
 try{setAvatar(localStorage.getItem(AV_KEY))}catch(e){setAvatar('')}
-$('avatar').onclick=()=>$('avatarFile').click();
+$('avatar').onclick=openPick;
 $('avatarFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  if(!/^image\//.test(f.type)){toast('Välj en bild');return}
  const rd=new FileReader();
@@ -444,10 +517,10 @@ $('avatarFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   img.onerror=()=>toast('Kunde inte öppna bilden');
   img.onload=()=>{const n=256,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),s=Math.min(img.width,img.height);
    x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,n,n);
-   const d=c.toDataURL('image/jpeg',.85);setAvatar(d);try{localStorage.setItem(AV_KEY,d)}catch(err){}toast('Ny profilbild')};
+   const d=c.toDataURL('image/jpeg',.85);saveAv(d);toast('Ny profilbild')};
   img.src=rd.result};
  rd.readAsDataURL(f)};
-$('avatarX').onclick=e=>{e.stopPropagation();setAvatar('');try{localStorage.removeItem(AV_KEY)}catch(err){}toast('Profilbilden är borttagen')};
+$('avatarX').onclick=e=>{e.stopPropagation();saveAv('');toast('Profilbilden är borttagen')};
 window.addEventListener('hashchange',route);
 route();
 }
