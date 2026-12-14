@@ -1,0 +1,1123 @@
+<!doctype html><html><head>
+<link rel="icon" href="../../bilder/embrix.jpg"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Frostle & hundarna – Skolleden</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: a blocky game world — sticky HUD bar, a zigzag mission path of chunky tiles, full-panel lesson screen with a bottom feedback tray. Single deliberate blue game look. */
+:root{
+  --sky:#1b6ee6; --sky-2:#155bc4; --deep:#0a2a63; --ink:#0f1c3f;
+  --panel:#ffffff; --panel-2:#eaf2ff; --line:#c3d6f7;
+  --coin:#ffcf33; --coin-dk:#c99400;
+  --good:#2fc864; --good-dk:#1d8f45; --bad:#ff4a5c; --bad-dk:#b9233a;
+  --muted:#5a6f9c;
+  --f-display:"Lilita One","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+html,body{background:var(--sky);color:var(--ink)}
+body{
+  font-family:var(--f-body);font-weight:700;font-size:16px;min-height:100vh;
+  background-color:var(--sky);
+  background-image:radial-gradient(circle at 50% 50%, rgba(255,255,255,.13) 0 7px, transparent 8px),
+                   linear-gradient(var(--sky),var(--sky-2));
+  background-size:40px 40px,100% 100%;background-attachment:fixed;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--deep)}
+*{box-sizing:border-box}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coin);outline-offset:2px}
+
+/* HUD */
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--deep);border-bottom:4px solid #061a40;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px}
+.hud-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-family:var(--f-display);font-size:24px;color:#fff;letter-spacing:.5px;display:flex;align-items:center;gap:8px;margin-right:auto;text-shadow:0 3px 0 rgba(43,31,69,.35)}
+.logo .blk{width:34px;height:34px;background:var(--coin);border:3px solid #D9C8EC;border-radius:6px;display:grid;place-items:center;font-size:20px;transform:rotate(-8deg);box-shadow:0 3px 0 rgba(43,31,69,.45)}
+.stat{display:flex;align-items:center;gap:5px;color:#fff;font-weight:900;background:#ffffff14;border:2px solid #ffffff22;padding:5px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
+.chip-btn{background:#ffffff14;border:2px solid #ffffff33;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:900;position:relative;display:flex;align-items:center;gap:6px}
+.chip-btn:hover{background:#ffffff26}
+.chip-btn[aria-pressed="true"]{background:var(--coin);color:var(--ink);border-color:#000}
+.badge{position:absolute;top:-7px;right:-7px;background:var(--bad);color:#fff;font-size:12px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;border:2px solid var(--deep);padding:0 4px}
+
+/* Direction switch */
+.dir{display:flex;background:#00000033;border:2px solid #ffffff33;border-radius:9px;overflow:hidden}
+.dir button{border:0;background:transparent;color:#fff;padding:6px 10px;cursor:pointer;font-weight:900}
+.dir button[aria-pressed="true"]{background:#fff;color:var(--deep)}
+
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 60px}
+
+/* Chunky blocks */
+.btn{font-family:var(--f-display);font-size:19px;letter-spacing:.6px;text-transform:uppercase;border:3px solid #D9C8EC;border-radius:12px;padding:12px 22px;cursor:pointer;
+  background:var(--coin);color:var(--ink);box-shadow:0 6px 0 rgba(43,31,69,.45);transition:transform .06s, box-shadow .06s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(43,31,69,.45)}
+.btn:disabled{background:#c9d3e6;color:#6c7a98;cursor:not-allowed;box-shadow:0 6px 0 #7d8aa6;border-color:#7d8aa6}
+.btn.blue{background:#4fa3ff;color:#fff;text-shadow:0 2px 0 #0006}
+.btn.green{background:var(--good);color:#fff;text-shadow:0 2px 0 #0006}
+.btn.red{background:var(--bad);color:#fff;text-shadow:0 2px 0 #0006}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.sm{font-size:15px;padding:8px 14px;box-shadow:0 4px 0 rgba(43,31,69,.45);border-radius:10px}
+.btn.sm:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(43,31,69,.45)}
+
+.panel{background:var(--panel);border:4px solid #D9C8EC;border-radius:16px;box-shadow:0 8px 0 rgba(43,31,69,.35)}
+
+/* Banner */
+.hero{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 18px;margin-bottom:26px}
+.hero .cato{font-size:54px;line-height:1;filter:drop-shadow(0 3px 0 #0003)}
+.hero h1{font-family:var(--f-display);font-weight:400;font-size:28px;margin:0;line-height:1.05;text-wrap:balance}
+.hero p{margin:4px 0 0;color:var(--muted);font-size:15px}
+@media (max-width:560px){.hero{grid-template-columns:auto 1fr}.hero .btn{grid-column:1/-1}}
+
+/* Mission path */
+.path{display:flex;flex-direction:column;align-items:center;gap:18px;position:relative}
+.node{--x:0px;transform:translateX(var(--x));display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%}
+.tile{width:92px;height:86px;border:4px solid #D9C8EC;border-radius:18px;background:#fff;font-size:44px;display:grid;place-items:center;cursor:pointer;position:relative;
+  box-shadow:0 8px 0 rgba(43,31,69,.45), inset 0 -8px 0 #0001;transition:transform .08s}
+.tile:hover{transform:translateY(-3px) rotate(-2deg)}
+.tile:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(43,31,69,.45)}
+.tile.done{background:var(--coin)}
+.tile.next{animation:bob 1.6s ease-in-out infinite}
+.tile.locked{background:#9fb3d6;cursor:not-allowed;filter:saturate(.3)}
+.tile.locked:hover,.tile.locked:active{transform:none;box-shadow:0 8px 0 rgba(43,31,69,.45), inset 0 -8px 0 #0001}
+.tile.locked .emo{opacity:.35}
+.tile .lock{position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
+.node.is-locked .lbl{background:#0a2a63aa}
+.tile .img-dot{position:absolute;bottom:-6px;right:-6px;width:30px;height:30px;border-radius:8px;border:3px solid #D9C8EC;background-size:cover;background-position:center;background-color:#fff}
+.tile .check{position:absolute;top:-10px;right:-10px;background:var(--good);color:#fff;border:3px solid #D9C8EC;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:15px}
+.node .lbl{background:var(--deep);color:#fff;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:900;max-width:220px;text-align:center;border:2px solid #D9C8EC}
+.next-tag{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:#fff;border:3px solid #D9C8EC;border-radius:8px;padding:2px 8px;font-family:var(--f-display);font-size:14px;white-space:nowrap}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+.empty{padding:28px;text-align:center}
+.empty h2{font-family:var(--f-display);font-weight:400;font-size:26px;margin:6px 0}
+.empty p{color:var(--muted);margin:0 auto 14px;max-width:44ch}
+
+/* Lesson */
+.lesson{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.ltop{display:flex;align-items:center;gap:12px}
+.x{background:#fff;border:3px solid #D9C8EC;border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer;box-shadow:0 4px 0 rgba(43,31,69,.45);flex:none}
+.bar{flex:1;height:22px;background:#00000033;border:3px solid #D9C8EC;border-radius:12px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--good);box-shadow:inset 0 -6px 0 #0002, inset 0 5px 0 #fff5;transition:width .4s}
+.hearts{color:#fff;font-weight:900;flex:none}
+.qcard{padding:20px;display:flex;flex-direction:column;gap:14px}
+.qtag{font-family:var(--f-display);font-size:15px;color:var(--sky);letter-spacing:.6px;text-transform:uppercase}
+.qhead{display:flex;gap:14px;align-items:center}
+.qemoji{font-size:58px;line-height:1;flex:none;filter:drop-shadow(0 3px 0 #0002)}
+.bubble{position:relative;background:var(--panel-2);border:3px solid var(--line);border-radius:14px;padding:12px 14px;font-size:21px;font-weight:900;min-width:0;flex:1;display:flex;gap:8px;align-items:center}
+.bubble span{min-width:0;overflow-wrap:anywhere}
+.say{border:2px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;padding:4px 7px;flex:none}
+.qimg{width:100%;max-height:300px;object-fit:contain;border:3px solid #D9C8EC;border-radius:12px;background:var(--panel-2)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:#fff;border:3px solid var(--line);border-radius:12px;padding:13px 14px;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.opt:hover{background:var(--panel-2)}
+.opt[aria-pressed="true"]{border-color:var(--sky);background:#dcebff;box-shadow:0 4px 0 var(--sky)}
+.slots{min-height:62px;border-bottom:3px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.word{background:#fff;border:3px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.word.used{visibility:hidden}
+.word:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.tray{padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.tray.ok{background:#d8f8e3;border-color:var(--good-dk)}
+.tray.no{background:#ffe0e4;border-color:var(--bad-dk)}
+.tray .msg{min-width:0;flex:1 1 220px}
+.tray .msg b{font-family:var(--f-display);font-weight:400;font-size:24px;display:block}
+.tray.ok .msg b{color:var(--good-dk)} .tray.no .msg b{color:var(--bad-dk)}
+.tray .msg small{font-size:15px;color:var(--ink)}
+.tray .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Done */
+.done-card{max-width:520px;margin:20px auto;text-align:center;padding:28px 22px}
+.done-card .big{font-size:80px;animation:bob 1.4s ease-in-out infinite}
+.done-card h2{font-family:var(--f-display);font-weight:400;font-size:34px;margin:6px 0}
+.done-card p{color:var(--muted);margin:0 0 18px}
+
+/* Drawer + modal */
+.scrim{position:fixed;inset:0;background:#05112ccc;z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:calc(20px + env(safe-area-inset-top,0px)) 40px}
+.modal{width:100%;max-width:560px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.modal h2{font-family:var(--f-display);font-weight:400;font-size:26px;margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.field .hint{font-size:13px;color:var(--muted);font-weight:700}
+.in{width:100%;border:3px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-weight:800}
+.in:focus{border-color:var(--sky);outline:none}
+textarea.in{resize:vertical;min-height:70px}
+.emoji-row{display:flex;gap:10px;align-items:center}
+.emoji-row .in{width:90px;font-size:30px;text-align:center;padding:4px}
+.palette{display:flex;flex-wrap:wrap;gap:6px}
+.palette button{width:38px;height:38px;font-size:21px;border:2px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.palette button:hover{background:var(--panel-2)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:3px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:900}
+.seg button[aria-pressed="true"]{border-color:var(--sky);background:#dcebff}
+.imgbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.imgbox img{width:110px;height:80px;object-fit:cover;border:3px solid #D9C8EC;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.grow{margin-right:auto}
+.confirm{background:#ffe0e4;border:3px solid var(--bad-dk);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* Teacher list */
+.tlist{display:flex;flex-direction:column;gap:10px}
+.titem{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;background:#fff;border:3px solid #D9C8EC;border-radius:12px;box-shadow:0 5px 0 rgba(43,31,69,.35)}
+.titem .e{font-size:34px;width:48px;text-align:center}
+.titem .t{min-width:0}
+.titem .t b{display:block;font-size:17px;overflow-wrap:anywhere}
+.titem .t small{color:var(--muted);display:block;overflow-wrap:anywhere}
+.titem .ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mini{border:2px solid #D9C8EC;background:#fff;border-radius:8px;padding:5px 9px;cursor:pointer;font-weight:900;box-shadow:0 3px 0 rgba(43,31,69,.45)}
+.mini:disabled{opacity:.35;cursor:default}
+@media (max-width:520px){.titem{grid-template-columns:auto 1fr}.titem .ctl{grid-column:1/-1;justify-content:flex-start}}
+.sect-h{font-family:var(--f-display);font-weight:400;color:#fff;font-size:26px;margin:26px 0 12px;text-shadow:0 3px 0 #0005;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* Messages */
+.msgs{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto;padding:2px}
+.mitem{background:var(--panel-2);border:3px solid var(--line);border-radius:12px;padding:10px 12px}
+.mitem .who{font-weight:900;color:var(--sky);font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.mitem .who time{color:var(--muted);font-weight:700}
+.mitem p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
+.mitem.new{border-color:var(--coin-dk);background:#fff6d6}
+.popmsg{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:15;width:min(520px,calc(100% - 32px));
+  padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.popmsg .env{font-size:34px}
+.popmsg .tx{min-width:0;flex:1}
+.popmsg .tx b{display:block;color:var(--sky)}
+.popmsg .tx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes pop{from{transform:translate(-50%,40px);opacity:0}}
+
+.shop-top{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.shop-top .pile{background:var(--panel-2);border:3px solid var(--line);border-radius:14px;padding:12px 8px}
+.shop-top .pile b{display:block;font-family:var(--f-display);font-weight:400;font-size:34px;font-variant-numeric:tabular-nums}
+.shop-top .pile span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.shop-top .arrow{font-family:var(--f-display);font-size:18px;color:var(--sky)}
+.limit{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.limit i{width:26px;height:26px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:15px;background:#fff}
+.limit i.on{background:var(--coin);border-color:#000}
+.shop-msg{text-align:center;color:var(--muted);margin:0}
+.bone-pop{position:fixed;left:50%;top:40%;font-size:90px;z-index:40;pointer-events:none;animation:bonepop .9s ease-out forwards}
+@keyframes bonepop{0%{transform:translate(-50%,0) scale(.3) rotate(-30deg);opacity:0}40%{transform:translate(-50%,-30px) scale(1.2) rotate(10deg);opacity:1}100%{transform:translate(-50%,-120px) scale(.8);opacity:0}}
+.note{color:#fff;font-size:14px;text-align:center;margin-top:18px;opacity:.85}
+.toast{position:fixed;top:calc(74px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;border:3px solid #D9C8EC;font-weight:900;max-width:calc(100% - 32px)}
+
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:12px;border:2px solid #D9C8EC;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.tile.next,.done-card .big{animation:none}.confetti{display:none}*{transition:none!important}}
+.say{font-size:20px;line-height:1;min-width:44px;min-height:42px;display:grid;place-items:center;box-shadow:0 3px 0 var(--line)}
+.say[aria-pressed="true"]{background:var(--coin);border-color:#000;box-shadow:0 3px 0 rgba(43,31,69,.45)}
+.bubble .say{align-self:center}
+.tray .msg .say{display:inline-grid;margin-top:6px;min-height:36px;min-width:40px;font-size:17px}
+</style>
+
+<header class="hud">
+  <div class="hud-in">
+    <div class="logo"><span class="blk"><img src="../../bilder/frostle.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></span>Frostle &amp; hundarna</div>
+    <div class="stat" title="XP">💎 <span id="xp">0</span></div>
+    <button class="chip-btn" id="shop-btn">🪙 <span id="bones">0</span></button>
+    <div class="stat" id="hearts-stat">❤️ <span id="hearts">5</span></div>
+    <button class="chip-btn" id="read-btn" aria-pressed="false">🔊 Läs upp</button>
+    <div class="dir" role="group" aria-label="Språk / Language">
+      <button id="lang-sv" aria-pressed="true" title="Meny och instruktioner på svenska">🇸🇪 SV</button>
+      <button id="lang-en" aria-pressed="false" title="Menu and instructions in English">🇬🇧 EN</button>
+    </div>
+    <button class="chip-btn" id="mail-btn">✉️<span class="badge" id="mail-badge" hidden>0</span></button>
+    <button class="chip-btn" id="teach-btn" aria-pressed="false" hidden>🛠️ Lärarläge</button>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+<div id="layer"></div>
+
+<script>
+(() => {
+const QN = 5;
+const DEMO = [{"emoji": "🎩", "order": 1, "questions": [{"emoji": "", "en": "The dog is wearing a hat.", "kind": "choose", "sv": "Hunden har på sig en hatt.", "wrongEn": ["The cat is eating a hat.", "The dog is a hat.", "The hat is wearing a dog."], "wrongSv": ["Katten äter en hatt.", "Hunden är en hatt.", "Hatten har på sig en hund."]}, {"emoji": "", "en": "The hat is too big.", "kind": "build", "sv": "Hatten är för stor.", "wrongEn": ["small", "cat"], "wrongSv": ["liten", "katt"]}, {"emoji": "🐻‍❄️", "en": "Frostle steals the dog's hat.", "kind": "choose", "sv": "Frostle stjäl hundens hatt.", "wrongEn": ["The dog steals Frostle's hat.", "Frostle eats the dog's shoe.", "The hat steals Frostle."], "wrongSv": ["Hunden stjäl Frostles hatt.", "Frostle äter hundens sko.", "Hatten stjäl Frostle."]}, {"emoji": "", "en": "My dog has a blue hat.", "kind": "build", "sv": "Min hund har en blå hatt.", "wrongEn": ["red", "fish"], "wrongSv": ["röd", "fisk"]}, {"emoji": "😺", "en": "Now the cat is wearing the hat.", "kind": "choose", "sv": "Nu har katten på sig hatten.", "wrongEn": ["Now the hat is wearing the cat.", "Now the dog is eating the hat.", "Now the cat is sleeping."], "wrongSv": ["Nu har hatten på sig katten.", "Nu äter hunden hatten.", "Nu sover katten."]}], "title": "Hunden med hatt", "id": "m1"},
+{"emoji": "🧊", "order": 2, "questions": [{"emoji": "", "en": "Frostle is sleeping in the fridge.", "kind": "build", "sv": "Frostle sover i kylskåpet.", "wrongEn": ["dog", "banana"], "wrongSv": ["hunden", "banan"]}, {"emoji": "🥶", "en": "It is cold in the fridge.", "kind": "choose", "sv": "Det är kallt i kylskåpet.", "wrongEn": ["It is hot in the oven.", "The fridge is a cat.", "It is cold on the moon."], "wrongSv": ["Det är varmt i ugnen.", "Kylskåpet är en katt.", "Det är kallt på månen."]}, {"emoji": "🧀", "en": "Frostle eats all the cheese.", "kind": "build", "sv": "Frostle äter all osten.", "wrongEn": ["bread", "dog"], "wrongSv": ["brödet", "hunden"]}, {"emoji": "", "en": "Vindle opens the fridge.", "kind": "choose", "sv": "Vindle öppnar kylskåpet.", "wrongEn": ["Vindle closes the window.", "The fridge opens Vindle.", "Vindle eats the fridge."], "wrongSv": ["Vindle stänger fönstret.", "Kylskåpet öppnar Vindle.", "Vindle äter kylskåpet."]}, {"emoji": "🥛", "en": "Frostle says hello to the milk.", "kind": "build", "sv": "Frostle säger hej till mjölken.", "wrongEn": ["goodbye", "juice"], "wrongSv": ["hejdå", "juicen"]}], "title": "Frostle i kylen", "id": "m2"},
+{"emoji": "🥖", "order": 3, "questions": [{"emoji": "", "en": "My dog can speak French.", "kind": "choose", "sv": "Min hund kan prata franska.", "wrongEn": ["My cat can eat French bread.", "My dog is French toast.", "My French can speak dog."], "wrongSv": ["Min katt kan äta franskbröd.", "Min hund är fattiga riddare.", "Min franska kan prata hund."]}, {"emoji": "☀️", "en": "My dog says bonjour every morning.", "kind": "build", "sv": "Min hund säger bonjour varje morgon.", "wrongEn": ["night", "cat"], "wrongSv": ["kväll", "katt"]}, {"emoji": "", "en": "The dog wears a little beret.", "kind": "choose", "sv": "Hunden har en liten basker.", "wrongEn": ["The dog eats a little bread.", "The beret wears a dog.", "The cat wears a big hat."], "wrongSv": ["Hunden äter ett litet bröd.", "Baskern har en hund.", "Katten har en stor hatt."]}, {"emoji": "🐻‍❄️", "en": "Frostle does not understand French.", "kind": "build", "sv": "Frostle förstår inte franska.", "wrongEn": ["English", "dog"], "wrongSv": ["engelska", "hund"]}, {"emoji": "☕", "en": "The dog drinks hot chocolate in Paris.", "kind": "choose", "sv": "Hunden dricker varm choklad i Paris.", "wrongEn": ["The cat drinks cold milk in Stockholm.", "Paris drinks the dog.", "The dog eats a croissant in the bath."], "wrongSv": ["Katten dricker kall mjölk i Stockholm.", "Paris dricker hunden.", "Hunden äter en croissant i badet."]}], "title": "Franska hunden", "id": "m3"},
+{"emoji": "🎸", "order": 4, "questions": [{"emoji": "", "en": "Frostle plays the guitar at night.", "kind": "build", "sv": "Frostle spelar gitarr på natten.", "wrongEn": ["sock", "morning"], "wrongSv": ["strumpa", "morgonen"]}, {"emoji": "🎤", "en": "The dogs are singing very loudly.", "kind": "choose", "sv": "Hundarna sjunger väldigt högt.", "wrongEn": ["The cats are sleeping very quietly.", "The dogs are eating the guitar.", "The singing is very dog."], "wrongSv": ["Katterna sover väldigt tyst.", "Hundarna äter gitarren.", "Sången är väldigt hund."]}, {"emoji": "😵", "en": "Vindle cannot sleep at all.", "kind": "build", "sv": "Vindle kan inte sova alls.", "wrongEn": ["eat", "dog"], "wrongSv": ["äta", "hund"]}, {"emoji": "🥁", "en": "Frostle has a band with three dogs.", "kind": "choose", "sv": "Frostle har ett band med tre hundar.", "wrongEn": ["Frostle has a bath with three fish.", "Three dogs have a cat.", "Frostle has a band with three bananas."], "wrongSv": ["Frostle har ett bad med tre fiskar.", "Tre hundar har en katt.", "Frostle har ett band med tre bananer."]}, {"emoji": "🎶", "en": "The neighbours love the music.", "kind": "build", "sv": "Grannarna älskar musiken.", "wrongEn": ["hate", "cat"], "wrongSv": ["hatar", "katten"]}], "title": "Rockstjärnan Frostle", "id": "m4"},
+{"emoji": "🌙", "order": 5, "questions": [{"emoji": "", "en": "Three dogs are dancing on the moon.", "kind": "choose", "sv": "Tre hundar dansar på månen.", "wrongEn": ["Three cats are sleeping on the sun.", "The moon is dancing on three dogs.", "Two dogs are eating the moon."], "wrongSv": ["Tre katter sover på solen.", "Månen dansar på tre hundar.", "Två hundar äter upp månen."]}, {"emoji": "🧀", "en": "The moon is made of cheese.", "kind": "build", "sv": "Månen är gjord av ost.", "wrongEn": ["sun", "milk"], "wrongSv": ["solen", "mjölk"]}, {"emoji": "🚀", "en": "The dogs fly in a rocket.", "kind": "choose", "sv": "Hundarna flyger i en raket.", "wrongEn": ["The cats swim in a boat.", "The rocket flies in the dogs.", "The dogs eat a rocket."], "wrongSv": ["Katterna simmar i en båt.", "Raketen flyger i hundarna.", "Hundarna äter en raket."]}, {"emoji": "👋", "en": "Frostle waves from the window.", "kind": "build", "sv": "Frostle vinkar från fönstret.", "wrongEn": ["door", "dog"], "wrongSv": ["dörren", "hunden"]}, {"emoji": "🌳", "en": "There are no trees on the moon.", "kind": "choose", "sv": "Det finns inga träd på månen.", "wrongEn": ["There are many cats on the sun.", "The moon has no dogs.", "There are trees in the fridge."], "wrongSv": ["Det finns många katter på solen.", "Månen har inga hundar.", "Det finns träd i kylskåpet."]}], "title": "Månhundarna", "id": "m5"},
+{"emoji": "🍕", "order": 6, "questions": [{"emoji": "", "en": "Frostle wants pizza for breakfast.", "kind": "build", "sv": "Frostle vill ha pizza till frukost.", "wrongEn": ["dinner", "fish"], "wrongSv": ["middag", "fisk"]}, {"emoji": "🍦", "en": "The dog wants ice cream for lunch.", "kind": "choose", "sv": "Hunden vill ha glass till lunch.", "wrongEn": ["The cat wants fish for dinner.", "The ice cream wants a dog.", "The dog wants a lunch for ice cream."], "wrongSv": ["Katten vill ha fisk till middag.", "Glassen vill ha en hund.", "Hunden vill ha lunch till glass."]}, {"emoji": "🥞", "en": "Vindle makes pancakes in the kitchen.", "kind": "build", "sv": "Vindle gör pannkakor i köket.", "wrongEn": ["bathroom", "pizza"], "wrongSv": ["badrummet", "pizza"]}, {"emoji": "🛏️", "en": "Frostle hides the pizza under the bed.", "kind": "choose", "sv": "Frostle gömmer pizzan under sängen.", "wrongEn": ["Frostle eats the bed under the pizza.", "The dog hides the cat in the bed.", "Frostle hides the pizza in the fridge."], "wrongSv": ["Frostle äter sängen under pizzan.", "Hunden gömmer katten i sängen.", "Frostle gömmer pizzan i kylskåpet."]}, {"emoji": "🥪", "en": "The dogs share a big sandwich.", "kind": "build", "sv": "Hundarna delar en stor smörgås.", "wrongEn": ["small", "cats"], "wrongSv": ["liten", "katterna"]}], "title": "Pizzafrukost", "id": "m6"},
+{"emoji": "🚲", "order": 7, "questions": [{"emoji": "", "en": "The small dog rides a bike to school.", "kind": "choose", "sv": "Den lilla hunden cyklar till skolan.", "wrongEn": ["The big school rides a dog.", "The small cat walks to the shop.", "The small bike eats the dog."], "wrongSv": ["Den stora skolan rider på en hund.", "Den lilla katten går till affären.", "Den lilla cykeln äter hunden."]}, {"emoji": "🐕", "en": "The teacher is a big brown dog.", "kind": "build", "sv": "Läraren är en stor brun hund.", "wrongEn": ["small", "cat"], "wrongSv": ["liten", "katt"]}, {"emoji": "🧺", "en": "Frostle sits in the bike basket.", "kind": "choose", "sv": "Frostle sitter i cykelkorgen.", "wrongEn": ["Frostle sleeps in the school bag.", "The basket sits in Frostle.", "The dog rides on Frostle."], "wrongSv": ["Frostle sover i skolväskan.", "Korgen sitter i Frostle.", "Hunden åker på Frostle."]}, {"emoji": "📚", "en": "The dogs learn English at school.", "kind": "build", "sv": "Hundarna lär sig engelska i skolan.", "wrongEn": ["French", "home"], "wrongSv": ["franska", "hemma"]}, {"emoji": "📝", "en": "The dog forgets his homework every day.", "kind": "choose", "sv": "Hunden glömmer sina läxor varje dag.", "wrongEn": ["The cat eats the homework every night.", "The homework forgets the dog.", "The dog does his homework on the moon."], "wrongSv": ["Katten äter läxorna varje kväll.", "Läxorna glömmer hunden.", "Hunden gör sina läxor på månen."]}], "title": "Cykelhunden", "id": "m7"},
+{"emoji": "👑", "order": 8, "questions": [{"emoji": "", "en": "Vindle's cat is the king of the sofa.", "kind": "build", "sv": "Vindles katt är kungen av soffan.", "wrongEn": ["queen", "dog"], "wrongSv": ["drottningen", "hund"]}, {"emoji": "🐶", "en": "The dogs must sit on the floor.", "kind": "choose", "sv": "Hundarna måste sitta på golvet.", "wrongEn": ["The dogs can sleep on the roof.", "The floor must sit on the dogs.", "The cats must sit in the sofa."], "wrongSv": ["Hundarna får sova på taket.", "Golvet måste sitta på hundarna.", "Katterna måste sitta i soffan."]}, {"emoji": "", "en": "Frostle wears a golden crown.", "kind": "build", "sv": "Frostle har en guldkrona.", "wrongEn": ["shoe", "dog"], "wrongSv": ["sko", "hund"]}, {"emoji": "🍽️", "en": "The king wants his dinner now.", "kind": "choose", "sv": "Kungen vill ha sin middag nu.", "wrongEn": ["The queen wants her breakfast later.", "The dinner wants the king.", "The king is the dinner now."], "wrongSv": ["Drottningen vill ha sin frukost sen.", "Middagen vill ha kungen.", "Kungen är middagen nu."]}, {"emoji": "🛋️", "en": "Everyone loves the king of the sofa.", "kind": "build", "sv": "Alla älskar soffans kung.", "wrongEn": ["hates", "dog"], "wrongSv": ["hatar", "hund"]}], "title": "Soffans kung", "id": "m8"}];
+const qs = m => Array.isArray(m.questions) ? m.questions.filter(q => q && q.en && q.sv) : (m.en && m.sv ? [m] : []);
+const firstImg = m => (qs(m).find(q => q.imageId) || {}).imageId || m.imageId || null;
+/* UI language: only the menu and the task instructions change. The tasks themselves are always answered in English. */
+const TX = {
+ sv:{hearts:"Hjärtan",mail:"Meddelanden",heroH:"Frostle och alla hundarna",loading:"Uppdragen laddas…",ofDone:(a,b)=>`${a} av ${b} lektioner klara.`,heroSub:"Svara alltid på engelska!",again:"Spela igen",nextL:"Nästa lektion",fetching:"Hämtar uppdrag…",fetchingP:"Hunden springer och hämtar dem.",unreach:"Uppdragen går inte att nå just nu",unreachP:"Kontrollera anslutningen. Sidan uppdateras själv när de kommer fram.",none:"Inga uppdrag än",noneP:"Läraren har inte lagt in några uppdrag än. Titta in snart igen.",mission:"Uppdrag",locked:"låst",nextTag:"Nästa!",qcount:n=>`${n} frågor`,demo:"",lockedToast:"🔒 Klara den förra lektionen först!",noQ:"Den här lektionen har inga frågor än.",askBuild:"Bygg meningen på engelska",askChoose:"Välj rätt mening på engelska",qOf:(a,b)=>`Fråga ${a} av ${b}`,meaning:"Det betyder",quit:"Avsluta lektionen",listen:"Lyssna",yourS:"Din mening",check:"Kolla svaret",yay:["Snyggt!","Ja, rätt!","Frostle är imponerad!","Perfekt!","Mjau-galet bra!"],almost:"Nästan!",noHearts:"Hjärtana är slut",right:"Rätt svar",retry:"Försök igen",cont:"Fortsätt",allDone:"Alla lektioner klara!",perfect:"Felfri lektion!",lDone:"Lektionen är klar!",stats:(t,m)=>`${t} frågor · ${m} fel · `,xpTot:x=>`${x} XP totalt.`,pizza:" Frostle och hundarna bjuder på pizza.",toMap:"Till kartan",close:"Stäng",noMsg:"Inga meddelanden än. När läraren skriver något dyker det upp här.",teacherDef:"Läraren",newMsg:f=>`Nytt meddelande från ${f}`,locale:"sv-SE",
+  cloudOn:"☁️ Dina framsteg sparas på ditt konto.",cloudOff:"💾 Framstegen sparas bara i den här webbläsaren.",cloudDenied:"🔒 Du kan bara titta på den här sidan, så framstegen sparas bara i den här webbläsaren. Be läraren ändra din behörighet så att du kan använda sidan.",
+  shopTitle:"Bytesboden",shopSub:"Byt dina diamanter mot mynt till hundarna!",diamonds:"Diamanter",bones:"Mynt",rate:"50 💎 = 1 🪙",today:(a,b)=>`Idag: ${a} av ${b} mynt`,trade:"Byt 50 💎 mot 1 🪙",needMore:n=>`Du behöver ${n} diamanter till. Klara fler lektioner!`,limitHit:"Du har hämtat 10 mynt idag. Kom tillbaka i morgon!",traded:"Toppen! Du fick ett mynt 🪙"},
+ en:{hearts:"Hearts",mail:"Messages",heroH:"Frostle and all the dogs",loading:"Loading missions…",ofDone:(a,b)=>`${a} of ${b} lessons done.`,heroSub:"Always answer in English!",again:"Play again",nextL:"Next lesson",fetching:"Fetching missions…",fetchingP:"The dog is running to get them.",unreach:"The missions can't be reached right now",unreachP:"Check your connection. The page updates by itself when they arrive.",none:"No missions yet",noneP:"The teacher hasn't added any missions yet. Check back soon.",mission:"Mission",locked:"locked",nextTag:"Next!",qcount:n=>`${n} questions`,demo:"Showing example missions because the saved ones can't be read in this view.",lockedToast:"🔒 Finish the previous lesson first!",noQ:"This lesson has no questions yet.",askBuild:"Build the sentence in English",askChoose:"Pick the right English sentence",qOf:(a,b)=>`Question ${a} of ${b}`,meaning:"It means",quit:"Quit the lesson",listen:"Listen",yourS:"Your sentence",check:"Check",yay:["Nice!","Woof woof, correct!","Frostle is impressed!","Perfect!","Purr-fect!"],almost:"Almost!",noHearts:"Out of hearts",right:"Correct answer",retry:"Try again",cont:"Continue",allDone:"All lessons done!",perfect:"Perfect lesson!",lDone:"Lesson complete!",stats:(t,m)=>`${t} questions · ${m} mistakes · `,xpTot:x=>`${x} XP in total.`,pizza:" Frostle and the dogs are buying pizza.",toMap:"Back to map",close:"Close",noMsg:"No messages yet. When the teacher writes something it shows up here.",teacherDef:"The teacher",newMsg:f=>`New message from ${f}`,locale:"en-GB",
+  cloudOn:"☁️ Your progress is saved to your account.",cloudOff:"💾 Progress is only saved in this browser.",cloudDenied:"🔒 You can only view this page, so progress is only saved in this browser. Ask your teacher to change your access so you can use the page.",
+  shopTitle:"The Bone Shop",shopSub:"Trade your diamonds for bones for the dogs!",diamonds:"Diamonds",bones:"Bones",rate:"50 💎 = 1 🪙",today:(a,b)=>`Today: ${a} of ${b} bones`,trade:"Trade 50 💎 for 1 🪙",needMore:n=>`You need ${n} more diamonds. Finish more lessons!`,limitHit:"You've collected 10 bones today. Come back tomorrow!",traded:"Woof! You got a bone 🪙"}
+};
+const T = () => TX[S.lang] || TX.sv;
+const EMOJIS = ["🐶","🐕","🐩","🦮","🐱","🐻‍❄️","🐻‍❄️","😺","🪙","🎾","🍕","🧀","🎸","🌙","🚀","👑","🎩","🧊","🛋️","🚲","🍌","🥖","🧦","👻","🌈","🦄","🏰","💎","⭐","🔥","🎮","🧱"];
+
+const $ = s => document.querySelector(s);
+const app = $("#app"), layer = $("#layer");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const norm = s => String(s||"").toLowerCase().replace(/[.,!?;:"“”]/g,"").replace(/\s+/g," ").trim();
+const words = s => String(s||"").replace(/[.!?]$/,"").split(/\s+/).filter(Boolean);
+const imgUrl = id => "";
+
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+const S = {
+  db:null, assets:null, tts:null, canEdit:false,
+  missions:[], messages:[], loaded:false, slow:false, demo:false,
+  view:"map", teacher:false,
+  lang: store.get("cato.lang","sv"),
+  prog: store.get("cato.prog",{done:{},xp:0}),
+  hearts: 5,
+  seenAt: store.get("cato.seen",0),
+  queue:[], qi:0, cur:null, pick:null, built:[], result:null,
+  popped: store.get("cato.popped",0)
+};
+
+/* Progress lives in the learner's own private db document (data/users/<id>/progress); localStorage is only a cache/fallback. */
+/* Merge this browser's progress with the account. Progress earned here before it could reach the account
+   (no savedAt, no syncedTo) is added on top once; after that this browser only mirrors the account. */
+function mergeProg(cloud, local, uid){
+  const fresh = !local.syncedTo && !local.savedAt;
+  const out = {...cloud, done: {...(local.done||{}), ...(cloud.done||{})}, syncedTo: uid};
+  if (fresh){
+    ["xp","bones","leaves"].forEach(k => { if (cloud[k]!=null || local[k]!=null) out[k] = (cloud[k]||0) + (local[k]||0); });
+    const pk = {...(cloud.perks||{})}; Object.entries(local.perks||{}).forEach(([k,v]) => { pk[k] = (pk[k]||0) + (v||0); }); out.perks = pk;
+    const seen = new Set((cloud.sent||[]).map(x => x.c)); out.sent = [...(cloud.sent||[]), ...(local.sent||[]).filter(x => !seen.has(x.c))].slice(-5);
+    out.best = Math.max(cloud.best||0, local.best||0);
+  }
+  return { prog: out, changed: fresh || Object.keys(out.done).length !== Object.keys(cloud.done||{}).length };
+}
+let saveTimer = null, saving = Promise.resolve();
+const progBody = () => ({ perks:S.prog.perks||{}, sent:S.prog.sent||[], boneAt:S.prog.boneAt||null, lastGame:S.prog.lastGame||"", pvBen:S.prog.pvBen||null, done: S.prog.done || {}, xp: S.prog.xp || 0, bones: S.prog.bones || 0, trades: S.prog.trades || {}, savedAt: Date.now() });
+function saveProg(){
+  store.set("cato.prog", S.prog);
+  if (!S.progRef || !S.cloud) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveTimer = null;
+    const body = progBody();
+    saving = saving.then(() => S.progRef.set(body)).catch(e => {
+      if (e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted")) { S.cloud = false; S.cloudDenied = true; render(); }
+    });
+  }, 400);
+}
+function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
+/* ---------- Read aloud: Claude voice where offered, otherwise the browser's own voices. Text is a string or [[text, "sv"|"en"], ...] ---------- */
+S.auto = store.get("cato.auto", false); S.sayText = {};
+const noEmoji = t => String(t||"").replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍]/gu,"").replace(/_{3,}/g," ... ").replace(/\s+/g," ").trim();
+const synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+let voices = {}, sayKey = null, sayRun = 0;
+function pickVoice(){ try{ const vs = synth.getVoices(); voices = { sv: vs.find(v=>/^sv/i.test(v.lang))||null, en: vs.find(v=>/^en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null }; }catch{} }
+if (synth){ pickVoice(); try{ synth.addEventListener("voiceschanged", pickVoice); }catch{} }
+const canSpeak = () => !!(S.tts || synth);
+const sayLbl = on => S.lang==="en" ? (on ? "Stop reading" : "Read aloud") : (on ? "Sluta läsa" : "Läs upp");
+function markSay(){ document.querySelectorAll("[data-say]").forEach(b=>{ const on=b.dataset.say===sayKey; b.setAttribute("aria-pressed",on); b.textContent=on?"⏹":"🔊"; b.setAttribute("aria-label",sayLbl(on)); }); }
+function stopSpeak(){ sayKey=null; sayRun++; try{ S.tts && S.tts.stop(); }catch{} try{ synth && synth.cancel(); }catch{} markSay(); }
+const asLines = x => (Array.isArray(x) ? x : [[x,"sv"]]).map(([t,l]) => [noEmoji(t), l||"sv"]).filter(l => l[0]);
+function speak(x, key){
+  const lines = asLines(x); if (!lines.length || !canSpeak()) return;
+  stopSpeak(); key = key || "x"; sayKey = key; const run = sayRun; markSay();
+  const done = () => { if (sayKey===key && sayRun===run){ sayKey=null; markSay(); } };
+  if (S.tts){
+    S.tts.speak(lines.map(([text,language]) => ({text, language}))).then(done, e => {
+      if (e && e.code==="not_granted"){ S.tts=null; hud(); if (synth && sayRun===run) return speak(x,key); }
+      done();
+    });
+    return;
+  }
+  lines.forEach(([t,l],i) => {
+    const u = new SpeechSynthesisUtterance(t); u.lang = l==="en" ? "en-GB" : "sv-SE"; if (voices[l]) u.voice = voices[l]; u.rate = .95;
+    if (i===lines.length-1){ u.onend=done; u.onerror=done; }
+    try{ synth.speak(u); }catch{ done(); }
+  });
+}
+function sayBtn(key, x){
+  if (!canSpeak()) return "";
+  S.sayText[key] = x; const on = sayKey===key;
+  return `<button class="say" data-say="${key}" aria-pressed="${on}" aria-label="${sayLbl(on)}">${on?"⏹":"🔊"}</button>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]"); if (!b) return;
+  const k = b.dataset.say; if (sayKey===k) stopSpeak(); else speak(S.sayText[k], k);
+});
+const endDot = s => /[.!?]$/.test(String(s).trim()) ? s : s+".";
+function qLines(c){
+  const t = T(), L = S.lang, en = L==="en";
+  const out = [[(c.q.kind==="build" ? t.askBuild : t.askChoose)+". "+t.meaning+":", L], [c.src, "sv"]];
+  if (c.q.kind==="build") out.push([en?"The words are:":"Orden är:", L], [c.bank.map(b=>b.w).join(", "), "en"]);
+  else { out.push([en?"The options are:":"Alternativen är:", L]); c.opts.forEach(o => out.push([endDot(o), "en"])); }
+  return out;
+}
+const trayLines = (c, ok) => [[ok ? (S.lang==="en"?"Correct!":"Rätt!") : T().right+":", S.lang], [endDot(c.tgt), "en"]];
+$("#read-btn").onclick = () => {
+  S.auto = !S.auto; store.set("cato.auto", S.auto); hud();
+  if (!S.auto) { stopSpeak(); return; }
+  S.lastAuto = null;
+  if (S.view==="lesson") render(); else speak(S.lang==="en" ? [["Reading aloud is on. I will read the questions and answers for you.","en"]] : "Uppläsning på. Jag läser upp frågorna och svaren åt dig.", "x");
+};
+
+
+/* ---------- HUD ---------- */
+function hud(){
+  $("#xp").textContent = S.prog.xp;
+  $("#bones").textContent = S.prog.bones || 0;
+  $("#shop-btn").setAttribute("aria-label", T().shopTitle);
+  $("#hearts").textContent = S.hearts;
+  $("#lang-sv").setAttribute("aria-pressed", S.lang==="sv");
+  $("#lang-en").setAttribute("aria-pressed", S.lang==="en");
+  $("#hearts-stat").title = T().hearts;
+  $("#mail-btn").setAttribute("aria-label", T().mail);
+  document.documentElement.lang = S.lang;
+  const unread = S.messages.filter(m => (m.at||0) > S.seenAt).length;
+  const b = $("#mail-badge"); b.hidden = !unread; b.textContent = unread;
+  const tb = $("#teach-btn"); tb.hidden = !S.canEdit; tb.setAttribute("aria-pressed", S.teacher);
+  const rb = $("#read-btn"); rb.hidden = !canSpeak(); rb.setAttribute("aria-pressed", S.auto); rb.textContent = "🔊 "+(S.lang==="en" ? "Read aloud" : "Läs upp");
+}
+const setLang = l => { S.lang=l; store.set("cato.lang",l); render(); };
+$("#lang-sv").onclick = () => setLang("sv");
+$("#lang-en").onclick = () => setLang("en");
+$("#teach-btn").onclick = () => { S.teacher=!S.teacher; S.view="map"; render(); };
+$("#mail-btn").onclick = openMail;
+$("#shop-btn").onclick = openShop;
+
+/* ---------- Render ---------- */
+function render(){
+  const shown = S.teacher ? "teacher" : S.view;
+  if (shown!==S.shown){ S.shown=shown; stopSpeak(); }
+  hud();
+  if (S.teacher) return renderTeacher();
+  if (S.view==="lesson") return renderLesson();
+  if (S.view==="done") return renderDone();
+  renderMap();
+}
+
+function nextId(){ const m = S.missions.find(m => !S.prog.done[m.id]); return m && m.id; }
+/* A lesson is open if it is done, or it is the first unfinished one. Editors may open any lesson to test. */
+function isOpen(id){
+  if (S.canEdit || (S.prog.done||{})[id]) return true;
+  return id === nextId();
+}
+
+function renderMap(){
+  const ms = S.missions;
+  const doneCount = ms.filter(m => S.prog.done[m.id]).length;
+  const t = T();
+  let h = `<section class="panel hero">
+    <div class="cato" aria-hidden="true">🐻‍❄️</div>
+    <div><h1>${t.heroH}</h1>
+    <p>${ms.length ? t.ofDone(doneCount, ms.length) : t.loading} ${t.heroSub}</p>
+    <p style="font-size:13px">${S.cloud ? t.cloudOn : S.cloudDenied ? t.cloudDenied : t.cloudOff}</p></div>
+    ${ms.length ? `<button class="btn green" id="play-all">${doneCount===ms.length&&ms.length?t.again:t.nextL}</button>`:""}
+  </section>`;
+  if (!S.loaded && !S.demo) {
+    h += `<div class="panel empty"><div style="font-size:50px">🐕</div><h2>${S.slow?t.unreach:t.fetching}</h2><p>${S.slow?t.unreachP:t.fetchingP}</p></div>`;
+  } else if (!ms.length) {
+    h += `<div class="panel empty"><div style="font-size:50px">🪙</div><h2>${t.none}</h2><p>${S.canEdit?"Öppna Lärarläge och skapa det första uppdraget. Du väljer emoji, meningar och bild.":t.noneP}</p>${S.canEdit?`<button class="btn" id="go-teach">Öppna Lärarläge</button>`:""}</div>`;
+  } else {
+    const nid = nextId();
+    h += `<div class="path">` + ms.map((m,i) => {
+      const x = [0,70,100,70,0,-70,-100,-70][i%8];
+      const done = !!S.prog.done[m.id];
+      const locked = !isOpen(m.id);
+      return `<div class="node ${locked?"is-locked":""}" style="--x:clamp(-28vw,${x}px,28vw)">
+        <button class="tile ${done?"done":""} ${m.id===nid?"next":""} ${locked?"locked":""}" data-play="${esc(m.id)}" ${locked?'aria-disabled="true"':""} aria-label="${t.mission} ${i+1}: ${esc(m.title||"")}${locked?` (${t.locked})`:""}">
+          ${m.id===nid?`<span class="next-tag">${t.nextTag}</span>`:""}
+          <span class="emo" aria-hidden="true">${esc(m.emoji||"🐾")}</span>
+          ${locked?`<span class="lock" aria-hidden="true">🔒</span>`:""}
+          ${done?`<span class="check">✓</span>`:""}
+          ${firstImg(m)?`<span class="img-dot" style="background-image:url('${imgUrl(firstImg(m))}')"></span>`:""}
+        </button>
+        <span class="lbl">${i+1}. ${esc(m.title||t.mission)} · ${t.qcount(qs(m).length)}</span>
+      </div>`;
+    }).join("") + `</div>`;
+  }
+  if (S.demo) h += `<p class="note">${t.demo}</p>`;
+  app.innerHTML = h;
+  app.querySelectorAll("[data-play]").forEach(b => b.onclick = () => startLesson(b.dataset.play));
+  const pa = $("#play-all"); if (pa) pa.onclick = () => startLesson(nextId() || (S.missions[0] && S.missions[0].id));
+  const gt = $("#go-teach"); if (gt) gt.onclick = () => { S.teacher=true; render(); };
+}
+
+/* ---------- Lesson ---------- */
+/* A lesson = one mission's questions (up to 5). Wrong answers go back to the end of the queue. */
+function startLesson(id){
+  const m = S.missions.find(x => x.id===id); if (!m) return;
+  if (!isOpen(id)) { toast(T().lockedToast); return; }
+  const n = qs(m).length; if (!n) { toast(T().noQ); return; }
+  S.lesson = { id, steps: [...Array(n).keys()], si: 0, total: n, right: 0, mistakes: 0 };
+  S.view="lesson"; if (S.hearts<=0) S.hearts=5; setupQ(); render(); window.scrollTo(0,0);
+}
+function setupQ(){
+  const L = S.lesson; const m = L && S.missions.find(x => x.id===L.id);
+  const q = m && qs(m)[L.steps[L.si]];
+  if (!q) { S.view="map"; S.cur=null; return; }
+  /* Tasks are always in English: the answer is the English sentence; the Swedish sentence is the meaning cue. */
+  const src = q.sv, tgt = q.en;
+  const wrong = (q.wrongEn || []).filter(Boolean);
+  S.cur = { m, q, src, tgt,
+    opts: q.kind==="build" ? null : shuffle([tgt, ...wrong.slice(0,3)]),
+    bank: q.kind==="build" ? shuffle([...words(tgt), ...wrong.flatMap(words)]).map((w,i)=>({w,i})) : null };
+  S.pick=null; S.built=[]; S.result=null; S.lastAuto=null; stopSpeak();
+}
+
+function renderLesson(){
+  const c = S.cur; if(!c){ S.view="map"; return render(); }
+  const L = S.lesson, pct = Math.round((L.right / L.total)*100);
+  const m = {...c.q, title: c.m.title, emoji: c.q.emoji || c.m.emoji};
+  const t = T();
+  const ask = m.kind==="build" ? t.askBuild : t.askChoose;
+  let h = `<div class="lesson">
+    <div class="ltop"><button class="x" id="quit" aria-label="${t.quit}">✕</button>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <span class="hearts">❤️ ${S.hearts}</span></div>
+    <section class="panel qcard">
+      <div class="qtag">${esc(m.title||t.mission)} · ${t.qOf(Math.min(L.right+1,L.total), L.total)} · ${ask}</div>
+      <div class="qhead"><div class="qemoji" aria-hidden="true">${esc(m.emoji||"🐾")}</div>
+        <div class="bubble"><span><small style="display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">${t.meaning} 🇸🇪</small>${esc(c.src)}</span>${sayBtn("q", qLines(c))}</div></div>
+      ${m.imageId?`<img class="qimg" src="${imgUrl(m.imageId)}" alt="" onerror="this.remove()">`:""}`;
+  if (m.kind==="build"){
+    h += `<div class="slots" aria-label="${t.yourS}" lang="en">${S.built.map((b,k)=>`<button class="word" data-unbuild="${k}" ${S.result?"disabled":""}>${esc(c.bank[b].w)}</button>`).join("")}</div>
+      <div class="bank">${c.bank.map((b,k)=>`<button class="word ${S.built.includes(k)?"used":""}" data-build="${k}" ${S.result?"disabled":""}>${esc(b.w)}</button>`).join("")}</div>`;
+  } else {
+    h += `<div class="opts" lang="en">${c.opts.map((o,k)=>`<button class="opt" data-opt="${k}" aria-pressed="${S.pick===k}" ${S.result?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+  }
+  h += `</section>`;
+  if (!S.result){
+    const ready = m.kind==="build" ? S.built.length>0 : S.pick!==null;
+    h += `<div class="row end"><button class="btn green" id="check" ${ready?"":"disabled"}>${t.check}</button></div>`;
+  } else {
+    const ok = S.result==="ok";
+    const yay = t.yay;
+    h += `<div class="panel tray ${ok?"ok":"no"}">
+      <div class="msg"><b>${ok ? yay[Math.floor(Math.random()*yay.length)] : (S.hearts>0?t.almost:t.noHearts)}</b>
+      <small>${ok?"":t.right+": "}<span lang="en">${esc(c.tgt)}</span></small>${sayBtn("r", trayLines(c, ok))}</div>
+      <div class="acts">${ok?`<button class="btn green" id="cont">${t.cont}</button>`:`<button class="btn ghost sm" id="retry">${t.retry}</button><button class="btn red" id="cont">${t.cont}</button>`}</div></div>`;
+  }
+  h += `</div>`;
+  app.innerHTML = h;
+
+  $("#quit").onclick = () => { S.view="map"; render(); };
+  app.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { S.pick=+b.dataset.opt; renderLesson(); });
+  app.querySelectorAll("[data-build]").forEach(b => b.onclick = () => { S.built.push(+b.dataset.build); renderLesson(); });
+  app.querySelectorAll("[data-unbuild]").forEach(b => b.onclick = () => { S.built.splice(+b.dataset.unbuild,1); renderLesson(); });
+  const ck = $("#check"); if (ck) ck.onclick = check;
+  const rt = $("#retry"); if (rt) rt.onclick = () => { if(S.hearts<=0) S.hearts=5; setupQ(); render(); };
+  const ct = $("#cont"); if (ct) ct.onclick = next;
+  if (S.auto){ const k=(S.result?"r":"q")+L.id+L.si; if (S.lastAuto!==k){ S.lastAuto=k; const key=S.result?"r":"q"; speak(S.sayText[key], key); } }
+}
+
+function check(){
+  const c = S.cur, L = S.lesson;
+  const ans = c.q.kind==="build" ? S.built.map(k=>c.bank[k].w).join(" ") : c.opts[S.pick];
+  const ok = norm(ans)===norm(c.tgt);
+  S.result = ok ? "ok" : "no";
+  if (ok){ L.right++; S.prog.xp += 2; saveProg(); }
+  else { L.mistakes++; S.hearts = Math.max(0, S.hearts-1); }
+  render();
+}
+function next(){
+  const L = S.lesson;
+  if (S.result==="no") L.steps.push(L.steps[L.si]);
+  L.si++;
+  if (L.si >= L.steps.length){
+    const first = !S.prog.done[L.id];
+    S.prog.done[L.id] = true; S.prog.xp += first ? 10 : 3; saveProg();
+    S.view="done"; confetti();
+  } else setupQ();
+  render(); window.scrollTo(0,0);
+}
+
+function renderDone(){
+  const L = S.lesson;
+  const all = S.missions.length && S.missions.every(m=>S.prog.done[m.id]);
+  const nid = nextId();
+  const perfect = L && L.mistakes===0;
+  const t = T();
+  app.innerHTML = `<section class="panel done-card">
+    <div class="big">${all?"🏆":perfect?"⭐":"🐶"}</div>
+    <h2>${all?t.allDone:perfect?t.perfect:t.lDone}</h2>
+    <p>${L?t.stats(L.total, L.mistakes):""}${t.xpTot(S.prog.xp)}${all?t.pizza:""}</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost" id="back">${t.toMap}</button>
+      ${nid?`<button class="btn green" id="nextl">${t.nextL}</button>`:""}
+    </div></section>`;
+  $("#back").onclick = () => { S.view="map"; render(); };
+  const nl=$("#nextl"); if(nl) nl.onclick = () => startLesson(nid);
+}
+/* ---------- Bone shop: 50 diamonds = 1 bone, at most 10 bones per day ---------- */
+const BONE_COST = 50, BONE_DAY_MAX = 10;
+const todayKey = () => { const d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+function bonesToday(){ const tr = S.prog.trades || {}; return tr.day === todayKey() ? (tr.count || 0) : 0; }
+function openShop(){
+  const draw = () => {
+    const t = T(), xp = S.prog.xp, got = bonesToday();
+    const canAfford = xp >= BONE_COST, underLimit = got < BONE_DAY_MAX;
+    const msg = !underLimit ? t.limitHit : !canAfford ? t.needMore(BONE_COST - xp) : "";
+    layer.innerHTML = `<div class="scrim"><div class="panel modal">
+      <h2>🪙 ${t.shopTitle} <button class="x" id="mclose" aria-label="${t.close}">✕</button></h2>
+      <p class="shop-msg">${t.shopSub}</p>
+      <div class="shop-top">
+        <div class="pile"><b>${xp}</b><span>💎 ${t.diamonds}</span></div>
+        <div class="arrow">${t.rate}</div>
+        <div class="pile"><b>${S.prog.bones||0}</b><span>🪙 ${t.bones}</span></div>
+      </div>
+      <div class="field" style="align-items:center"><label>${t.today(got, BONE_DAY_MAX)}</label>
+        <div class="limit" aria-hidden="true">${[...Array(BONE_DAY_MAX).keys()].map(k=>`<i class="${k<got?"on":""}">${k<got?"🪙":""}</i>`).join("")}</div></div>
+      ${msg?`<p class="shop-msg">${msg}</p>`:""}
+      <div class="row" style="justify-content:center"><button class="btn green" id="trade" ${canAfford&&underLimit?"":"disabled"}>${t.trade}</button></div>
+    </div></div>`;
+    $("#mclose").onclick = () => { layer.innerHTML=""; };
+    $("#trade").onclick = () => {
+      if (S.prog.xp < BONE_COST || bonesToday() >= BONE_DAY_MAX) return;
+      S.prog.xp -= BONE_COST;
+      S.prog.bones = (S.prog.bones || 0) + 1;
+      S.prog.trades = { day: todayKey(), count: bonesToday() + 1 };
+      saveProg(); hud(); draw();
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches){ const b=document.createElement("div"); b.className="bone-pop"; b.textContent="🪙"; document.body.appendChild(b); setTimeout(()=>b.remove(),1000); }
+      toast(T().traded);
+    };
+  };
+  draw();
+}
+
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const d=document.createElement("div"); d.className="confetti";
+  const cols=["#ffcf33","#2fc864","#ff4a5c","#4fa3ff","#fff"];
+  for(let i=0;i<50;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%5];p.style.animationDelay=Math.random()*.6+"s";d.appendChild(p);}
+  document.body.appendChild(d); setTimeout(()=>d.remove(),2600);
+}
+
+/* ---------- Teacher ---------- */
+function renderTeacher(){
+  let h = `<section class="panel hero"><div class="cato" aria-hidden="true">🛠️</div>
+    <div><h1>Lärarläge</h1><p>Skapa och ändra uppdrag, lägg till bilder och skicka meddelanden till den som gör lektionen.</p></div>
+    <button class="btn" id="new-m">+ Nytt uppdrag</button></section>
+    <h2 class="sect-h">Uppdrag <span style="font-size:16px;font-family:var(--f-body)">${S.missions.length} st</span></h2>`;
+  if (!S.missions.length) h += `<div class="panel empty"><div style="font-size:44px">🧱</div><h2>Bygg ditt första uppdrag</h2><p>Tryck på Nytt uppdrag. Varje uppdrag har en mening på engelska och en på svenska.</p></div>`;
+  else h += `<div class="tlist">` + S.missions.map((m,i)=>`<div class="titem">
+      <div class="e" aria-hidden="true">${esc(m.emoji||"🐾")}</div>
+      <div class="t"><b>${i+1}. ${esc(m.title||"Uppdrag")} ${firstImg(m)?"🖼️":""}</b><small>${qs(m).length} av ${QN} frågor ifyllda</small><small>🇬🇧 ${esc((qs(m)[0]||{}).en||"")}</small></div>
+      <div class="ctl"><button class="mini" data-up="${i}" ${i===0?"disabled":""} aria-label="Flytta upp">▲</button><button class="mini" data-down="${i}" ${i===S.missions.length-1?"disabled":""} aria-label="Flytta ner">▼</button><button class="mini" data-edit="${esc(m.id)}">Ändra</button></div>
+    </div>`).join("") + `</div>`;
+  h += `<h2 class="sect-h">Meddelanden <button class="btn sm" id="t-mail">✉️ Skriv meddelande</button></h2>
+    <div class="panel" style="padding:14px">${msgList(true)}</div>
+    <p class="note">Elevens framsteg och XP sparas i elevens egen webbläsare.</p>`;
+  app.innerHTML = h;
+  $("#new-m").onclick = () => editMission(null);
+  $("#t-mail").onclick = openMail;
+  app.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => editMission(S.missions.find(m=>m.id===b.dataset.edit)));
+  app.querySelectorAll("[data-up]").forEach(b => b.onclick = () => swap(+b.dataset.up, +b.dataset.up-1));
+  app.querySelectorAll("[data-down]").forEach(b => b.onclick = () => swap(+b.dataset.down, +b.dataset.down+1));
+  bindMsgDeletes(app);
+}
+async function swap(a,b){
+  const A=S.missions[a], B=S.missions[b]; if(!A||!B||!S.db) return;
+  let oa=A.order??a, ob=B.order??b; if(oa===ob){oa=a;ob=b;}
+  try { await S.db.doc("missions/"+A.id).update({order:ob}); await S.db.doc("missions/"+B.id).update({order:oa}); }
+  catch(e){ toast("Kunde inte flytta uppdraget."); }
+}
+
+function editMission(m){
+  const isNew = !m;
+  const blankQ = k => ({kind: k%2 ? "build" : "choose", en:"", sv:"", wrongEn:[], wrongSv:[], imageId:null});
+  const src = m ? JSON.parse(JSON.stringify(m)) : {emoji:"🐶", title:""};
+  const have = m ? (Array.isArray(src.questions) ? src.questions : [src]) : [];
+  const d = { emoji: src.emoji||"🐶", title: src.title||"",
+    questions: [...Array(QN).keys()].map(k => have[k] ? {...blankQ(k), ...have[k], wrongEn:have[k].wrongEn||[], wrongSv:have[k].wrongSv||[], imageId:have[k].imageId||null} : blankQ(k)) };
+  let t = 0, confirmDel=false, busy=false;
+  const draw = () => {
+    const q = d.questions[t];
+    const build = q.kind==="build";
+    layer.innerHTML = `<div class="scrim"><form class="panel modal" id="mform">
+      <h2>${isNew?"Nytt uppdrag":"Ändra uppdrag"} <button type="button" class="x" id="mclose" aria-label="Stäng">✕</button></h2>
+      <div class="field"><label for="f-emoji">Emoji</label>
+        <div class="emoji-row"><input class="in" id="f-emoji" maxlength="16" value="${esc(d.emoji)}"><span class="hint">Skriv eller klistra in vilken emoji du vill, eller välj nedan.</span></div>
+        <div class="palette">${EMOJIS.map(e=>`<button type="button" data-emo="${e}">${e}</button>`).join("")}</div></div>
+      <div class="field"><label for="f-title">Titel</label><input class="in" id="f-title" maxlength="60" value="${esc(d.title)}" placeholder="Frostle i kylen"></div>
+      <div class="field"><label>Lektionens ${QN} frågor</label><div class="seg" role="tablist">
+        ${d.questions.map((x,k)=>`<button type="button" role="tab" data-tab="${k}" aria-pressed="${k===t}">${x.en&&x.sv?"✓ ":""}Fråga ${k+1}</button>`).join("")}</div>
+        <span class="hint">Tomma frågor hoppas över. Varje fråga kan ha egen emoji och bild.</span></div>
+      <div class="field"><label for="f-qemoji">Emoji för fråga ${t+1} (valfritt)</label><input class="in" id="f-qemoji" maxlength="16" style="width:90px;font-size:24px;text-align:center" value="${esc(q.emoji||"")}" placeholder="${esc(d.emoji)}"></div>
+      <div class="field"><label>Typ av uppgift</label><div class="seg">
+        <button type="button" data-kind="choose" aria-pressed="${!build}">Välj rätt mening</button>
+        <button type="button" data-kind="build" aria-pressed="${build}">Bygg meningen</button></div></div>
+      <div class="field"><label for="f-en">Meningen på engelska</label><input class="in" id="f-en" value="${esc(q.en)}" placeholder="Frostle is sleeping in the fridge."></div>
+      <div class="field"><label for="f-sv">Vad den betyder på svenska (visas som ledtråd)</label><input class="in" id="f-sv" value="${esc(q.sv)}" placeholder="Frostle sover i kylskåpet."></div>
+      <div class="field"><label for="f-wen">${build?"Extra fel-ord på engelska":"Fel svar på engelska"}</label><textarea class="in" id="f-wen">${esc((q.wrongEn||[]).join("\n"))}</textarea><span class="hint">${build?"Ett ord per rad. De blandas in bland orden.":"Ett per rad, högst tre. Gör dem gärna knasiga."}</span></div>
+      <div class="field"><label>Bild till fråga ${t+1}</label><div class="imgbox">
+        ${q.imageId?`<img src="${imgUrl(q.imageId)}" alt="Frågans bild"><button type="button" class="btn ghost sm" id="img-rm">Ta bort bild</button>`:""}
+        ${S.assets?`<label class="btn blue sm" for="f-img" style="display:inline-block">${busy?"Laddar upp…":(q.imageId?"Byt bild":"Lägg till bild")}</label><input type="file" id="f-img" accept="image/png,image/jpeg,image/gif,image/webp" hidden>`:`<span class="hint">Bilder kan bara läggas till av den som redigerar sidan.</span>`}
+      </div></div>
+      ${confirmDel?`<div class="confirm"><span class="grow">Ta bort det här uppdraget för alla?</span><button type="button" class="btn ghost sm" id="del-no">Avbryt</button><button type="button" class="btn red sm" id="del-yes">Ta bort</button></div>`:""}
+      <div class="row">${isNew?"":`<button type="button" class="btn red sm grow" id="del">Ta bort</button>`}<span class="grow"></span>
+        <button type="button" class="btn ghost sm" id="mcancel">Avbryt</button><button type="submit" class="btn green sm" ${busy?"disabled":""}>Spara</button></div>
+    </form></div>`;
+    const grab = () => {
+      d.emoji=$("#f-emoji").value.trim()||"🐾"; d.title=$("#f-title").value.trim();
+      const cq = d.questions[t];
+      cq.emoji=$("#f-qemoji").value.trim();
+      cq.en=$("#f-en").value.trim(); cq.sv=$("#f-sv").value.trim();
+      cq.wrongEn=$("#f-wen").value.split("\n").map(s=>s.trim()).filter(Boolean);
+
+    };
+    const close = () => { layer.innerHTML=""; };
+    $("#mclose").onclick = close; $("#mcancel").onclick = close;
+    layer.querySelectorAll("[data-emo]").forEach(b=>b.onclick=()=>{ $("#f-emoji").value=b.dataset.emo; });
+    layer.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ grab(); t=+b.dataset.tab; draw(); });
+    layer.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>{ grab(); d.questions[t].kind=b.dataset.kind; draw(); });
+    const rm=$("#img-rm"); if(rm) rm.onclick=()=>{ grab(); d.questions[t].imageId=null; draw(); };
+    const fi=$("#f-img"); if(fi) fi.onchange=async()=>{
+      const f=fi.files[0]; if(!f) return; grab(); const tt=t; busy=true; draw();
+      try { const r = await S.assets.upload(f); d.questions[tt].imageId=r.id; }
+      catch(e){ toast(e && e.code==="too_large" ? "Bilden är för stor (max 20 MB)." : e && e.code==="unsupported_type" ? "Använd PNG, JPG, GIF eller WebP." : "Bilden kunde inte laddas upp."); }
+      busy=false; draw();
+    };
+    const del=$("#del"); if(del) del.onclick=()=>{ grab(); confirmDel=true; draw(); };
+    const dn=$("#del-no"); if(dn) dn.onclick=()=>{ confirmDel=false; draw(); };
+    const dy=$("#del-yes"); if(dy) dy.onclick=async()=>{ try{ await S.db.doc("missions/"+m.id).delete(); close(); toast("Uppdraget är borttaget."); }catch{ toast("Kunde inte ta bort uppdraget."); } };
+    $("#mform").onsubmit = async ev => {
+      ev.preventDefault(); grab();
+      const half = d.questions.findIndex(x => (!!x.en) !== (!!x.sv));
+      if(half>=0){ t=half; draw(); toast(`Fråga ${half+1} behöver en mening på både engelska och svenska.`); return; }
+      const filled = d.questions.filter(x => x.en && x.sv);
+      if(!filled.length){ toast("Fyll i minst en fråga."); return; }
+      if(!S.db){ toast("Uppdragen kan inte sparas i den här vyn."); return; }
+      const body={emoji:d.emoji,title:d.title||filled[0].en.slice(0,30),
+        questions: filled.map(x=>({kind:x.kind,emoji:x.emoji||"",en:x.en,sv:x.sv,wrongEn:x.wrongEn.slice(0,12),wrongSv:x.wrongSv.slice(0,12),imageId:x.imageId||null})),
+        order: isNew ? (Math.max(0,...S.missions.map(x=>x.order||0))+1) : (m.order??0)};
+      try{ await (isNew ? S.db.collection("missions").doc() : S.db.doc("missions/"+m.id)).set(body); close(); toast(isNew?"Uppdraget är skapat.":"Ändringarna är sparade."); }
+      catch(e){ toast(e && e.code==="quota_exceeded" ? "Det får inte plats fler uppdrag." : "Kunde inte spara. Försök igen."); }
+    };
+  };
+  draw();
+}
+
+/* ---------- Messages ---------- */
+function fmtTime(t){ try{ return new Date(t).toLocaleString(T().locale,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }catch{ return ""; } }
+function msgList(teacher){
+  if(!S.messages.length) return `<p style="margin:0;color:var(--muted)">${teacher?"Inga meddelanden skickade än.":T().noMsg}</p>`;
+  return `<div class="msgs">${S.messages.map(m=>`<div class="mitem ${!teacher&&(m.at||0)>S.seenAt?"new":""}">
+    <div class="who"><span>${esc(m.emoji||"💌")} ${esc(m.from||T().teacherDef)}</span><span><time>${fmtTime(m.at)}</time>${teacher&&S.canEdit?` <button class="mini" data-mdel="${esc(m.id)}" aria-label="Ta bort meddelande">🗑️</button>`:""}</span></div>
+    <p>${esc(m.text)}</p></div>`).join("")}</div>`;
+}
+function bindMsgDeletes(root){
+  root.querySelectorAll("[data-mdel]").forEach(b=>b.onclick=async()=>{ try{ await S.db.doc("messages/"+b.dataset.mdel).delete(); }catch{ toast("Kunde inte ta bort meddelandet."); } });
+}
+function openMail(){
+  const draw = () => {
+    layer.innerHTML = `<div class="scrim"><div class="panel modal">
+      <h2>✉️ ${T().mail} <button class="x" id="mclose" aria-label="${T().close}">✕</button></h2>
+      ${S.canEdit?`<form id="sendf" class="field" style="gap:10px">
+        <label for="m-text">Skriv till den som gör lektionen</label>
+        <textarea class="in" id="m-text" maxlength="500" placeholder="Bra jobbat! Frostle har ätit upp läxan igen 🐻‍❄️"></textarea>
+        <div class="row"><input class="in" id="m-from" maxlength="30" style="flex:1 1 140px;width:auto" value="${esc(store.get("cato.from","Läraren"))}" aria-label="Avsändare">
+        <input class="in" id="m-emo" maxlength="8" style="width:70px;text-align:center" value="💌" aria-label="Emoji">
+        <button class="btn green sm" type="submit">Skicka</button></div></form>`:""}
+      ${msgList(S.canEdit)}
+    </div></div>`;
+    $("#mclose").onclick = () => { layer.innerHTML=""; };
+    bindMsgDeletes(layer);
+    const f=$("#sendf"); if(f) f.onsubmit=async ev=>{
+      ev.preventDefault(); const t=$("#m-text").value.trim(); if(!t) return;
+      const from=$("#m-from").value.trim()||"Läraren"; store.set("cato.from",from);
+      try{ await S.db.collection("messages").add({text:t,from,emoji:$("#m-emo").value.trim()||"💌",at:Date.now()}); toast("Meddelandet är skickat."); draw(); }
+      catch(e){ toast("Kunde inte skicka. Försök igen."); }
+    };
+  };
+  draw();
+  const newest = Math.max(S.seenAt, ...S.messages.map(m=>m.at||0));
+  S.seenAt = newest; store.set("cato.seen", newest); hud();
+  const p=document.querySelector(".popmsg"); if(p) p.remove();
+}
+function maybePop(){
+  if (S.canEdit) return;
+  const m = S.messages[0]; if(!m || (m.at||0) <= S.seenAt || (m.at||0) <= S.popped) return;
+  S.popped = m.at; store.set("cato.popped", m.at);
+  const old=document.querySelector(".popmsg"); if(old) old.remove();
+  const d=document.createElement("div"); d.className="panel popmsg"; d.setAttribute("role","status");
+  d.innerHTML=`<div class="env">${esc(m.emoji||"💌")}</div><div class="tx"><b>${T().newMsg(esc(m.from||T().teacherDef))}</b><span>${esc(m.text)}</span></div>`;
+  d.onclick=openMail; document.body.appendChild(d); setTimeout(()=>d.remove(),9000);
+}
+
+/* ---------- Boot ---------- */
+render();
+const c = window.claude;
+if (!c || !c.use){ S.demo=true; S.missions=DEMO; render(); }
+else {
+  (async () => {
+    const [db, user, assets, tts] = await Promise.all([c.use("db"), c.use("user"), c.use("assets"), c.use("tts")]);
+    S.assets = assets; S.tts = tts;
+    let uid = null;
+    if (user) { try { S.canEdit = !!(await user.isOwner()); uid = await user.id(); } catch {} }
+    try { if (user && (await user.can("data.write")) === false) { S.cloudDenied = true; uid = null; } } catch {}
+    if (!db){ S.demo=true; S.missions=DEMO; render(); return; }
+    S.db = db;
+    if (uid) {
+      S.progRef = db.doc("data/users/" + uid + "/progress");
+      S.cloud = true;
+      let first = true;
+      S.progRef.onSnapshot(snap => {
+        if (snap.metadata.hasPendingWrites || saveTimer) return;
+        if (first && snap.metadata.fromCache) { if (snap.exists) { S.prog = {...S.prog, ...snap.data()}; render(); } return; }
+        if (first) {
+          first = false;
+          const local = store.get("cato.prog", {done:{},xp:0});
+          if (!snap.exists) {
+            /* First visit on this account: move this browser's progress up to the account. */
+            S.prog = {...local, syncedTo: uid}; saveProg();
+          } else {
+            const m = mergeProg(snap.data(), local, uid);
+            S.prog = m.prog; store.set("cato.prog", S.prog);
+            if (m.changed) saveProg();
+          }
+          render(); return;
+        }
+        S.prog = {...snap.data(), syncedTo: uid}; store.set("cato.prog", S.prog);
+        if (S.view !== "lesson") render(); else hud();
+      }, () => { S.cloud = false; render(); });
+    }
+    const timer = setTimeout(()=>{ S.slow=true; render(); }, 10000);
+    db.collection("missions").onSnapshot(snap => {
+      if (!snap.metadata.fromCache) { clearTimeout(timer); S.slow=false; }
+      S.loaded = true;
+      S.missions = snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order??0)-(b.order??0));
+      if (S.view==="lesson" && S.cur){ const fresh=S.missions.find(m=>m.id===S.cur.m.id); if(!fresh){ S.view="map"; } }
+      if (!layer.innerHTML || !document.querySelector("#mform")) render(); else hud();
+    }, () => { clearTimeout(timer); S.loaded=true; render(); });
+    db.collection("messages").orderBy("at","desc").limit(50).onSnapshot(snap => {
+      S.messages = snap.docs.map(d=>({id:d.id,...d.data()}));
+      hud(); if (S.teacher && S.view==="map" && !layer.innerHTML) render();
+      maybePop();
+    }, () => {});
+  })();
+}
+/* Skolleden-kopplingen: skicka mynt till Skolleden och köp diamantbelöningar som hjälper i lektionen. */
+(()=>{
+const PV='../../';
+const SALT='skolleden-26';
+const LKEY='cato';
+const IMG={petra:'../../bilder/vindle.svg',cato:'../../bilder/frostle.jpg',paco:'../../bilder/embrix.jpg'};
+const PERKS=[
+  {id:'petra',icon:'🦊',name:'Be Vindle om hjälp',cost:30,desc:'Vindle förklarar med enkla ord och visar nästan hela svaret.'},
+  {id:'cato',icon:'🐻‍❄️',name:'Frostle ger en ledtråd',cost:15,desc:'Frostle tar bort fel svar och visar hur svaret börjar.'},
+  {id:'paco',icon:'🪙',name:'Embrix gömmer ett mynt',cost:40,desc:'Hitta myntet på sidan. Då får du spela ett spel i 5 minuter.'},
+  {id:'liv',icon:'❤️',name:'Köp ett liv',cost:25,desc:'Du får ett hjärta till direkt.'}];
+const GAME_MIN=5;
+const A=()=>{const c=S.cur;return {key:S.lesson.id+':'+S.lesson.si,lang:'en',text:'Skriv meningen på engelska. På svenska betyder den: '+c.src,how:c.q.kind==='build'?'Tryck på de engelska orden i rätt ordning.':'Välj rätt engelsk mening.',opts:c.q.kind==='build'?c.bank.map(b=>b.w).join(', '):c.opts.join(' | '),answer:c.tgt,help:'På svenska betyder meningen: '+c.src}};
+const TOTAL=()=>S.missions.length;
+const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const h3=s=>{let h=5381;for(const ch of s)h=(((h<<5)+h)^ch.charCodeAt(0))>>>0;return ('000'+h.toString(36)).slice(-3)};
+const P=()=>{S.prog.perks=S.prog.perks||{};return S.prog.perks};
+const save=()=>{try{saveProg()}catch(x){}try{hud()}catch(x){}};
+
+/* ---------- styles ---------- */
+const st=document.createElement('style');st.textContent=`
+.pvx{margin-top:14px;padding-top:12px;border-top:2px dashed rgba(0,0,0,.15);display:grid;gap:10px;text-align:left}
+.pvx h3{margin:0;font-size:1.05rem}
+.pvx p{margin:0}
+.pvrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:rgba(0,0,0,.05)}
+.pvrow .ic{font-size:28px;width:34px;text-align:center;flex:0 0 auto}
+.pvrow .tx{flex:1;min-width:0}.pvrow .tx b{display:block}.pvrow .tx small{opacity:.8}
+.pvbtn{appearance:none;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;background:#2fa36b;color:#fff;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.pvbtn[disabled]{opacity:.45;cursor:default}.pvbtn.alt{background:#355c9c}.pvbtn.gold{background:#e3a21a;color:#1d1d1d}
+.pvlinks{display:flex;flex-wrap:wrap;gap:8px}
+.pvlinks a{font-size:.9rem}
+a.chip-btn.pvgo{text-decoration:none}
+a.chip-btn.pvgo.has{background:var(--coin);color:var(--ink);border-color:#000}
+#pvDock{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:40}
+#pvDock button{appearance:none;border:3px solid #1d2433;border-radius:16px;background:#fff8e6;color:#1d2433;font:inherit;font-weight:700;padding:6px 10px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 0 #1d2433;cursor:pointer;min-height:48px}
+#pvDock button img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+#pvDock button i{font-style:normal;background:#1d2433;color:#fff;border-radius:999px;padding:0 7px;font-size:.8rem}
+#pvBone{position:fixed;z-index:39;font-size:30px;line-height:1;background:none;border:0;cursor:pointer;opacity:.75;padding:6px;animation:pvwig 2.6s ease-in-out infinite;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+@keyframes pvwig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-18deg)}90%{transform:rotate(14deg)}95%{transform:rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){#pvBone{animation:none}}
+#pvLayer .pvscrim{position:fixed;inset:0;background:rgba(10,15,30,.55);display:grid;place-items:center;z-index:60;padding:16px}
+#pvLayer .pvcard{background:#fffdf7;color:#1d2433;border:3px solid #1d2433;border-radius:22px;box-shadow:0 8px 0 #1d2433;max-width:440px;width:100%;padding:18px;display:grid;gap:12px;max-height:92vh;overflow:auto}
+#pvLayer .pvwho{display:flex;align-items:center;gap:12px}
+#pvLayer .pvwho img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #1d2433;flex:0 0 auto}
+#pvLayer .pvbub{background:#fff;border:2px solid #1d2433;border-radius:16px;padding:12px 14px;font-size:1.15rem;line-height:1.45;min-height:3em}
+#pvLayer .pvbig{font-size:3rem;font-weight:800;text-align:center;letter-spacing:2px}
+#pvLayer canvas{width:100%;max-width:360px;aspect-ratio:1;display:block;margin:0 auto;border-radius:14px;background:#cfe9b8;touch-action:none}
+#pvLayer .pvpad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center}
+#pvLayer .pvpad button{height:56px;font-size:24px;border-radius:14px;border:3px solid #1d2433;background:#fff;cursor:pointer}
+#pvLayer .pvtop{display:flex;justify-content:space-between;align-items:center;font-weight:800;gap:8px}
+#pvLayer .pvx2{appearance:none;border:0;background:none;font-size:22px;cursor:pointer;min-width:44px;min-height:44px}
+`;document.head.appendChild(st);
+const layer2=document.createElement('div');layer2.id='pvLayer';document.body.appendChild(layer2);
+const close2=()=>{stopGame();layer2.innerHTML='';try{speechSynthesis.cancel()}catch(x){}};
+
+function speak(t){try{if(S.tts){S.tts.speak(t,{language:'sv'}).catch(()=>fallback(t));return}}catch(x){}fallback(t)}
+function fallback(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='sv-SE';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}}
+
+/* ---------- shop add-on ---------- */
+function extraHTML(){
+  const b=S.prog.bones||0,xp=S.prog.xp||0,pk=P(),sent=(S.prog.sent||[]).slice(-3).reverse();
+  return `<div class="pvx">
+    ${S.canEdit?`<h3>🛠️ Bara för dig som lärare</h3><div class="pvrow"><span class="ic">🎮</span><span class="tx"><b>Prova Embrix spel</b><small>Gratis, kostar inga diamanter. Eleven ser inte knapparna. Eleven får ett av spelen, aldrig samma två gånger i rad.</small></span></div><div class="pvlinks">${GAMES.map(g=>`<button class="pvbtn alt" data-pvtry="${g.id}">${e(g.name)}</button>`).join('')}</div><h3>📊 Elevens framsteg här</h3><div id="pvKids"><p>Hämtar…</p></div>`:''}
+    <h3>🏠 Skolleden</h3>
+    <p>Mynten du byter till dig här hamnar i din hög i Skolleden. Dina diamanter syns där också. Tryck på 🏠 uppe i hörnet eller här.</p>
+    <div class="pvlinks"><a class="pvbtn gold" data-pvgo href="${PV}" target="_self">🏠 ${b?'Lägg '+b+' mynt i Skolleden':'Visa mina diamanter i Skolleden'}</a></div>
+    ${sent.length?`<p style="font-size:.85rem;opacity:.8;margin:0">Kom mynten inte fram? <a href="${PV}#mynt-${sent[0].n}-${sent[0].c}" target="_blank" rel="noopener">Försök igen</a>. De räknas bara en gång.</p>`:''}
+    <h3>💎 Diamantbelöningar</h3>
+    <p>Köps bara med diamanter. Använd dem i lektionen.</p>
+    ${PERKS.map(p=>`<div class="pvrow"><span class="ic">${p.icon}</span><span class="tx"><b>${e(p.name)}${p.id==='liv'?` · du har ❤️ ${S.hearts}`:pk[p.id]?` · du har ${pk[p.id]}`:''}</b><small>${e(p.desc)}</small></span>
+      <button class="pvbtn" data-pvbuy="${p.id}" ${xp>=p.cost?'':'disabled'}>💎 ${p.cost}</button></div>`).join('')}
+  </div>`;
+}
+function attach(modal){
+  if(modal.querySelector('.pvx'))return;
+  modal.insertAdjacentHTML('beforeend',extraHTML());
+  const kb=modal.querySelector('#pvKids');if(kb)kids(kb);
+  modal.querySelectorAll('[data-pvtry]').forEach(b=>b.onclick=()=>{layer.innerHTML='';game(b.dataset.pvtry)});
+  const sb=modal.querySelector('#pvSend');
+  if(sb)sb.onclick=()=>{const n=S.prog.bones||0;if(!n)return;
+    const r=Math.random().toString(36).slice(2,7).padEnd(5,'x'),c=r+h3(n+'-'+r+SALT);
+    S.prog.bones=0;S.prog.sent=(S.prog.sent||[]).concat({n,c,t:Date.now()}).slice(-5);save();refresh(modal);
+    try{toast('🪙 '+n+' mynt är redo. Tryck på den gula knappen!')}catch(x){}};
+  modal.querySelectorAll('[data-pvbuy]').forEach(bt=>bt.onclick=()=>{const p=PERKS.find(x=>x.id===bt.dataset.pvbuy);
+    if(!p||(S.prog.xp||0)<p.cost)return;S.prog.xp-=p.cost;const pk=P();if(p.id==='liv'){S.hearts=(S.hearts||0)+1;try{toast('❤️ Du fick ett liv till! Nu har du '+S.hearts+'.')}catch(x){}}else pk[p.id]=(pk[p.id]||0)+1;save();try{if(S.view==='lesson')render()}catch(x){}
+    if(p.id!=='liv')try{toast(p.icon+' '+p.name+' är din!')}catch(x){}
+    if(p.id==='paco')placeBone(true);
+    refresh(modal);dock()});
+}
+function refresh(modal){const x=modal.querySelector('.pvx');if(x)x.remove();
+  const piles=modal.querySelectorAll('.pile b');if(piles[0])piles[0].textContent=S.prog.xp||0;if(piles[1])piles[1].textContent=S.prog.bones||0;
+  const tr=modal.querySelector('#trade');if(tr&&(S.prog.xp||0)<50)tr.disabled=true;
+  attach(modal)}
+/* One tap takes everything to Skolleden: all waiting bones go onto the bone pile there, and the diamond count is shown in its top bar. */
+const diaTag=()=>{const xp=Math.max(0,Math.min(999999,S.prog.xp||0));return 'dia-'+LKEY+'-'+xp+'-'+h3(LKEY+'-'+xp+SALT)};
+function goHref(commit){const n=Math.min(999,S.prog.bones||0);let h='#';
+  if(n){const r=Math.random().toString(36).slice(2,7).padEnd(5,'x'),c=r+h3(n+'-'+r+SALT);h+='mynt-'+n+'-'+c+'-';
+    if(commit){S.prog.bones=Math.max(0,(S.prog.bones||0)-n);S.prog.pvBen={n:((S.prog.pvBen||{}).n||0)+n,t:Date.now()};S.prog.sent=(S.prog.sent||[]).concat({n,c,t:Date.now()}).slice(-5);save();}}
+  return PV+h+diaTag()}
+document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('[data-pvgo]');if(!a)return;const n=S.prog.bones||0;a.href=goHref(true);
+  if(n)setTimeout(()=>{try{toast('🪙 '+n+' mynt är på väg till Skolleden!')}catch(x){}const m=document.querySelector('#layer .modal');if(m)refresh(m)},60)},true);
+const goChip=document.createElement('a');goChip.className='chip-btn pvgo';goChip.setAttribute('data-pvgo','');goChip.href=PV;
+{const sb0=document.getElementById('shop-btn');if(sb0)sb0.after(goChip);}
+const goLabel=()=>{const n=S.prog.bones||0,t='🏠'+(n?' +'+n+' 🪙':'');if(goChip.textContent!==t)goChip.textContent=t;goChip.setAttribute('aria-label',n?'Lägg '+n+' mynt i Skolleden':'Till Skolleden');goChip.classList.toggle('has',!!n)};
+goLabel();setInterval(goLabel,700);
+new MutationObserver(()=>{const m=document.querySelector('#layer .modal');if(m&&m.querySelector('#trade'))attach(m)}).observe(document.getElementById('layer'),{childList:true,subtree:true});
+
+/* ---------- progress the teacher can see (att/<id>, readable only by the owner) ---------- */
+const hm=t=>{const d=new Date(t),td=new Date();const day=d.toDateString()===td.toDateString()?'idag':d.toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'});return day+' kl '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+let stSig='',stOpen=0;
+function pushStatus(force){try{
+  if(!S.db||!S.progRef||!S.cloud||S.canEdit)return;const uid=String(S.progRef.path||'').split('/')[2];if(!uid)return;
+  const pk=P(),sent=(S.prog.sent||[]).reduce((n,x)=>n+(x.n||0),0);
+  const body={xp:S.prog.xp||0,bones:S.prog.bones||0,done:Object.keys(S.prog.done||{}).length,total:TOTAL(),sent,perks:{petra:pk.petra||0,cato:pk.cato||0,paco:pk.paco||0}};
+  const sig=JSON.stringify(body);if(!force&&sig===stSig&&Date.now()-stOpen<600000)return;stSig=sig;stOpen=Date.now();
+  S.db.doc('att/'+uid).set({...body,last:Date.now()}).catch(()=>{})}catch(x){}}
+setInterval(()=>pushStatus(false),4000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pushStatus(true)});
+async function kids(box){
+  if(!S.db){box.innerHTML='<p>Syns när sidan är öppnad i Claude.</p>';return}
+  try{const q=await new Promise((ok,no)=>{let un=null;un=S.db.collection('att').onSnapshot(v=>{ok(v);setTimeout(()=>un&&un(),0)},no)});const list=q.docs.map(d=>d.data()).sort((a,b)=>(b.last||0)-(a.last||0));
+    if(!list.length){box.innerHTML='<p>Inget än. Det syns här när eleven har öppnat lektionen inloggad i Claude.</p>';return}
+    box.innerHTML=list.map((k,i)=>`<div class="pvrow"><span class="ic">${i?'🧒':'⭐'}</span><span class="tx"><b>${list.length>1?'Elev '+(i+1)+' · ':''}Senast aktiv ${e(hm(k.last||0))}</b>
+      <small>💎 ${k.xp||0} · 🪙 ${k.bones||0} här · ${k.done||0} av ${k.total||'?'} klara · skickat ${k.sent||0} 🪙 till Skolleden<br>Belöningar kvar: 🦊 ${(k.perks||{}).petra||0} · 🐻‍❄️ ${(k.perks||{}).cato||0} · 🪙 ${(k.perks||{}).paco||0}</small></span></div>`).join('')}
+  catch(x){box.innerHTML='<p>Kunde inte hämta just nu.</p>'}}
+
+/* ---------- the shared bone pile from Skolleden, shown at the top together with this lesson's own bones ---------- */
+function takePv(){const m=(location.hash||'').match(/^#pv-(\d{1,5})-([a-z0-9]{3})$/);if(!m)return;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}
+  if(h3('pv-'+m[1]+SALT)!==m[2])return;S.prog.pvBen={n:+m[1],t:Date.now()};save();showBones()}
+const bonesEl=document.getElementById('bones');let showing=false;
+function showBones(){if(!bonesEl||showing)return;const pv=(S.prog.pvBen||{}).n;if(pv==null)return;const own=S.prog.bones||0,t=String(pv+own);
+  const sb=document.getElementById('shop-btn');if(sb)sb.title='Dina mynt: '+pv+' i Skolleden'+(own?' + '+own+' här':'');
+  if(bonesEl.textContent!==t){showing=true;bonesEl.textContent=t;showing=false}}
+if(bonesEl)new MutationObserver(showBones).observe(bonesEl,{childList:true,characterData:true,subtree:true});
+window.addEventListener('hashchange',takePv);takePv();setTimeout(showBones,1500);setInterval(showBones,3000);
+
+/* ---------- lesson dock ---------- */
+const dk=document.createElement('div');dk.id='pvDock';document.body.appendChild(dk);
+let sig='';
+function dock(){
+  const q=curQ(),pk=P();
+  const s=q?[q.key,pk.petra||0,pk.cato||0].join('|'):'';
+  if(s===sig)return;sig=s;
+  if(!q||!(pk.petra||pk.cato)){dk.innerHTML='';return}
+  dk.innerHTML=(pk.petra?`<button id="pvPetra" aria-label="Be Vindle om hjälp"><img src="${IMG.petra}" alt="">Hjälp <i>${pk.petra}</i></button>`:'')+
+    (pk.cato?`<button id="pvCato" aria-label="Frostle ger en ledtråd"><img src="${IMG.cato}" alt="">Ledtråd <i>${pk.cato}</i></button>`:'');
+  const a=dk.querySelector('#pvPetra');if(a)a.onclick=petra;
+  const b=dk.querySelector('#pvCato');if(b)b.onclick=cato;
+}
+function curQ(){try{return S.view==='lesson'&&S.cur&&!S.result?A():null}catch(x){return null}}
+setInterval(dock,500);
+
+/* ---------- Vindle ---------- */
+function use(id,q){S.pvUsed=S.pvUsed||{};const k=id+':'+q.key;if(S.pvUsed[k])return true;const pk=P();if(!pk[id])return false;pk[id]--;S.pvUsed[k]=1;save();sig='';dock();return true}
+const mask=s=>String(s).split(/(\s+)/).map(w=>{const L=[...w];if(!/\p{L}/u.test(w))return w;if(L.length<=2)return L[0]+'_'.repeat(L.length-1);L[1+Math.floor((L.length-2)/2)]='_';return L.join('')}).join('');
+function simple(q){
+  const hp=(q.help||'').trim();
+  return 'Svaret ser nästan ut så här: '+mask(q.answer)+' '+(hp?hp+(/[.!?]$/.test(hp)?'':'.')+' ':'')+'Nu klarar du resten själv!';
+}
+async function petra(){
+  const q=curQ();if(!q||!use('petra',q))return;
+  layer2.innerHTML=`<div class="pvscrim"><div class="pvcard" role="dialog" aria-label="Vindle hjälper dig">
+    <div class="pvtop"><div class="pvwho"><img src="${IMG.petra}" alt="Vindle"><b style="font-size:1.3rem">Vindle</b></div><button class="pvx2" id="pvC" aria-label="Stäng">✕</button></div>
+    <div class="pvbub" id="pvTxt">Vindle tänker…</div>
+    <div class="pvlinks"><button class="pvbtn alt" id="pvSay">🔊 Lyssna</button><button class="pvbtn" id="pvOk">Tack, Vindle!</button></div></div></div>`;
+  layer2.querySelector('#pvC').onclick=close2;layer2.querySelector('#pvOk').onclick=close2;
+  let txt='';
+  try{const sm=window.claude&&await window.claude.use('sample');
+    if(sm){const r=await sm(`Du är Vindle, en snäll och glad lärare. Eleven är ett barn som tycker att ${q.lang==='en'?'engelska':'svenska'} är svårt. Eleven kan inga grammatiska ord.
+Hjälp eleven så mycket att svaret nästan syns. Eleven ska bara behöva göra det sista lilla steget själv.
+Regler:
+- Skriv på lätt svenska. Korta meningar med högst 12 ord. Högst 4 meningar.
+- Använd inga grammatiska ord. Skriv till exempel aldrig verb, adjektiv, substantiv, pronomen, plural, singular, bisats, dåtid, presens, vokal, konsonant eller ändelse.
+- Säg nästan hela svaret. Säg till exempel hur svaret börjar, vilka alternativ som är fel, eller visa svaret med en bokstav som saknas.
+- Säg varför med ett enkelt exempel från vardagen.
+- Var varm och peppig. Inga listor och inga rubriker.
+Uppgift: ${q.text}
+Så svarar man: ${q.how}
+${q.opts?'Alternativen: '+q.opts+'\n':''}Rätt svar: ${q.answer}
+${q.help?'Lärarens förklaring: '+q.help+'\n':''}${q.lang==='en'?'Svaret är en mening på engelska. Skriv förklaringen på svenska, men skriv gärna början av den engelska meningen.\n':''}`,{modelTier:'quick',cache:false});txt=(r&&r.text||'').trim()}}catch(x){}
+  if(!txt)txt=simple(q);
+  const el=layer2.querySelector('#pvTxt');if(!el)return;el.textContent=txt;
+  layer2.querySelector('#pvSay').onclick=()=>speak(txt);speak(txt);
+}
+/* ---------- Frostle: removes wrong answers, shows how the answer starts, places the first words ---------- */
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+function trimOpts(c,isRight){
+  const wrong=c.opts.map((o,i)=>i).filter(i=>!isRight(c.opts[i]));const drop=Math.max(0,c.opts.length-2);
+  if(drop){const keep=pickOne(wrong);c.opts=c.opts.filter((o,i)=>isRight(o)||i===keep)}
+  return drop;
+}
+function startOf(ans,oneWord){
+  const t=String(ans).trim(),L=[...t];
+  if(oneWord||!/\s/.test(t))return {line:'Ordet börjar på '+L[0].toUpperCase()+' och har '+L.length+' bokstäver.',big:L[0]+' '+'_ '.repeat(L.length-1).trim()};
+  const w=t.split(/\s+/);return {line:'Det rätta svaret börjar så här:',big:w.slice(0,Math.min(2,w.length-1)).join(' ')+' …'};
+}
+const dropLine=n=>n?'Jag knuffade bort '+(n===1?'ett fel svar':n+' fel svar')+' med tassen. Nu är det bara två kvar.':'';
+function cato(){
+  const q=curQ();if(!q||!use('cato',q))return;
+  let h={lines:['Mjau. Läs frågan en gång till.'],big:''};try{h=catoAct()||h}catch(x){}
+  try{render()}catch(x){}
+  const intro=pickOne(['Psst! Frostle här.','Okej då, jag hjälper dig.','Mjau. Lyssna nu.']);
+  const lines=h.lines.filter(Boolean);
+  layer2.innerHTML=`<div class="pvscrim"><div class="pvcard" role="dialog" aria-label="Frostle ger en ledtråd">
+    <div class="pvtop"><div class="pvwho"><img src="${IMG.cato}" alt="Frostle"><b style="font-size:1.3rem">Frostle</b></div><button class="pvx2" id="pvC" aria-label="Stäng">✕</button></div>
+    <div class="pvbub">${e(intro)} ${lines.map(e).join(' ')}</div>${h.big?`<div class="pvbig" style="font-size:2rem;letter-spacing:1px;overflow-wrap:anywhere">${e(h.big)}</div>`:''}
+    <p style="margin:0;opacity:.8">Resten klarar du. Nu ska jag sova.</p>
+    <div class="pvlinks"><button class="pvbtn alt" id="pvSay">🔊 Lyssna</button><button class="pvbtn" id="pvOk">Tack, Frostle!</button></div></div></div>`;
+  layer2.querySelector('#pvC').onclick=close2;layer2.querySelector('#pvOk').onclick=close2;
+  const say=intro+' '+lines.join(' ')+(h.big?' '+h.big.replace(/[_…]/g,' '):'');layer2.querySelector('#pvSay').onclick=()=>speak(say);speak(say);
+}
+function buildHint(c,w,same){
+  const n=Math.min(w.length-1,Math.max(2,Math.ceil(w.length/2)));const used=new Set();const built=[];
+  w.slice(0,n).forEach(x=>{const k=c.bank.findIndex((b,i)=>same(b.w,x)&&!used.has(i));if(k>=0){used.add(k);built.push(k)}});
+  S.built=built;
+  return {lines:['Meningen har '+w.length+' ord.','Jag har lagt de '+n+' första orden åt dig. Fortsätt där!'],big:w.slice(0,n).join(' ')+' …'};
+}
+function catoAct(){
+  const c=S.cur;
+  if(c.q.kind==='build')return buildHint(c,words(c.tgt),(a,b)=>norm(a)===norm(b));
+  const n=trimOpts(c,o=>norm(o)===norm(c.tgt));S.pick=null;const s=startOf(c.tgt,false);
+  return {lines:[dropLine(n),'Den engelska meningen börjar så här:'],big:s.big};
+}
+/* ---------- Embrix gömda mynt ---------- */
+let boneEl=null;
+function placeBone(fresh){
+  if(boneEl){boneEl.remove();boneEl=null}
+  if(!(P().paco>0))return;
+  if(fresh||!S.prog.boneAt)S.prog.boneAt={x:Math.random()<.5?2+Math.random()*6:84+Math.random()*6,y:22+Math.random()*56};
+  boneEl=document.createElement('button');boneEl.id='pvBone';boneEl.textContent='🪙';boneEl.setAttribute('aria-label','Ett gömt mynt från Embrix');
+  boneEl.style.left=S.prog.boneAt.x+'%';boneEl.style.top=S.prog.boneAt.y+'%';
+  boneEl.onclick=()=>{const pk=P();if(!(pk.paco>0))return;pk.paco--;S.prog.boneAt=null;save();boneEl.remove();boneEl=null;game();if(pk.paco>0)setTimeout(()=>placeBone(true),GAME_MIN*60000+2000)};
+  document.body.appendChild(boneEl);
+}
+let G=null;
+const GAMES=[
+  {id:'snake',name:'Embrix-ormen',tip:'Styr Embrix till mynten. Tryck på en pil för att starta.'},
+  {id:'catch',name:'Fånga mynten',tip:'Flytta Embrix åt sidan och fånga mynten. Akta dig för Frostles snöbollar!'},
+  {id:'blocks',name:'Embrix-blocken',tip:'Vrid och flytta blocken. Fyll en hel rad så försvinner den.'}];
+function stopGame(){if(G){clearInterval(G.tick);clearInterval(G.clock);document.removeEventListener('keydown',G.key);G=null}}
+function pickGame(){const last=S.prog.lastGame;const pool=GAMES.filter(g=>g.id!==last);const g=pool[Math.floor(Math.random()*pool.length)];S.prog.lastGame=g.id;save();return g.id}
+function game(kind){
+  stopGame();kind=kind||pickGame();const meta=GAMES.find(g=>g.id===kind)||GAMES[0];
+  const pad=kind==='snake'?'<span></span><button data-k="up" aria-label="Upp">⬆️</button><span></span><button data-k="left" aria-label="Vänster">⬅️</button><button data-k="down" aria-label="Ner">⬇️</button><button data-k="right" aria-label="Höger">➡️</button>'
+    :kind==='catch'?'<button data-k="left" aria-label="Vänster">⬅️</button><span></span><button data-k="right" aria-label="Höger">➡️</button>'
+    :'<button data-k="left" aria-label="Vänster">⬅️</button><button data-k="up" aria-label="Vrid">🔄</button><button data-k="right" aria-label="Höger">➡️</button><span></span><button data-k="down" aria-label="Ner">⬇️</button><span></span>';
+  layer2.innerHTML=`<div class="pvscrim"><div class="pvcard" role="dialog" aria-label="${e(meta.name)}">
+    <div class="pvtop"><div class="pvwho"><img src="${IMG.paco}" alt="Embrix" style="width:56px;height:56px"><span>${e(meta.name)}</span></div><span id="pvT">${GAME_MIN}:00</span><span>🪙 <b id="pvS">0</b></span><button class="pvx2" id="pvC" aria-label="Sluta spela">✕</button></div>
+    <canvas id="pvCv" width="360" height="360"></canvas>
+    <p id="pvMsg" style="margin:0;text-align:center;font-weight:700">${e(meta.tip)}</p>
+    <div class="pvpad">${pad}</div></div></div>`;
+  const cv=layer2.querySelector('#pvCv'),cx=cv.getContext('2d');
+  const g=G={end:Date.now()+GAME_MIN*60000,best:0,sc:0};
+  const msg=t=>{const m=layer2.querySelector('#pvMsg');if(m)m.textContent=t};
+  const score=n=>{g.sc=n;g.best=Math.max(g.best,n);const s=layer2.querySelector('#pvS');if(s)s.textContent=n};
+  const emo=(t,x,y,sz)=>{cx.font=sz+'px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,x,y)};
+  const rr=(x,y,w,h,r)=>{cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h);cx.fill()};
+  let api;
+  if(kind==='snake'){
+    const N=15,C=360/N;
+    const reset=()=>{g.sn=[{x:7,y:7},{x:6,y:7},{x:5,y:7}];g.d={x:1,y:0};g.nd={x:1,y:0};g.dead=false;g.go=false;score(0);food()};
+    const food=()=>{do{g.f={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)}}while(g.sn.some(s=>s.x===g.f.x&&s.y===g.f.y))};
+    const draw=()=>{cx.fillStyle='#cfe9b8';cx.fillRect(0,0,360,360);cx.fillStyle='#c2e0a8';for(let i=0;i<N;i++)for(let j=0;j<N;j++)if((i+j)%2)cx.fillRect(i*C,j*C,C,C);
+      emo('🪙',g.f.x*C+C/2,g.f.y*C+C/2+1,C*.9);g.sn.forEach((s,i)=>{cx.fillStyle=i?'#8a5a2b':'#5b3a1a';rr(s.x*C+1,s.y*C+1,C-2,C-2,C*.18)});emo('🐶',g.sn[0].x*C+C/2,g.sn[0].y*C+C/2+1,C*.9)};
+    const turn=(x,y)=>{g.go=true;if(g.dead){reset();msg('Kör igen!');return}if(x===-g.d.x&&y===-g.d.y)return;g.nd={x,y}};
+    const step=()=>{if(g.dead||!g.go)return;g.d=g.nd;const h={x:g.sn[0].x+g.d.x,y:g.sn[0].y+g.d.y};
+      if(h.x<0||h.y<0||h.x>=N||h.y>=N||g.sn.some(s=>s.x===h.x&&s.y===h.y)){g.dead=true;msg('Krock! Du fick '+g.sc+' mynt. Tryck på en pil för att köra igen.');return}
+      g.sn.unshift(h);if(h.x===g.f.x&&h.y===g.f.y){score(g.sc+1);food()}else g.sn.pop();draw()};
+    reset();draw();g.tick=setInterval(step,230);
+    api={up:()=>turn(0,-1),down:()=>turn(0,1),left:()=>turn(-1,0),right:()=>turn(1,0)};
+  }else if(kind==='catch'){
+    g.px=180;g.items=[];g.t=0;g.lives=3;score(0);
+    const draw=()=>{const sky=cx.createLinearGradient(0,0,0,360);sky.addColorStop(0,'#bfe3ff');sky.addColorStop(1,'#e9f7ff');cx.fillStyle=sky;cx.fillRect(0,0,360,360);
+      cx.fillStyle='#8fd16a';cx.fillRect(0,330,360,30);
+      g.items.forEach(it=>emo(it.bad?'🧶':'🪙',it.x,it.y,30));emo('🐶',g.px,312,44);emo('❤️'.repeat(g.lives),56,18,16)};
+    const step=()=>{g.t++;const sp=2.2+Math.min(3,g.sc/12);
+      if(g.t%Math.max(14,34-g.sc)===0)g.items.push({x:20+Math.random()*320,y:-10,bad:g.sc>2&&Math.random()<.22});
+      g.items.forEach(it=>it.y+=sp);
+      g.items=g.items.filter(it=>{if(it.y>290&&it.y<330&&Math.abs(it.x-g.px)<34){if(it.bad){g.lives--;msg(g.lives>0?'Aj, en snöboll från Frostle! Akta!':'Hårbollarna vann. Vi börjar om!');if(g.lives<=0){g.lives=3;score(0);g.items=[]}}else score(g.sc+1);return false}return it.y<370});
+      if(g.dir)g.px=Math.max(24,Math.min(336,g.px+g.dir*7));draw()};
+    draw();g.tick=setInterval(step,33);
+    const hold=d=>{g.dir=d;clearTimeout(g.ht);g.ht=setTimeout(()=>{g.dir=0},220)};
+    api={left:()=>hold(-1),right:()=>hold(1),up:()=>{},down:()=>{}};
+    cv.addEventListener('pointermove',ev=>{if(ev.buttons||ev.pointerType!=='mouse'){const r=cv.getBoundingClientRect();g.px=Math.max(24,Math.min(336,(ev.clientX-r.left)/r.width*360))}});
+    cv.addEventListener('pointerdown',ev=>{const r=cv.getBoundingClientRect();g.px=Math.max(24,Math.min(336,(ev.clientX-r.left)/r.width*360))});
+  }else{
+    const W=10,H=12,C=30,X0=(360-W*C)/2;
+    const SH=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]];
+    const COL=['#ffcf33','#4fa3ff','#ff7a59','#2fc864','#b07cff','#ff4a5c','#2ec5c5'];
+    const reset=()=>{g.b=[...Array(H)].map(()=>Array(W).fill(0));score(0);spawn()};
+    const spawn=()=>{const i=Math.floor(Math.random()*SH.length);g.p={m:SH[i].map(r=>r.slice()),c:i+1,x:Math.floor((W-SH[i][0].length)/2),y:0};if(hit(g.p.m,g.p.x,g.p.y)){msg('Fullt! Vi börjar om.');g.b=[...Array(H)].map(()=>Array(W).fill(0))}};
+    const hit=(m,x,y)=>m.some((r,j)=>r.some((v,i)=>v&&(x+i<0||x+i>=W||y+j>=H||(y+j>=0&&g.b[y+j][x+i]))));
+    const rot=m=>m[0].map((_,i)=>m.map(r=>r[i]).reverse());
+    const lock=()=>{g.p.m.forEach((r,j)=>r.forEach((v,i)=>{if(v&&g.p.y+j>=0)g.b[g.p.y+j][g.p.x+i]=g.p.c}));
+      let n=0;g.b=g.b.filter(r=>{if(r.every(Boolean)){n++;return false}return true});while(g.b.length<H)g.b.unshift(Array(W).fill(0));
+      if(n){score(g.sc+n*(n+1)/2);msg(n>1?'Hurra! '+n+' rader på en gång!':'Snyggt! En rad borta.')}spawn()};
+    const fall=()=>{if(!hit(g.p.m,g.p.x,g.p.y+1))g.p.y++;else lock();draw()};
+    const draw=()=>{cx.fillStyle='#1d2a4a';cx.fillRect(0,0,360,360);cx.fillStyle='#24345c';cx.fillRect(X0,0,W*C,H*C);
+      const cell=(i,j,c)=>{cx.fillStyle=COL[c-1];rr(X0+i*C+1,j*C+1,C-2,C-2,6);cx.fillStyle='rgba(255,255,255,.25)';rr(X0+i*C+4,j*C+4,C-8,6,3)};
+      g.b.forEach((r,j)=>r.forEach((v,i)=>v&&cell(i,j,v)));g.p.m.forEach((r,j)=>r.forEach((v,i)=>v&&cell(g.p.x+i,g.p.y+j,g.p.c)));
+      emo('🐶',X0/2,40,30);emo('🪙',360-X0/2,40,26)};
+    reset();draw();g.tick=setInterval(fall,650);
+    api={left:()=>{if(!hit(g.p.m,g.p.x-1,g.p.y)){g.p.x--;draw()}},right:()=>{if(!hit(g.p.m,g.p.x+1,g.p.y)){g.p.x++;draw()}},
+      up:()=>{const m=rot(g.p.m);for(const dx of [0,-1,1,-2,2])if(!hit(m,g.p.x+dx,g.p.y)){g.p.m=m;g.p.x+=dx;draw();return}},down:()=>fall()};
+  }
+  g.key=ev=>{const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[ev.key];if(k){ev.preventDefault();api[k]()}};
+  document.addEventListener('keydown',g.key);
+  layer2.querySelectorAll('[data-k]').forEach(b=>{b.onclick=()=>api[b.dataset.k]();if(kind==='catch'){let iv;b.onpointerdown=()=>{api[b.dataset.k]();clearInterval(iv);iv=setInterval(()=>api[b.dataset.k](),120)};b.onpointerup=b.onpointerleave=()=>clearInterval(iv)}});
+  if(kind==='snake'){let sx=0,sy=0;cv.addEventListener('pointerdown',ev=>{sx=ev.clientX;sy=ev.clientY});
+    cv.addEventListener('pointerup',ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;Math.abs(dx)>Math.abs(dy)?api[dx>0?'right':'left']():api[dy>0?'down':'up']()})}
+  layer2.querySelector('#pvC').onclick=close2;
+  g.clock=setInterval(()=>{const left=Math.max(0,g.end-Date.now()),m=Math.floor(left/60000),s=Math.floor(left/1000)%60;const t=layer2.querySelector('#pvT');if(t)t.textContent=m+':'+String(s).padStart(2,'0');
+    if(!left){const best=Math.max(g.best,g.sc);stopGame();layer2.querySelector('.pvcard').innerHTML=`<div class="pvwho"><img src="${IMG.paco}" alt="Embrix"><b style="font-size:1.3rem">Embrix</b></div><div class="pvbub">Tiden är slut! Du fick som mest ${best} mynt. Bra spelat. Nu kör vi lektionen igen!</div><button class="pvbtn" id="pvOk">Tillbaka</button>`;layer2.querySelector('#pvOk').onclick=close2;speak('Tiden är slut! Bra spelat. Nu kör vi lektionen igen!')}},500);
+}
+/* show the hidden bone once progress has loaded */
+let tries=0;const w=setInterval(()=>{tries++;if(S.prog&&(P().paco>0||tries>20)){clearInterval(w);placeBone(false)}},500);
+})();
+
+})();
+</script>
+
+<link rel="stylesheet" href="../tema.css">
+</body></html>

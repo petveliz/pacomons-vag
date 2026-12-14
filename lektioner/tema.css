@@ -1,0 +1,86 @@
+/* Skolleden-tema för lektionerna: samma skymningsvärld som skolleden.com.
+   Läggs sist i varje lektion så att den vinner över lektionens egna stilar. */
+:root{
+  --sky:#6A4FB8; --sky-2:#4B3690; --deep:#1B1530; --ink:#2B1F45;
+  --panel:#FFF8F0; --panel-2:#F3EAFB; --line:#E2D2F0;
+  --coin:#FFC94D; --coin-dk:#C98F12;
+  --good:#2FB57E; --good-dk:#1E8A5E; --bad:#FF6B57; --bad-dk:#C9412F;
+  --muted:#6E5E8A;
+  --f-display:Fredoka,Nunito,"Arial Rounded MT Bold",sans-serif;
+  --f-body:Nunito,"Segoe UI",system-ui,sans-serif;
+  --plum:#2B1F45; --glass:rgba(38,26,58,.74); --edge:rgba(255,255,255,.18);
+}
+html,body{background:#2A2048}
+body{background:#2A2048 url(../../bilder/bakgrund.jpg) center/cover fixed!important;color:var(--ink)}
+body::after{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(27,21,48,.6),rgba(27,21,48,.2) 40%,rgba(27,21,48,.65));pointer-events:none;z-index:0}
+.hud,.wrap,#app,#layer,#pvLayer,#pvDock,.toast,.popmsg,.scrim,.confetti{position:relative;z-index:2}
+.hud{position:sticky;z-index:6}
+.scrim,.confetti,.popmsg,.toast,#pvDock{position:fixed}
+.scrim{z-index:20}.confetti{z-index:25}.toast{z-index:30}#pvDock{z-index:40}
+h1,h2,h3,.logo,.btn,.sect-h,.next-tag{font-family:var(--f-display)!important;font-weight:600}
+
+/* topplisten som glas */
+.hud{background:rgba(27,21,48,.72)!important;border-bottom:1px solid var(--edge)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(10,6,24,.35)}
+.logo{text-shadow:0 2px 10px rgba(0,0,0,.4)!important;font-weight:700}
+.logo .blk{background:linear-gradient(160deg,#FFB089,#FF7A5C)!important;border:0!important;border-radius:12px!important;box-shadow:0 4px 14px rgba(255,122,92,.45)!important;transform:none!important;overflow:hidden}
+.logo .blk img{border-radius:12px}
+.stat,.chip-btn,.dir{background:rgba(255,255,255,.08)!important;border:1px solid var(--edge)!important;border-radius:999px!important}
+.chip-btn[aria-pressed="true"],.dir button[aria-pressed="true"]{background:var(--coin)!important;color:var(--plum)!important;border-color:transparent!important}
+a.chip-btn.pvgo.has{background:var(--coin)!important;color:var(--plum)!important}
+.badge{border-color:var(--deep)!important}
+
+/* kort och paneler: krämiga glasrutor */
+.panel,.titem{background:rgba(255,248,240,.94)!important;border:1px solid rgba(255,255,255,.6)!important;border-radius:22px!important;box-shadow:0 18px 40px rgba(10,6,24,.35)!important}
+.panel{backdrop-filter:blur(10px)}
+.hero h1,.done-card h2,.modal h2,.empty h2{color:var(--plum)}
+.sect-h{color:#FFF7EE!important;text-shadow:0 2px 12px rgba(0,0,0,.45)!important}
+.note{color:#FFF7EE!important;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+/* knappar */
+.btn{border:0!important;border-radius:16px!important;box-shadow:0 6px 0 rgba(43,31,69,.55),0 10px 22px rgba(10,6,24,.3)!important;text-transform:none!important;letter-spacing:0!important;font-weight:600}
+.btn:active{box-shadow:0 1px 0 rgba(43,31,69,.55)!important}
+.btn{background:linear-gradient(180deg,#FFD978,#FFC94D)!important;color:var(--plum)!important}
+.btn.green{background:linear-gradient(180deg,#FF9473,#FF7A5C)!important;color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.25)!important}
+.btn.blue{background:linear-gradient(180deg,#8E74E0,#6A4FB8)!important;color:#fff!important}
+.btn.red{background:linear-gradient(180deg,#FF8A78,#E5533F)!important;color:#fff!important}
+.btn.ghost{background:#fff!important;color:var(--plum)!important}
+.btn:disabled{background:#D9D0E6!important;color:#7A6E90!important;box-shadow:none!important}
+.x,.mini{border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:0 3px 0 var(--line)!important;background:#fff!important;color:var(--plum)!important}
+.pvbtn{border-radius:14px!important;background:linear-gradient(180deg,#FF9473,#FF7A5C)!important}
+.pvbtn.alt{background:linear-gradient(180deg,#8E74E0,#6A4FB8)!important}
+.pvbtn.gold{background:linear-gradient(180deg,#FFD978,#FFC94D)!important;color:var(--plum)!important}
+
+/* stigen med uppdrag */
+.tile{border:1px solid rgba(255,255,255,.7)!important;border-radius:22px!important;background:linear-gradient(160deg,#FFF8F0,#F1E4FA)!important;box-shadow:0 8px 0 rgba(43,31,69,.55),0 16px 30px rgba(10,6,24,.4)!important}
+.tile.done{background:linear-gradient(160deg,#FFE7A3,#FFC94D)!important}
+.tile.locked{background:rgba(120,100,160,.55)!important;filter:none!important;border-color:var(--edge)!important}
+.tile .check{border:2px solid #fff!important;background:var(--good)!important}
+.tile .img-dot{border:2px solid #fff!important}
+.node .lbl{background:rgba(27,21,48,.78)!important;border:1px solid var(--edge)!important;border-radius:12px!important;backdrop-filter:blur(8px)}
+.node.is-locked .lbl{background:rgba(27,21,48,.55)!important}
+.next-tag{border:0!important;border-radius:999px!important;background:var(--coral,#FF7A5C)!important;color:#fff!important;box-shadow:0 4px 12px rgba(255,122,92,.5)}
+
+/* lektionsvyn */
+.bar{border:1px solid var(--edge)!important;background:rgba(255,255,255,.16)!important;border-radius:999px!important}
+.bar>i{background:linear-gradient(90deg,#7FE0B5,#2FB57E)!important;border-radius:999px}
+.hearts{text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.qtag{color:#7A5BC9!important}
+.bubble{border-radius:18px!important}
+.opt,.word,.say,.in,.seg button,.palette button{border-radius:14px!important}
+.opt[aria-pressed="true"],.seg button[aria-pressed="true"]{border-color:#7A5BC9!important;background:#EFE6FF!important;box-shadow:0 4px 0 #7A5BC9!important}
+.qimg,.imgbox img{border:1px solid var(--line)!important;border-radius:16px!important}
+.say[aria-pressed="true"]{background:var(--coin)!important;border-color:var(--coin-dk)!important}
+.tray{border-radius:22px!important}
+.tray.ok{background:#E4F8EE!important}
+.tray.no{background:#FFE8E3!important}
+.limit i.on{border-color:var(--coin-dk)!important}
+.toast{background:rgba(27,21,48,.9)!important;border:1px solid var(--edge)!important;border-radius:14px!important;backdrop-filter:blur(10px)}
+.scrim{background:rgba(20,14,36,.72)!important;backdrop-filter:blur(4px)}
+.confetti i{border:0!important;border-radius:3px}
+#pvDock button{border:1px solid var(--line)!important;border-radius:999px!important;box-shadow:0 6px 18px rgba(10,6,24,.35)!important}
+#pvLayer .pvcard{border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:0 20px 50px rgba(10,6,24,.5)!important}
+#pvLayer .pvwho img,#pvLayer .pvbub{border-color:var(--line)!important}
+#pvLayer .pvpad button{border:1px solid var(--line)!important}
+
+/* sådant som bara fungerade inne i Claude: meddelanden till läraren */
+#mail-btn,.mail-btn,[data-mail]{display:none!important}

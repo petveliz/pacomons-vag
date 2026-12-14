@@ -164,6 +164,15 @@ button{cursor:pointer;touch-action:manipulation}
 .row .rest{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#BFE3F7;color:#2A4A6A}
 .row .rest svg{width:20px;height:20px}
 .tmr{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.ovn{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.ovn h3{font-size:1.15rem}
+.ovn-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ovn a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--edge);text-decoration:none;color:var(--ink);transition:transform .12s,background .12s}
+.ovn a:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+.ovn a .oi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(160deg,rgba(255,176,137,.35),rgba(255,122,92,.25))}
+.ovn a b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:.98rem;line-height:1.15}
+.ovn a small{display:block;color:var(--mut);font-weight:700;font-size:.8rem}
+@media (max-width:420px){.ovn-g{grid-template-columns:1fr}}
 .tmr h3{font-size:1.15rem;margin-bottom:4px}
 .tmr p{display:flex;gap:10px;font-weight:700;font-size:.92rem}
 .tmr p span:first-child{color:var(--mut);width:46px;flex:none;font-variant-numeric:tabular-nums}
@@ -310,6 +319,7 @@ dialog.pop::backdrop{background:rgba(12,8,28,.7);backdrop-filter:blur(4px)}
       <div class="now glass" id="detail"></div>
       <div class="list glass" id="list"></div>
       <div class="goal glass" id="goalBox"></div>
+      <div class="ovn glass" id="ovnBox"></div>
       <div class="tmr glass" id="tmr"></div>
       <p class="sample">Exempeldata: schema och lärare är påhittade.</p>
     </aside>
@@ -511,7 +521,7 @@ function seed(){return{
    L('11:00','11:40','Lunch','',''),
    L('12:40','14:00','Idrott och hälsa','Karim','Ute om det är fint väder.')]},
   {greet:'',from:'',away:'PRAO hela dagen. Lycka till!',home:'',les:[]}],
- links:{'Matte':'https://nomp.se'},
+ links:{},
  lines:{done:['Snyggt! Tre mynt till dig.','Du gjorde det. Vi går vidare.','Jag är så glad att jag sprakar!','Stark! Ett stopp närmare hem.'],
   cold:['Jag sitter på min isbit. Stör inte.','Bra jobbat. Säg inget till Embrix att jag sa det.','Embrix åt en sten igen. Den var krispig, tydligen.','Det är kallt här. Precis som jag vill ha det.','Hm. Inte illa.'],
   home:['Hela dagen klar! Nu går vi hem.','Du klarade allt. Jag ska äta en sten och vila.'],
@@ -528,6 +538,35 @@ let D;
 try{D=JSON.parse(localStorage.getItem(DATA_KEY)||'null')}catch(e){D=null}
 if(!D||D.v!==1||!Array.isArray(D.days)||D.days.length!==5)D=seed();
 function saveD(){try{localStorage.setItem(DATA_KEY,JSON.stringify(D))}catch(e){}}
+/* övningarna: egna sidor under lektioner/, kopplade till ämnena */
+const LEKT=[
+ {k:'cato',n:'Frostle & hundarna',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-hundarna/'},
+ {k:'paco',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
+ {k:'resa',n:'Upptäcksresan',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
+ {k:'matte',n:'Räkna med trion',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-trion/'}];
+const LEKT_SUB={Engelska:'cato',Svenska:'paco',Geografi:'resa',SO:'resa',Matte:'matte'};
+const L_SALT='skolleden-26',h3=s=>{let h=5381;for(const ch of s)h=(((h<<5)+h)^ch.charCodeAt(0))>>>0;return ('000'+h.toString(36)).slice(-3)};
+if(D.links&&D.links.Matte==='https://nomp.se')delete D.links.Matte;
+D.lekt=D.lekt||{};D.recv=D.recv||[];
+function lektUrl(k){const l=LEKT.find(x=>x.k===k);if(!l)return '';const n=Math.max(0,Math.min(99999,D.coins|0));return l.url+'#pv-'+n+'-'+h3('pv-'+n+L_SALT)}
+/* svar från en övning: #mynt-N-KOD-dia-NYCKEL-XP-KOD och #nomp */
+function takeLekt(){
+ const h=location.hash.slice(1);if(!/^(mynt-|dia-|nomp)/.test(h))return false;
+ let msg='',go='vag';
+ const m=h.match(/mynt-(\d{1,3})-([a-z0-9]{5})([a-z0-9]{3})/);
+ if(m&&h3(m[1]+'-'+m[2]+L_SALT)===m[3]&&!D.recv.includes(m[2]+m[3])){const n=+m[1];D.recv=D.recv.concat(m[2]+m[3]).slice(-60);D.coins+=n;prog().coins+=n;msg='Du fick '+n+' mynt från övningen!'}
+ const d=h.match(/dia-([a-z]{3,6})-(\d{1,6})-([a-z0-9]{3})/);
+ if(d&&h3(d[1]+'-'+d[2]+L_SALT)===d[3])D.lekt[d[1]]={xp:+d[2],t:Date.now()};
+ if(/^nomp/.test(h)){go='butik';if(!D.reqs.some(r=>r.kind==='nomp')){addReq('nomp','Har kört Nomp i 30 min');msg='Frågan om NOMP-coin är skickad till en vuxen.'}else msg='Du har redan frågat om ett NOMP-coin.'}
+ saveD();
+ try{history.replaceState(null,'',location.pathname+location.search+'#'+go)}catch(e){location.hash=go}
+ if(msg)setTimeout(()=>toast(msg),300);
+ return true;
+}
+function renderOvn(){
+ $('ovnBox').innerHTML='<h3>Övningar</h3><div class="ovn-g">'+LEKT.map(l=>{const x=D.lekt[l.k];
+  return '<a href="'+esc(lektUrl(l.k))+'"><span class="oi" aria-hidden="true">'+l.ic+'</span><span><b>'+esc(l.n)+'</b><small>'+esc(l.sub)+(x?' · 💎 '+x.xp:'')+'</small></span></a>'}).join('')+'</div>';
+}
 /* progress resets every new week */
 function weekKey(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-n+3);const y=new Date(Date.UTC(t.getUTCFullYear(),0,4));return t.getUTCFullYear()+'-'+Math.round(((t-y)/864e5-3+((y.getUTCDay()+6)%7))/7+1)}
 const NOW=new Date(),WK=weekKey(NOW);
@@ -617,7 +656,7 @@ const chgText=s=>{const a=[];if(s.was)a.push('<s>'+esc(s.was)+'</s> → '+esc(s.
 const hasChg=s=>!!(s.was||s.oldT||s.note);
 function renderDay(){
  loadDay();const day=today(),pr=prog(),now=Math.min(pr.done,DAY.length);
- $('dayTitle').textContent=WD_NAMES[WD];
+ $('dayTitle').textContent=WD_NAMES[WD];renderOvn();
  $('away').hidden=!day.away;
  if(day.away){$('awayT').textContent='Borta idag';$('awayS').textContent=day.away}
  if(S.sel>DAY.length)S.sel=now;
@@ -644,11 +683,11 @@ function renderDetail(){
  const s=DAY[S.sel],st=S.sel<now?'done':S.sel===now?'now':'later';
  if(!s){$('detail').innerHTML='<h3>Hemma'+(day.home?' '+esc(day.home):'')+'</h3><p class="plan">'+(now>=DAY.length?'Hela dagen är klar. Vila nu.':'När alla stopp är klara går du hem.')+'</p>'+(now>=DAY.length?'<button type="button" class="btn" id="showRep">Hemrapport</button>':'');const r=$('showRep');if(r)r.onclick=()=>openReport();return}
  let left='';if(st==='now'){const n=nowMin(),a=mins(s.t),b=mins(s.to);if(n>=a&&n<b)left='<span class="left">'+(b-n)+' min kvar</span>'}
- const link=safeUrl(s.link||D.links[s.n]||'');
+ const lk=LEKT_SUB[s.n],link=s.link||D.links[s.n]?safeUrl(s.link||D.links[s.n]):lk?lektUrl(lk):'';
  $('detail').innerHTML='<h3>'+esc(s.n)+'</h3><div class="meta"><span>'+esc(s.t)+'–'+esc(s.to)+'</span>'+(s.w?'<span>Med '+esc(s.w)+'</span>':'')+(s.fav?'<span style="background:rgba(185,140,255,.3)">Favoritpass</span>':'')+left+'</div>'+
   (hasChg(s)?'<p class="chg-box">Ändring idag: '+chgText(s)+(s.ny?'<br>Ny lärare idag: du får 2 extra mynt för att du är modig!':'')+'</p>':'')+
   (s.plan?'<p class="plan"><b style="display:block;color:var(--ink);font-family:Fredoka,sans-serif;font-weight:600">Vad ska vi göra?</b><span id="planTxt"></span>'+spkBtn('planTxt','embrix','Läs upp planeringen')+'</p>':'')+
-  (link?'<a class="lnk" href="'+esc(link)+'" target="_blank" rel="noopener">'+IC.ext+'Öppna lektionssidan</a>':'')+
+  (link?'<a class="lnk" href="'+esc(link)+'"'+(/^https?:/.test(link)?' target="_blank" rel="noopener"':'')+'>'+IC.ext+(!s.link&&!D.links[s.n]&&lk?'Öva: '+esc(LEKT.find(x=>x.k===lk).n):'Öppna lektionssidan')+'</a>':'')+
   (S.role==='elev'&&st==='now'?'<button type="button" class="big" id="go">'+(isRast(s)?'Jag är tillbaka!':'Jag är klar!')+'</button>':st==='done'?'<p style="font-weight:800;color:var(--mint)">Klart! Bra jobbat.'+(pr.rate[S.sel]?' <span style="color:#FF9A4D">'+'🔥'.repeat(pr.rate[S.sel])+'</span>':'')+'</p>':st==='now'?'<p style="font-weight:700;color:var(--mut)">Eleven är här nu.</p>':'<p style="font-weight:700;color:var(--mut)">Det här kommer senare idag.</p>');
  if(s.plan)wrapWords($('planTxt'),s.plan);
  const g=$('go');if(g)g.onclick=finish;
@@ -892,6 +931,7 @@ try{const o=JSON.parse(sessionStorage.getItem('pv')||'{}');if(o.role==='elev'||o
 S.sel=Math.min(prog().done,DAY.length);
 sayEmbrix(prog().done?rnd(D.lines.done):rnd(D.lines.start.length?D.lines.start:['Hej!']));sayFrostle(rnd(D.lines.cold));
 function route(){
+ takeLekt();
  let v=location.hash.slice(1)||'vag';
  if(!S.role)v='logga-in';
  const views=['logga-in','vag','vecka','kort','butik','mabra','vuxen'];if(!views.includes(v))v='vag';
