@@ -315,7 +315,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
 const words = s => String(s||"").trim().replace(/[.!?]$/,"").split(/\s+/).filter(Boolean);
 const full = q => q.kind==="gap" ? q.cue.replace("___", q.answer) : q.answer;
-const DOGS = {Embrix:"../../bilder/embrix.jpg", Vindle:"../../bilder/vindle.svg"};
+const DOGS = {Embrix:"../../bilder/embrix.jpg", Vindle:"../../bilder/vindle.jpg"};
 const CATOS = ["../../bilder/frostle.jpg"];
 const catoPic = () => CATOS[Math.floor(Math.random()*CATOS.length)];
 /* Frostle gets a steady photo per question (so it doesn't flicker on re-render). */
@@ -955,7 +955,7 @@ else {
 const PV='../../';
 const SALT='skolleden-26';
 const LKEY='paco';
-const IMG={petra:'../../bilder/vindle.svg',cato:'../../bilder/frostle.jpg',paco:'../../bilder/embrix.jpg'};
+const IMG={petra:'../../bilder/vindle.jpg',cato:'../../bilder/frostle.jpg',paco:'../../bilder/embrix.jpg'};
 const PERKS=[
   {id:'petra',icon:'🦊',name:'Be Vindle om hjälp',cost:30,desc:'Vindle förklarar med enkla ord och visar nästan hela svaret.'},
   {id:'cato',icon:'🐻‍❄️',name:'Frostle ger en ledtråd',cost:15,desc:'Frostle tar bort fel svar och visar hur svaret börjar.'},
