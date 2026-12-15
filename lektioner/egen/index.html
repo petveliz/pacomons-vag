@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egen övning – Skolleden</title>
+<link rel="icon" href="../../bilder/embrix.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="../../pv-config.js"></script><script src="../../klass.js"></script>
+<style>
+:root{--ink:#2B1F45;--muted:#6B5B8A;--cream:#FFF8F0;--edge:#D9C8EC;--coral:#FF7A5C;--gold:#FFC857;--purple:#7B5CD6;--ok:#2FA36B;--bad:#E0505F}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;font-weight:700;color:var(--ink);
+ background:linear-gradient(rgba(30,20,60,.35),rgba(30,20,60,.55)),url(../../bilder/bakgrund.jpg) center/cover fixed}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:rgba(30,20,60,.55);backdrop-filter:blur(10px);color:#fff;position:sticky;top:0;z-index:2}
+header h1{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.3rem;margin:0;flex:1}
+header .chip{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none}
+main{max-width:720px;margin:24px auto;padding:0 16px}
+.panel{background:var(--cream);border:3px solid var(--edge);border-radius:24px;padding:20px;box-shadow:0 8px 24px rgba(43,31,69,.3)}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.bar{flex:1;height:14px;border-radius:99px;background:rgba(255,255,255,.4);overflow:hidden;border:2px solid var(--edge)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--coral));transition:width .3s}
+.q{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.q .e{font-size:46px;line-height:1}
+.q h2{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.4rem;margin:0}
+.small{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px 16px;border-radius:16px;border:3px solid var(--edge);background:#fff;font:inherit;font-size:1.05rem;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--edge)}
+.opt:hover:not([disabled]){transform:translateY(-1px)}
+.opt.ok{border-color:var(--ok);background:#E5F7EE}.opt.bad{border-color:var(--bad);background:#FDE8EA}
+.tip{margin-top:14px;padding:12px 14px;border-radius:14px;background:#F3EAFB;display:flex;gap:10px;align-items:center}
+.tip img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.btn{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:16px;border:0;background:var(--coral);color:#fff;font:inherit;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 0 #C9553D;text-decoration:none}
+.btn.sec{background:var(--purple);box-shadow:0 4px 0 #5A3FA8}
+.mid{text-align:center}
+.big{font-size:64px}
+</style>
+</head>
+<body>
+<header><h1 id="rub">Egen övning</h1><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main><div class="panel" id="app">Laddar…</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SALT='skolleden-26',h3=s=>{let h=5381;for(const ch of s)h=(((h<<5)+h)^ch.charCodeAt(0))>>>0;return ('000'+h.toString(36)).slice(-3)};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ID=(new URLSearchParams(location.search).get('id')||'').toLowerCase();
+const INST=/^e[a-z]{5}$/.test(ID)&&window.PVK?PVK.inst(ID):null;
+const QS=INST?PVK.ovr(ID,[]).filter(q=>q&&q.q&&q.a):[];
+let i=0,right=0,answered=false;
+addEventListener('pvk-andrad',()=>{try{if(!sessionStorage.getItem('pvk-rl')){sessionStorage.setItem('pvk-rl','1');location.reload()}}catch(e){}});
+function start(){
+  if(!INST||!QS.length){$('app').innerHTML='<div class="mid"><div class="big">🔍</div><h2>Övningen finns inte</h2><p>Den här övningen hör inte till din klass, eller så har läraren inte lagt in några frågor än.</p><a class="btn" href="../../">Till Skolleden</a></div>';return}
+  $('rub').textContent=(INST.ikon||'⭐')+' '+(INST.titel||'Egen övning');document.title=(INST.titel||'Egen övning')+' – Skolleden';
+  show();
+}
+function show(){
+  const q=QS[i],opts=shuf([q.a].concat((q.w||[]).filter(Boolean)));answered=false;
+  $('app').innerHTML='<div class="top"><div class="bar"><i style="width:'+(i/QS.length*100)+'%"></i></div><span>'+(i+1)+' / '+QS.length+'</span></div>'+
+   '<div class="q">'+(q.emoji?'<div class="e" aria-hidden="true">'+esc(q.emoji)+'</div>':'')+'<div><div class="small">'+esc(INST.amne||'Fråga')+'</div><h2>'+esc(q.q)+'</h2></div></div>'+
+   '<div class="opts">'+opts.map(o=>'<button class="opt" data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div><div id="fb"></div>';
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b));
+}
+function pick(b){
+  if(answered)return;answered=true;const q=QS[i],ok=b.dataset.o===q.a;if(ok)right++;
+  document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q.a)x.classList.add('ok')});
+  if(!ok)b.classList.add('bad');
+  $('fb').innerHTML=(ok?'<div class="tip"><img src="../../bilder/embrix.jpg" alt=""><span>Rätt! Snyggt jobbat!</span></div>':
+   '<div class="tip"><img src="../../bilder/frostle.jpg" alt=""><span>'+(q.tip?esc(q.tip):'Rätt svar är: '+esc(q.a))+'</span></div>')+
+   '<button class="btn" id="nx">'+(i+1<QS.length?'Nästa fråga':'Se resultatet')+'</button>';
+  $('nx').onclick=()=>{i++;i<QS.length?show():done()};$('nx').focus();
+}
+function done(){
+  const day=new Date().toISOString().slice(0,10),key='egen.'+ID;let first=true;
+  try{first=localStorage.getItem(key)!==day;localStorage.setItem(key,day)}catch(e){}
+  const n=first?Math.min(10,Math.ceil(right/2)):0,xp=right*10;
+  let h='#';if(n){const r=Math.random().toString(36).slice(2,7).padEnd(5,'x');h+='mynt-'+n+'-'+r+h3(n+'-'+r+SALT)+'-'}
+  h+='dia-'+ID+'-'+xp+'-'+h3(ID+'-'+xp+SALT);
+  $('app').innerHTML='<div class="mid"><div class="big">'+(right===QS.length?'🏆':right>=QS.length/2?'⭐':'💪')+'</div><h2>'+right+' av '+QS.length+' rätt!</h2>'+
+   '<p>'+(n?'Du får '+n+' 🪙 mynt och '+xp+' 💎 XP i Skolleden.':first?'Fortsätt öva!':'Du har redan fått mynt för den här övningen i dag. XP räknas ändå.')+'</p>'+
+   '<a class="btn" href="../../'+h+'">Till Skolleden</a> <button class="btn sec" id="ig">Kör igen</button></div>';
+  $('ig').onclick=()=>{i=0;right=0;show()};
+}
+start();
+</script>
+</body>
+</html>

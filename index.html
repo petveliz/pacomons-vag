@@ -30,6 +30,7 @@ button{cursor:pointer;touch-action:manipulation}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="pv-config.js"></script><script src="klass.js"></script>
 </head>
 <body>
 
@@ -171,6 +172,11 @@ button{cursor:pointer;touch-action:manipulation}
 .ovn a:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
 .ovn a .oi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(160deg,rgba(255,176,137,.35),rgba(255,122,92,.25))}
 .ovn a b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:.98rem;line-height:1.15}
+.ovn-k{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;font-weight:700;color:var(--mut)}
+.ovn-k label{flex-basis:100%}
+.ovn-k input{flex:1;min-width:0;padding:8px 12px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.1);color:inherit;font:inherit;text-transform:uppercase;letter-spacing:.08em}
+.ovn-k button{padding:8px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.15);color:inherit;font:inherit;cursor:pointer}
+.ovn-k b{color:var(--ink,#fff)}
 .ovn a small{display:block;color:var(--mut);font-weight:700;font-size:.8rem}
 @media (max-width:420px){.ovn-g{grid-template-columns:1fr}}
 .tmr h3{font-size:1.15rem;margin-bottom:4px}
@@ -548,24 +554,39 @@ const LEKT_SUB={Engelska:'cato',Svenska:'paco',Geografi:'resa',SO:'resa',Matte:'
 const L_SALT='skolleden-26',h3=s=>{let h=5381;for(const ch of s)h=(((h<<5)+h)^ch.charCodeAt(0))>>>0;return ('000'+h.toString(36)).slice(-3)};
 if(D.links&&D.links.Matte==='https://nomp.se')delete D.links.Matte;
 D.lekt=D.lekt||{};D.recv=D.recv||[];
-function lektUrl(k){const l=LEKT.find(x=>x.k===k);if(!l)return '';const n=Math.max(0,Math.min(99999,D.coins|0));return l.url+'#pv-'+n+'-'+h3('pv-'+n+L_SALT)}
+/* lärarens inställningar för klassen (klasskoden), se klass.js */
+function lektLista(alla){const d=window.PVK&&PVK.data(),ins=(d&&d.lektioner)||[];
+ const L=LEKT.map((l,i)=>Object.assign({},l,{o:i}));
+ ins.forEach(x=>{if(/^e[a-z]{5}$/.test(x.lektion)&&x.titel)L.push({k:x.lektion,n:x.titel,sub:x.amne||'Egen övning',ic:x.ikon||'⭐',url:'lektioner/egen/?id='+x.lektion,o:100+L.length})});
+ L.forEach(l=>{const x=ins.find(i=>i.lektion===l.k);if(x){l.dold=!!x.dold;if(x.ordning!=null)l.o=+x.ordning}});
+ return L.filter(l=>alla||!l.dold).sort((a,b)=>a.o-b.o)}
+function faktor(k,f){const i=window.PVK&&PVK.inst(k),v=i?+i[f]:1;return isFinite(v)&&v>=0?v:1}
+function lektUrl(k){const l=lektLista().find(x=>x.k===k);if(!l)return '';const n=Math.max(0,Math.min(99999,D.coins|0));return l.url+'#pv-'+n+'-'+h3('pv-'+n+L_SALT)}
 /* svar från en övning: #mynt-N-KOD-dia-NYCKEL-XP-KOD och #nomp */
 function takeLekt(){
  const h=location.hash.slice(1);if(!/^(mynt-|dia-|nomp)/.test(h))return false;
  let msg='',go='vag';
  const m=h.match(/mynt-(\d{1,3})-([a-z0-9]{5})([a-z0-9]{3})/);
- if(m&&h3(m[1]+'-'+m[2]+L_SALT)===m[3]&&!D.recv.includes(m[2]+m[3])){const n=+m[1];D.recv=D.recv.concat(m[2]+m[3]).slice(-60);D.coins+=n;prog().coins+=n;msg='Du fick '+n+' mynt från övningen!'}
- const d=h.match(/dia-([a-z]{3,6})-(\d{1,6})-([a-z0-9]{3})/);
- if(d&&h3(d[1]+'-'+d[2]+L_SALT)===d[3])D.lekt[d[1]]={xp:+d[2],t:Date.now()};
+ const d=h.match(/dia-([a-z]{3,6})-(\d{1,6})-([a-z0-9]{3})/),dk=d&&h3(d[1]+'-'+d[2]+L_SALT)===d[3]?d[1]:'';
+ if(m&&h3(m[1]+'-'+m[2]+L_SALT)===m[3]&&!D.recv.includes(m[2]+m[3])){const n=Math.round(+m[1]*(dk?faktor(dk,'mynt_faktor'):1));D.recv=D.recv.concat(m[2]+m[3]).slice(-60);D.coins+=n;prog().coins+=n;if(n)msg='Du fick '+n+' mynt från övningen!'}
+ if(dk)D.lekt[dk]={xp:Math.round(+d[2]*faktor(dk,'xp_faktor')),t:Date.now()};
  if(/^nomp/.test(h)){go='butik';if(!D.reqs.some(r=>r.kind==='nomp')){addReq('nomp','Har kört Nomp i 30 min');msg='Frågan om NOMP-coin är skickad till en vuxen.'}else msg='Du har redan frågat om ett NOMP-coin.'}
  saveD();
  try{history.replaceState(null,'',location.pathname+location.search+'#'+go)}catch(e){location.hash=go}
  if(msg)setTimeout(()=>toast(msg),300);
  return true;
 }
+addEventListener('pvk-andrad',()=>{try{renderOvn()}catch(e){}});
 function renderOvn(){
- $('ovnBox').innerHTML='<h3>Övningar</h3><div class="ovn-g">'+LEKT.map(l=>{const x=D.lekt[l.k];
-  return '<a href="'+esc(lektUrl(l.k))+'"><span class="oi" aria-hidden="true">'+l.ic+'</span><span><b>'+esc(l.n)+'</b><small>'+esc(l.sub)+(x?' · 💎 '+x.xp:'')+'</small></span></a>'}).join('')+'</div>';
+ const kd=window.PVK&&PVK.data(),kk=window.PVK?PVK.kod():'';
+ $('ovnBox').innerHTML='<h3>Övningar</h3><div class="ovn-g">'+lektLista().map(l=>{const x=D.lekt[l.k];
+  return '<a href="'+esc(lektUrl(l.k))+'"><span class="oi" aria-hidden="true">'+l.ic+'</span><span><b>'+esc(l.n)+'</b><small>'+esc(l.sub)+(x?' · 💎 '+x.xp:'')+'</small></span></a>'}).join('')+'</div>'+
+  '<form class="ovn-k" id="klassForm">'+(kd?'<span>🏫 Klass: <b>'+esc(kd.namn||kk)+'</b></span><button type="button" id="klassByt">Byt klass</button>':
+  '<label for="klassIn">Klasskod från din lärare</label><input id="klassIn" autocomplete="off" maxlength="14" placeholder="t.ex. K7M2QX"><button>Spara</button>')+'</form>';
+ const f=$('klassForm');
+ if($('klassByt'))$('klassByt').onclick=()=>{PVK.setKod('').then(renderOvn)};
+ f.onsubmit=e=>{e.preventDefault();const v=$('klassIn')&&$('klassIn').value;if(!v)return;
+  PVK.setKod(v).then(r=>{if(r.ok){toast('Klassen är sparad!');renderOvn()}else toast('Den klasskoden finns inte. Fråga din lärare.')}).catch(()=>toast('Det gick inte att nå skolan just nu. Försök igen.'))};
 }
 /* progress resets every new week */
 function weekKey(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-n+3);const y=new Date(Date.UTC(t.getUTCFullYear(),0,4));return t.getUTCFullYear()+'-'+Math.round(((t-y)/864e5-3+((y.getUTCDay()+6)%7))/7+1)}
@@ -687,7 +708,7 @@ function renderDetail(){
  $('detail').innerHTML='<h3>'+esc(s.n)+'</h3><div class="meta"><span>'+esc(s.t)+'–'+esc(s.to)+'</span>'+(s.w?'<span>Med '+esc(s.w)+'</span>':'')+(s.fav?'<span style="background:rgba(185,140,255,.3)">Favoritpass</span>':'')+left+'</div>'+
   (hasChg(s)?'<p class="chg-box">Ändring idag: '+chgText(s)+(s.ny?'<br>Ny lärare idag: du får 2 extra mynt för att du är modig!':'')+'</p>':'')+
   (s.plan?'<p class="plan"><b style="display:block;color:var(--ink);font-family:Fredoka,sans-serif;font-weight:600">Vad ska vi göra?</b><span id="planTxt"></span>'+spkBtn('planTxt','embrix','Läs upp planeringen')+'</p>':'')+
-  (link?'<a class="lnk" href="'+esc(link)+'"'+(/^https?:/.test(link)?' target="_blank" rel="noopener"':'')+'>'+IC.ext+(!s.link&&!D.links[s.n]&&lk?'Öva: '+esc(LEKT.find(x=>x.k===lk).n):'Öppna lektionssidan')+'</a>':'')+
+  (link?'<a class="lnk" href="'+esc(link)+'"'+(/^https?:/.test(link)?' target="_blank" rel="noopener"':'')+'>'+IC.ext+(!s.link&&!D.links[s.n]&&lk?'Öva: '+esc((lektLista(true).find(x=>x.k===lk)||{n:''}).n):'Öppna lektionssidan')+'</a>':'')+
   (S.role==='elev'&&st==='now'?'<button type="button" class="big" id="go">'+(isRast(s)?'Jag är tillbaka!':'Jag är klar!')+'</button>':st==='done'?'<p style="font-weight:800;color:var(--mint)">Klart! Bra jobbat.'+(pr.rate[S.sel]?' <span style="color:#FF9A4D">'+'🔥'.repeat(pr.rate[S.sel])+'</span>':'')+'</p>':st==='now'?'<p style="font-weight:700;color:var(--mut)">Eleven är här nu.</p>':'<p style="font-weight:700;color:var(--mut)">Det här kommer senare idag.</p>');
  if(s.plan)wrapWords($('planTxt'),s.plan);
  const g=$('go');if(g)g.onclick=finish;

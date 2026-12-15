@@ -1,5 +1,6 @@
 <!doctype html><html><head>
-<link rel="icon" href="../../bilder/embrix.jpg"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="icon" href="../../bilder/embrix.jpg"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../../pv-config.js"></script><script src="../../klass.js"></script><script>addEventListener("pvk-andrad",function(){try{if(!sessionStorage.getItem("pvk-rl")){sessionStorage.setItem("pvk-rl","1");location.reload()}}catch(e){}});addEventListener("load",function(){setTimeout(function(){try{sessionStorage.removeItem("pvk-rl")}catch(e){}},4000)})</script>
+</head><body>
 <title>Embrix och Frostle världen runt – Skolleden</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -339,7 +340,7 @@ const CONT = [
  {id:"na",name:"Nordamerika",emoji:"🦅",fact:"Sista världsdelen! Från Mexiko i söder till Grönland i norr, och sedan hem."}
 ];
 
-const STOPS = [
+const STOPS = PVK.ovr("resa", [
 /* ---------- EUROPA ---------- */
 {id:"stockholm",c:"eu",city:"Stockholm",country:"Sverige",flag:"🇸🇪",who:"Embrix",
  intro:"Vi packar resväskan! Frostle har redan lagt sig i den och vägrar flytta på sig.",
@@ -607,7 +608,7 @@ const STOPS = [
  {k:"multi",eco:1,q:"Vad kan DU göra för en mer hållbar värld? Välj alla bra saker.",ok:["Cykla eller gå korta sträckor","Laga och låna i stället för att köpa nytt","Äta vegetariskt ibland"],no:["Slänga mat som går att äta","Köpa en ny mobil varje år"],tip:"Små vanor blir stora när många gör dem."},
  {k:"mc",eco:1,q:"FN har 17 globala mål. Vilket mål handlar om hållbar konsumtion och produktion?",a:"Mål 12",w:["Mål 1","Mål 7","Mål 17"],tip:"Mål 12 handlar om att vi ska använda jordens resurser smartare och slänga mindre."}
  ]}
-];
+]);
 
 const PACO_IMG = "../../bilder/embrix.jpg", CHARLIE_IMG = "../../bilder/vindle.jpg";
 const CAST = ["Embrix","Vindle","Frostle"];

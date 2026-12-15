@@ -1,5 +1,6 @@
 <!doctype html><html><head>
-<link rel="icon" href="../../bilder/embrix.jpg"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="icon" href="../../bilder/embrix.jpg"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../../pv-config.js"></script><script src="../../klass.js"></script><script>addEventListener("pvk-andrad",function(){try{if(!sessionStorage.getItem("pvk-rl")){sessionStorage.setItem("pvk-rl","1");location.reload()}}catch(e){}});addEventListener("load",function(){setTimeout(function(){try{sessionStorage.removeItem("pvk-rl")}catch(e){}},4000)})</script>
+</head><body>
 <title>Räkna med duon – Skolleden</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -542,7 +543,7 @@ const AREAS = [
  {id:"minus",name:"Minus med uppställning",mark:MINUS,fact:"Det största talet står överst. Räcker inte siffran till, då växlar vi."},
  {id:"prob",name:"Duons problem",mark:"?",fact:"Berättelser, uppskattningar och kluriga tal där Embrix och Frostle behöver hjälp."}
 ];
-const LEVELS = [
+const LEVELS = PVK.ovr("matte", [
  {id:"tio",c:"varm",g:"tio",emoji:"🔟",kind:"Huvudräkning",name:"Tiokamrater",who:"Embrix",
   intro:"Jag har 7 mynt. Hur många fler behöver jag för att få 10?",
   learn:"Tiokamrater är två tal som blir 10 tillsammans, till exempel 7 och 3. Kan du dem blir allt annat lättare. 70 och 30 blir 100 på samma sätt."},
@@ -597,7 +598,7 @@ const LEVELS = [
  {id:"prov",c:"prob",g:"prov",emoji:"🏆",kind:"Blandat",name:"Duons stora prov",who:"Frostle",n:6,final:1,
   intro:"Det sista provet. Klarar du det får du duons guldmedalj.",
   learn:"Här blandas allt du har lärt dig: minnessiffror, växling, berättelser och tal som saknas. Läs varje uppgift noga."}
-];
+]);
 const CAST = ["Embrix","Frostle","Frostle"];
 const ASK = {col:"Uppställning", num:"Skriv svaret", mc:"Välj rätt svar", tf:"Stämmer det?"};
 const YAY = ["Snyggt räknat!","Ja, rätt!","Embrix sprakar av glädje!","Frostle är imponerad!","Frostle brummar nöjt!","Klockrent!","Rätt på pricken!"];
