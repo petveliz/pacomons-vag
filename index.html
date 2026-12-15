@@ -318,6 +318,7 @@ dialog.pop::backdrop{background:rgba(12,8,28,.7);backdrop-filter:blur(4px)}
 </style>
     <aside class="side">
       <div class="greet glass" id="greet" hidden></div>
+      <div class="greet glass" id="matBox" hidden></div>
       <div class="guide glass">
         <img src="bilder/embrix.jpg" alt="Embrix">
         <p class="bub" id="say"></p>
@@ -697,6 +698,7 @@ function renderDay(){
  /* greeting of the day */
  const g=$('greet');g.hidden=!day.greet;
  if(day.greet){g.innerHTML='<div style="flex:1"><small>Dagens hälsning'+(day.from?' från '+esc(day.from):'')+'</small><span id="greetTxt"></span></div>'+spkBtn('greetTxt','embrix','Läs upp hälsningen');wrapWords($('greetTxt'),day.greet)}
+ const mb=$('matBox');mb.hidden=!day.mat||!!day.away;if(!mb.hidden)mb.innerHTML='<div style="flex:1"><small>Dagens lunch</small>'+esc(day.mat)+'</div>';
  renderGoal();renderTomorrow();hud();
 }
 function renderDetail(){
@@ -708,6 +710,7 @@ function renderDetail(){
  const lk=LEKT_SUB[s.n],link=s.link||D.links[s.n]?safeUrl(s.link||D.links[s.n]):lk?lektUrl(lk):'';
  $('detail').innerHTML='<h3>'+esc(s.n)+'</h3><div class="meta"><span>'+esc(s.t)+'–'+esc(s.to)+'</span>'+(s.w?'<span>Med '+esc(s.w)+'</span>':'')+(s.fav?'<span style="background:rgba(185,140,255,.3)">Favoritpass</span>':'')+left+'</div>'+
   (hasChg(s)?'<p class="chg-box">Ändring idag: '+chgText(s)+(s.ny?'<br>Ny lärare idag: du får 2 extra mynt för att du är modig!':'')+'</p>':'')+
+  (s.n==='Lunch'&&day.mat?'<p class="chg-box">Dagens lunch: '+esc(day.mat)+'</p>':'')+
   (s.plan?'<p class="plan"><b style="display:block;color:var(--ink);font-family:Fredoka,sans-serif;font-weight:600">Vad ska vi göra?</b><span id="planTxt"></span>'+spkBtn('planTxt','embrix','Läs upp planeringen')+'</p>':'')+
   (link?'<a class="lnk" href="'+esc(link)+'"'+(/^https?:/.test(link)?' target="_blank" rel="noopener"':'')+'>'+IC.ext+(!s.link&&!D.links[s.n]&&lk?'Öva: '+esc((lektLista(true).find(x=>x.k===lk)||{n:''}).n):'Öppna lektionssidan')+'</a>':'')+
   (S.role==='elev'&&st==='now'?'<button type="button" class="big" id="go">'+(isRast(s)?'Jag är tillbaka!':'Jag är klar!')+'</button>':st==='done'?'<p style="font-weight:800;color:var(--mint)">Klart! Bra jobbat.'+(pr.rate[S.sel]?' <span style="color:#FF9A4D">'+'🔥'.repeat(pr.rate[S.sel])+'</span>':'')+'</p>':st==='now'?'<p style="font-weight:700;color:var(--mut)">Eleven är här nu.</p>':'<p style="font-weight:700;color:var(--mut)">Det här kommer senare idag.</p>');
@@ -858,7 +861,7 @@ const opt=(v,cur,l)=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+e
 const fld=(label,html,cls)=>'<label class="fld'+(cls?' '+cls:'')+'">'+label+html+'</label>';
 function pSchema(){const di=S.pday,d=D.days[di];
  $('panel').innerHTML='<div class="pan glass"><div class="daytabs" id="pdays">'+WD_NAMES.map((n,i)=>'<button type="button" data-d="'+i+'" aria-pressed="'+(i===di)+'">'+n+'</button>').join('')+'</div>'+
- '<div class="dayset">'+fld('Dagens hälsning','<input data-day="greet" value="'+esc(d.greet)+'" maxlength="160">')+fld('Från','<select data-day="from">'+opt('',d.from,'–')+D.people.map(p=>opt(p.name,d.from)).join('')+'</select>')+fld('Hemgång','<input data-day="home" type="time" value="'+esc(d.home)+'">')+'</div>'+
+ '<div class="dayset">'+fld('Dagens hälsning','<input data-day="greet" value="'+esc(d.greet)+'" maxlength="160">')+fld('Dagens lunch (vad är det för mat?)','<input data-day="mat" value="'+esc(d.mat||'')+'" maxlength="120" placeholder="t.ex. Köttbullar med potatismos">')+fld('Från','<select data-day="from">'+opt('',d.from,'–')+D.people.map(p=>opt(p.name,d.from)).join('')+'</select>')+fld('Hemgång','<input data-day="home" type="time" value="'+esc(d.home)+'">')+'</div>'+
  fld('Bortadag (skriv t.ex. "PRAO hela dagen", lämna tomt om eleven är i skolan)','<input data-day="away" value="'+esc(d.away)+'" maxlength="120">')+
  '<h2 style="margin-top:6px">Pass</h2><div style="display:flex;flex-direction:column;gap:10px">'+d.les.map((s,i)=>'<div class="les" data-l="'+i+'">'+
   fld('Start','<input data-f="t" type="time" value="'+esc(s.t)+'">')+fld('Slut','<input data-f="to" type="time" value="'+esc(s.to)+'">')+
