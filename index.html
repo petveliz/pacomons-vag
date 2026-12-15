@@ -450,6 +450,16 @@ dialog.pop::backdrop{background:rgba(12,8,28,.7);backdrop-filter:blur(4px)}
 #toast{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:#FFF7EE;color:#3A2333;font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.35);white-space:nowrap}
 @media (max-width:900px){.day,.shop,.adm{grid-template-columns:minmax(0,1fr)}.map{aspect-ratio:1/1.09}}
 @media (max-width:600px){.nb span{display:none}.nb{padding:0 12px}.lvl{display:none}.brand b{font-size:1.05rem;white-space:nowrap}.hud{gap:6px;padding-left:10px}.avatar{width:34px;height:34px}.brand{overflow:hidden}.brand b{overflow:hidden;text-overflow:ellipsis}.who{padding:6px 10px;font-size:.8rem}.coin{padding:4px 10px 4px 6px}.map{aspect-ratio:4/5}.stop{width:28px;height:28px;border-radius:9px}.stop svg{width:16px;height:16px}.stop.home{width:36px;height:36px}.stop small{font-size:.76rem;padding:2px 8px}.stop .tm{display:none}.stop.now .tm,.stop.sel .tm{display:inline}.stop .ck{width:20px;height:20px;right:-6px;top:-6px}.stop .ck svg{width:12px;height:12px}.stop.chg::after{width:16px;height:16px;font-size:.7rem;left:-6px;top:-6px}.stop:not(.now):not(.sel):not(.home) small{display:none}.guide{grid-template-columns:64px minmax(0,1fr)}.guide img{width:64px;height:64px}}
+.stop,.stop.home,.stop.done:not(.home),.stop.home.done,.stop.lunch,.stop.fav{box-shadow:0 0 0 3px #FFE8C7!important}
+.stop.now,.stop.now.home,.stop.now.lunch,.stop.now.fav{box-shadow:0 0 0 3px #FFE8C7,0 0 0 7px var(--coral),0 0 26px 12px rgba(255,122,92,.95)!important;background:rgba(255,122,92,.18)!important;animation:nowGlow 1.8s ease-in-out infinite}
+@keyframes nowGlow{50%{filter:brightness(1.12)}}
+.stop.now{outline:none!important}
+@media (prefers-reduced-motion:reduce){.stop.now{animation:none}}
+.stop.sel:not(.now){outline:2px dashed rgba(255,255,255,.75);outline-offset:6px}
+.stop>img{border-radius:inherit}
+.row img,.wl img{box-shadow:0 0 0 2px #FFE8C7;object-fit:contain}
+.ovn a .oi{box-shadow:0 0 0 2px #FFE8C7}
+.oi img{object-fit:contain}
 </style>
 <nav class="nav glass" id="nav" aria-label="Meny" hidden></nav>
 <div id="toast" hidden></div>
@@ -489,7 +499,7 @@ const S={role:null,sel:0,card:'embrix',ptab:'schema',pday:0};
 const WD_NAMES=['Måndag','Tisdag','Onsdag','Torsdag','Fredag'];
 /* Ämnen och deras ikoner (bilder/ikoner/<namn>.webp); Rast har en egen ritad ikon */
 const AMNEN={'Hemkunskap':'hemkunskap','Matte':'matte','Svenska':'svenska','Studion':'studion','Engelska':'engelska','NO':'no','SO':'so','Idrott och hälsa':'idrott','Textilslöjd':'textilslojd','Trä- och metallslöjd':'tra-och-metallslojd','Musik':'musik','Spanska':'spanska','Tyska':'tyska','Franska':'franska','Extra svenska':'extra-svenska','Modersmål':'modersmal','Lunch':'lunch','Teknik':'teknik'};
-const ikon=k=>'<img src="bilder/ikoner/'+esc(k)+'.webp?v=2" alt="" loading="lazy">';
+const ikon=k=>'<img src="bilder/ikoner/'+esc(k)+'.webp?v=3" alt="" loading="lazy">';
 const isRast=s=>s.n==='Rast';
 const icFor=s=>ikon(isRast(s)?'rast':AMNEN[s.n]||'studion');
 
@@ -548,10 +558,10 @@ if(!D||D.v!==1||!Array.isArray(D.days)||D.days.length!==5)D=seed();
 function saveD(){try{localStorage.setItem(DATA_KEY,JSON.stringify(D))}catch(e){}}
 /* övningarna: egna sidor under lektioner/, kopplade till ämnena */
 const LEKT=[
- {k:'cato',img:'bilder/ikon-cato.webp',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
- {k:'paco',img:'bilder/ikon-paco.webp',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
- {k:'resa',img:'bilder/ikon-resa.webp',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
- {k:'matte',img:'bilder/ikon-matte.webp',n:'Räkna med duon',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-duon/'}];
+ {k:'cato',img:'bilder/ikon-cato.webp?v=3',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
+ {k:'paco',img:'bilder/ikon-paco.webp?v=3',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
+ {k:'resa',img:'bilder/ikon-resa.webp?v=3',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
+ {k:'matte',img:'bilder/ikon-matte.webp?v=3',n:'Räkna med duon',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-duon/'}];
 const LEKT_SUB={Engelska:'cato',Svenska:'paco',Geografi:'resa',SO:'resa',Matte:'matte'};
 const L_SALT='skolleden-26',h3=s=>{let h=5381;for(const ch of s)h=(((h<<5)+h)^ch.charCodeAt(0))>>>0;return ('000'+h.toString(36)).slice(-3)};
 if(D.links&&D.links.Matte==='https://nomp.se')delete D.links.Matte;

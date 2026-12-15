@@ -54,7 +54,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid #B9A3EC;outline-offset
 .ex{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-radius:16px;border:2px solid var(--edge);background:#fff;margin-top:10px}
 .ex.off{opacity:.55}
 .ex .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:#3a2a5a}
-.ex .ic img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.ex .ic img{width:100%;height:100%;object-fit:contain;border-radius:12px}
+.ex .ic{box-shadow:0 0 0 2px #FFE8C7}
 .ex b{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.05rem}
 .ex .ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .ex select{width:auto;padding:6px 8px;font-size:.85rem}
@@ -90,10 +91,10 @@ td,th{padding:8px;border-bottom:1px solid var(--edge);text-align:left;font-size:
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STD=[
- {k:'cato',img:'../bilder/ikon-cato.webp',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',dir:'frostle-och-pip'},
- {k:'paco',img:'../bilder/ikon-paco.webp',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',dir:'embrix-och-vindle'},
- {k:'resa',img:'../bilder/ikon-resa.webp',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',dir:'upptacksresan'},
- {k:'matte',img:'../bilder/ikon-matte.webp',n:'Räkna med duon',sub:'Matte',ic:'➕',dir:'rakna-med-duon'}];
+ {k:'cato',img:'../bilder/ikon-cato.webp?v=3',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',dir:'frostle-och-pip'},
+ {k:'paco',img:'../bilder/ikon-paco.webp?v=3',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',dir:'embrix-och-vindle'},
+ {k:'resa',img:'../bilder/ikon-resa.webp?v=3',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',dir:'upptacksresan'},
+ {k:'matte',img:'../bilder/ikon-matte.webp?v=3',n:'Räkna med duon',sub:'Matte',ic:'➕',dir:'rakna-med-duon'}];
 const FAKT=[[0,'Inga'],[0.5,'Hälften'],[1,'Normalt'],[2,'Dubbelt'],[3,'Tredubbelt']];
 const KODTECKEN='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const nyKod=()=>Array.from(crypto.getRandomValues(new Uint32Array(6)),x=>KODTECKEN[x%KODTECKEN.length]).join('');
