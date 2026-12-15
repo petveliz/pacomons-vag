@@ -90,10 +90,10 @@ td,th{padding:8px;border-bottom:1px solid var(--edge);text-align:left;font-size:
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STD=[
- {k:'cato',img:'../bilder/ikon-cato.jpg',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',dir:'frostle-och-pip'},
- {k:'paco',img:'../bilder/ikon-paco.jpg',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',dir:'embrix-och-vindle'},
- {k:'resa',img:'../bilder/ikon-resa.jpg',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',dir:'upptacksresan'},
- {k:'matte',img:'../bilder/ikon-matte.jpg',n:'Räkna med duon',sub:'Matte',ic:'➕',dir:'rakna-med-duon'}];
+ {k:'cato',img:'../bilder/ikon-cato.webp',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',dir:'frostle-och-pip'},
+ {k:'paco',img:'../bilder/ikon-paco.webp',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',dir:'embrix-och-vindle'},
+ {k:'resa',img:'../bilder/ikon-resa.webp',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',dir:'upptacksresan'},
+ {k:'matte',img:'../bilder/ikon-matte.webp',n:'Räkna med duon',sub:'Matte',ic:'➕',dir:'rakna-med-duon'}];
 const FAKT=[[0,'Inga'],[0.5,'Hälften'],[1,'Normalt'],[2,'Dubbelt'],[3,'Tredubbelt']];
 const KODTECKEN='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const nyKod=()=>Array.from(crypto.getRandomValues(new Uint32Array(6)),x=>KODTECKEN[x%KODTECKEN.length]).join('');

@@ -128,7 +128,7 @@ button{cursor:pointer;touch-action:manipulation}
 .stop.now,.stop.sel{z-index:4}.stop:hover{z-index:5}
 .stop.home{background:none;width:50px;height:50px;box-shadow:0 0 0 3px var(--gold),0 6px 0 rgba(90,40,60,.55),0 0 26px rgba(255,201,77,.55)}
 .stop>img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;display:block}
-.stop:not(.home){background:none}
+.stop:not(.home){background:rgba(27,21,48,.6);backdrop-filter:blur(3px)}
 .stop.home.done{box-shadow:0 0 0 3px var(--mint),0 0 30px rgba(127,224,181,.7)}
 .stop.done:not(.home){box-shadow:0 0 0 3px var(--mint),0 6px 0 rgba(90,40,60,.55),0 12px 22px rgba(0,0,0,.35)}
 .stop.done:not(.home)>img{filter:saturate(.75) brightness(.92)}
@@ -170,7 +170,7 @@ button{cursor:pointer;touch-action:manipulation}
 .ovn-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .ovn a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--edge);text-decoration:none;color:var(--ink);transition:transform .12s,background .12s}
 .ovn a:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
-.ovn a .oi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(160deg,rgba(255,176,137,.35),rgba(255,122,92,.25))}
+.ovn a .oi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(27,21,48,.45)}
 .ovn a .oi img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 .ovn a b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:.98rem;line-height:1.15}
 .ovn-k{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;font-weight:700;color:var(--mut)}
@@ -548,10 +548,10 @@ if(!D||D.v!==1||!Array.isArray(D.days)||D.days.length!==5)D=seed();
 function saveD(){try{localStorage.setItem(DATA_KEY,JSON.stringify(D))}catch(e){}}
 /* övningarna: egna sidor under lektioner/, kopplade till ämnena */
 const LEKT=[
- {k:'cato',img:'bilder/ikon-cato.jpg',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
- {k:'paco',img:'bilder/ikon-paco.jpg',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
- {k:'resa',img:'bilder/ikon-resa.jpg',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
- {k:'matte',img:'bilder/ikon-matte.jpg',n:'Räkna med duon',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-duon/'}];
+ {k:'cato',img:'bilder/ikon-cato.webp',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
+ {k:'paco',img:'bilder/ikon-paco.webp',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
+ {k:'resa',img:'bilder/ikon-resa.webp',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
+ {k:'matte',img:'bilder/ikon-matte.webp',n:'Räkna med duon',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-duon/'}];
 const LEKT_SUB={Engelska:'cato',Svenska:'paco',Geografi:'resa',SO:'resa',Matte:'matte'};
 const L_SALT='skolleden-26',h3=s=>{let h=5381;for(const ch of s)h=(((h<<5)+h)^ch.charCodeAt(0))>>>0;return ('000'+h.toString(36)).slice(-3)};
 if(D.links&&D.links.Matte==='https://nomp.se')delete D.links.Matte;
