@@ -54,6 +54,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid #B9A3EC;outline-offset
 .ex{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-radius:16px;border:2px solid var(--edge);background:#fff;margin-top:10px}
 .ex.off{opacity:.55}
 .ex .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:linear-gradient(160deg,#FFE1D3,#FFD0C2)}
+.ex .ic img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 .ex b{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.05rem}
 .ex .ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .ex select{width:auto;padding:6px 8px;font-size:.85rem}
@@ -89,9 +90,9 @@ td,th{padding:8px;border-bottom:1px solid var(--edge);text-align:left;font-size:
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STD=[
- {k:'cato',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',dir:'frostle-och-pip'},
- {k:'paco',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',dir:'embrix-och-vindle'},
- {k:'resa',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',dir:'upptacksresan'},
+ {k:'cato',img:'../bilder/ikon-cato.jpg',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',dir:'frostle-och-pip'},
+ {k:'paco',img:'../bilder/ikon-paco.jpg',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',dir:'embrix-och-vindle'},
+ {k:'resa',img:'../bilder/ikon-resa.jpg',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',dir:'upptacksresan'},
  {k:'matte',n:'Räkna med duon',sub:'Matte',ic:'➕',dir:'rakna-med-duon'}];
 const FAKT=[[0,'Inga'],[0.5,'Hälften'],[1,'Normalt'],[2,'Dubbelt'],[3,'Tredubbelt']];
 const KODTECKEN='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -247,7 +248,7 @@ function render(){
    '<h3 style="margin-top:18px">Övningar</h3><p class="muted">Ändringarna gäller bara den här klassen. Eleverna ser dem nästa gång de öppnar Skolleden.</p><div id="exl">'+
    rader().map((l,i,a)=>{const r=l.r||{},mf=r.mynt_faktor??1,xf=r.xp_faktor??1;
     const andrad=!l.egen&&r.innehall;
-    return '<div class="ex'+(r.dold?' off':'')+'" data-k="'+l.k+'"><span class="ic" aria-hidden="true">'+esc(l.ic)+'</span><div><b>'+esc(l.n)+'</b>'+(l.egen?'<span class="tag">Egen</span>':'')+(andrad?'<span class="tag ch">Ändrad</span>':'')+'<div class="muted">'+esc(l.sub)+'</div></div>'+
+    return '<div class="ex'+(r.dold?' off':'')+'" data-k="'+l.k+'"><span class="ic" aria-hidden="true">'+(l.img?'<img src="'+l.img+'" alt="">':esc(l.ic))+'</span><div><b>'+esc(l.n)+'</b>'+(l.egen?'<span class="tag">Egen</span>':'')+(andrad?'<span class="tag ch">Ändrad</span>':'')+'<div class="muted">'+esc(l.sub)+'</div></div>'+
      '<div class="ctl"><label class="tg"><input type="checkbox" data-a="vis" '+(r.dold?'':'checked')+'> Visas</label>'+
      '<select data-a="mf" aria-label="Mynt">'+FAKT.map(([v,t])=>'<option value="'+v+'"'+(+mf===v?' selected':'')+'>🪙 '+t+'</option>').join('')+'</select>'+
      '<select data-a="xf" aria-label="XP">'+FAKT.map(([v,t])=>'<option value="'+v+'"'+(+xf===v?' selected':'')+'>💎 '+t+'</option>').join('')+'</select>'+

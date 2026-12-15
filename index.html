@@ -171,6 +171,7 @@ button{cursor:pointer;touch-action:manipulation}
 .ovn a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--edge);text-decoration:none;color:var(--ink);transition:transform .12s,background .12s}
 .ovn a:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
 .ovn a .oi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(160deg,rgba(255,176,137,.35),rgba(255,122,92,.25))}
+.ovn a .oi img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 .ovn a b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:.98rem;line-height:1.15}
 .ovn-k{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;font-weight:700;color:var(--mut)}
 .ovn-k label{flex-basis:100%}
@@ -546,9 +547,9 @@ if(!D||D.v!==1||!Array.isArray(D.days)||D.days.length!==5)D=seed();
 function saveD(){try{localStorage.setItem(DATA_KEY,JSON.stringify(D))}catch(e){}}
 /* övningarna: egna sidor under lektioner/, kopplade till ämnena */
 const LEKT=[
- {k:'cato',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
- {k:'paco',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
- {k:'resa',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
+ {k:'cato',img:'bilder/ikon-cato.jpg',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
+ {k:'paco',img:'bilder/ikon-paco.jpg',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
+ {k:'resa',img:'bilder/ikon-resa.jpg',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
  {k:'matte',n:'Räkna med duon',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-duon/'}];
 const LEKT_SUB={Engelska:'cato',Svenska:'paco',Geografi:'resa',SO:'resa',Matte:'matte'};
 const L_SALT='skolleden-26',h3=s=>{let h=5381;for(const ch of s)h=(((h<<5)+h)^ch.charCodeAt(0))>>>0;return ('000'+h.toString(36)).slice(-3)};
@@ -580,7 +581,7 @@ addEventListener('pvk-andrad',()=>{try{renderOvn()}catch(e){}});
 function renderOvn(){
  const kd=window.PVK&&PVK.data(),kk=window.PVK?PVK.kod():'';
  $('ovnBox').innerHTML='<h3>Övningar</h3><div class="ovn-g">'+lektLista().map(l=>{const x=D.lekt[l.k];
-  return '<a href="'+esc(lektUrl(l.k))+'"><span class="oi" aria-hidden="true">'+l.ic+'</span><span><b>'+esc(l.n)+'</b><small>'+esc(l.sub)+(x?' · 💎 '+x.xp:'')+'</small></span></a>'}).join('')+'</div>'+
+  return '<a href="'+esc(lektUrl(l.k))+'"><span class="oi" aria-hidden="true">'+(l.img?'<img src="'+l.img+'" alt="">':l.ic)+'</span><span><b>'+esc(l.n)+'</b><small>'+esc(l.sub)+(x?' · 💎 '+x.xp:'')+'</small></span></a>'}).join('')+'</div>'+
   '<form class="ovn-k" id="klassForm">'+(kd?'<span>🏫 Klass: <b>'+esc(kd.namn||kk)+'</b></span><button type="button" id="klassByt">Byt klass</button>':
   '<label for="klassIn">Klasskod från din lärare</label><input id="klassIn" autocomplete="off" maxlength="14" placeholder="t.ex. K7M2QX"><button>Spara</button>')+'</form>';
  const f=$('klassForm');
