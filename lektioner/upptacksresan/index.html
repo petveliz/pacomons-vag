@@ -1,6 +1,6 @@
 <!doctype html><html><head>
 <link rel="icon" href="../../bilder/embrix.jpg"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Upptäcksresan – Skolleden</title>
+<title>Embrix och Frostle världen runt – Skolleden</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -209,7 +209,7 @@ textarea.in{resize:vertical;min-height:70px}
 .skill{display:inline-block;background:var(--coin);color:var(--ink);border:2px solid #D9C8EC;border-radius:7px;padding:1px 7px;font-size:12px;font-weight:900;margin-top:4px}
 .streak{position:fixed;left:50%;top:38%;transform:translateX(-50%);z-index:40;pointer-events:none;font-family:var(--f-display);font-size:34px;color:#fff;text-shadow:0 4px 0 rgba(43,31,69,.45);white-space:nowrap;animation:bonepop 1.3s ease-out forwards}
 .gain{display:inline-block;background:var(--deep);color:#fff;border:3px solid #D9C8EC;border-radius:10px;padding:4px 12px;font-family:var(--f-display);font-size:22px;margin:12px 0}
-/* Upptäcksresan additions: leather suitcase, continent banners, passport stamps, new task types */
+/* Embrix och Frostle världen runt additions: leather suitcase, continent banners, passport stamps, new task types */
 :root{ --leather:#c8702f; --leather-dk:#7a3d12; --strap:#4a2509; --leaf:#2fc864; --stamp:#c42b52; }
 .logo .blk.case-ico{background:var(--leather)}
 .suitcase{position:relative;width:132px;height:96px;flex:none;margin-top:30px;background:var(--leather);border:4px solid #D9C8EC;border-radius:16px;
@@ -311,7 +311,7 @@ textarea.in{resize:vertical;min-height:70px}
 
 <header class="hud">
   <div class="hud-in">
-    <div class="logo"><span class="blk case-ico" aria-hidden="true">🧳</span>Upptäcksresan</div>
+    <div class="logo"><span class="blk case-ico" aria-hidden="true">🧳</span>Embrix och Frostle världen runt</div>
     <div class="stat" title="Diamanter">💎 <span id="xp">0</span></div>
     <div class="stat" title="Gröna poäng för hållbarhetsfrågor">🌱 <span id="leaves">0</span></div>
     <button class="chip-btn" id="pass-btn" aria-label="Mitt pass">🛂 <span id="stamps">0</span></button>
@@ -760,7 +760,7 @@ function renderMap(){
   const ns = STOPS.find(s=>s.id===nid);
   let h = `<section class="panel hero">
     <div class="suitcase" aria-hidden="true"><div class="peek">${avatar("Embrix")}${avatar("Frostle")}${avatar("Vindle")}</div><span class="lbl-tag">✈ STHLM</span></div>
-    <div><h1>Upptäcksresan</h1>
+    <div><h1>Embrix och Frostle världen runt</h1>
     <p>Embrix, Vindle och Frostle bor i en resväska och ska resa jorden runt. ${doneCount} av ${STOPS.length} stopp klara.${ns?` Nästa: ${esc(ns.city)} ${ns.flag}`:""}</p>
     <p style="font-size:13px">Samla 💎 diamanter, 🌱 gröna poäng och stämplar i passet. ${S.cloud?"☁️ Framstegen sparas på ditt konto.":S.cloudDenied?"🔒 Du kan bara titta på den här sidan, så framstegen sparas bara i den här webbläsaren. Be läraren ändra din behörighet så att du kan använda sidan.":"💾 Framstegen sparas i den här webbläsaren."}</p></div>
     <button class="btn green" id="play-next">${nid?(doneCount?"Nästa stopp":"Starta resan"):"Res igen"}</button>

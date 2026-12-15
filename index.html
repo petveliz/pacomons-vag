@@ -496,7 +496,7 @@ function seed(){return{
    L('08:30','09:30','Engelska','Anna','Läsförståelse: en kort text om rymden.\nSedan ordspelet på lektionssidan.'),
    L('09:30','09:50','Rast','','Ut och rör på dig en stund.'),
    L('09:50','11:00','Matte','Lena','Plus med minnessiffra. Kör 20 minuter Nomp efteråt.'),
-   L('11:00','12:00','SO','Lena','Upptäcksresan: stoppen i Sydamerika.\nTa det i din egen takt.'),
+   L('11:00','12:00','SO','Lena','Världen runt: stoppen i Sydamerika.\nTa det i din egen takt.'),
    L('12:00','12:40','Lunch','','Mat! Ta gärna en lugn stund efteråt.'),
    L('12:40','13:40','Idrott och hälsa','Karim','Bollspel i lilla salen. Ta med vattenflaska.'),
    L('13:40','14:30','Studion','Karim','Lugn avslutning: välj kortspel, läsning eller bygg.',{fav:true})]},
@@ -542,7 +542,7 @@ function saveD(){try{localStorage.setItem(DATA_KEY,JSON.stringify(D))}catch(e){}
 const LEKT=[
  {k:'cato',n:'Frostle & hundarna',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-hundarna/'},
  {k:'paco',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
- {k:'resa',n:'Upptäcksresan',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
+ {k:'resa',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
  {k:'matte',n:'Räkna med trion',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-trion/'}];
 const LEKT_SUB={Engelska:'cato',Svenska:'paco',Geografi:'resa',SO:'resa',Matte:'matte'};
 const L_SALT='skolleden-26',h3=s=>{let h=5381;for(const ch of s)h=(((h<<5)+h)^ch.charCodeAt(0))>>>0;return ('000'+h.toString(36)).slice(-3)};
