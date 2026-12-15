@@ -1,5 +1,8 @@
 <!doctype html><html><head>
-<link rel="icon" href="../../bilder/embrix.jpg"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../../pv-config.js"></script><script src="../../klass.js"></script><script>addEventListener("pvk-andrad",function(){try{if(!sessionStorage.getItem("pvk-rl")){sessionStorage.setItem("pvk-rl","1");location.reload()}}catch(e){}});addEventListener("load",function(){setTimeout(function(){try{sessionStorage.removeItem("pvk-rl")}catch(e){}},4000)})</script>
+<link rel="icon" href="../../bilder/embrix.jpg"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.flg{height:.8em;width:auto;aspect-ratio:4/3;border-radius:3px;vertical-align:-.08em;box-shadow:0 1px 3px rgba(43,31,69,.35)}
+.tile .flag .flg{height:34px;border-radius:5px}
+.stampbox .flg{height:1em}
+</style><script src="../../pv-config.js"></script><script src="../../klass.js"></script><script>addEventListener("pvk-andrad",function(){try{if(!sessionStorage.getItem("pvk-rl")){sessionStorage.setItem("pvk-rl","1");location.reload()}}catch(e){}});addEventListener("load",function(){setTimeout(function(){try{sessionStorage.removeItem("pvk-rl")}catch(e){}},4000)})</script>
 </head><body>
 <title>Embrix och Frostle världen runt – Skolleden</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -611,6 +614,7 @@ const STOPS = PVK.ovr("resa", [
 ]);
 
 const PACO_IMG = "../../bilder/embrix.jpg", CHARLIE_IMG = "../../bilder/vindle.jpg";
+const flg=f=>{const c=[...String(f||"")].map(ch=>ch.codePointAt(0)).filter(n=>n>=0x1F1E6&&n<=0x1F1FF);return c.length===2?`<img class="flg" src="../../bilder/flaggor/${c.map(n=>String.fromCharCode(n-0x1F1E6+97)).join("")}.svg" alt="">`:String(f||"")};
 const CAST = ["Embrix","Vindle","Frostle"];
 const ASK = {mc:"Flerval", tf:"Sant eller falskt?", multi:"Välj alla som stämmer", order:"Lägg i rätt ordning", bins:"Sortera"};
 const YAY = ["Snyggt!","Ja, rätt!","Embrix sprakar av glädje!","Vindle är imponerad!","Frostle brummar nöjt!","Klockrent!","Rätt på pricken!"];
@@ -762,7 +766,7 @@ function renderMap(){
   let h = `<section class="panel hero">
     <div class="suitcase" aria-hidden="true"><div class="peek">${avatar("Embrix")}${avatar("Frostle")}${avatar("Vindle")}</div><span class="lbl-tag">✈ STHLM</span></div>
     <div><h1>Embrix och Frostle världen runt</h1>
-    <p>Embrix, Vindle och Frostle bor i en resväska och ska resa jorden runt. ${doneCount} av ${STOPS.length} stopp klara.${ns?` Nästa: ${esc(ns.city)} ${ns.flag}`:""}</p>
+    <p>Embrix, Vindle och Frostle bor i en resväska och ska resa jorden runt. ${doneCount} av ${STOPS.length} stopp klara.${ns?` Nästa: ${esc(ns.city)} ${flg(ns.flag)}`:""}</p>
     <p style="font-size:13px">Samla 💎 diamanter, 🌱 gröna poäng och stämplar i passet. ${S.cloud?"☁️ Framstegen sparas på ditt konto.":S.cloudDenied?"🔒 Du kan bara titta på den här sidan, så framstegen sparas bara i den här webbläsaren. Be läraren ändra din behörighet så att du kan använda sidan.":"💾 Framstegen sparas i den här webbläsaren."}</p></div>
     <button class="btn green" id="play-next">${nid?(doneCount?"Nästa stopp":"Starta resan"):"Res igen"}</button>
   </section>`;
@@ -778,7 +782,7 @@ function renderMap(){
       h += `<div class="node ${locked?"is-locked":""}" style="--x:clamp(-28vw,${x}px,28vw)">
         <button class="tile ${done?"done":""} ${s.id===nid?"next":""} ${locked?"locked":""} ${s.home?"home":""}" data-play="${s.id}" ${locked?'aria-disabled="true"':""} aria-label="${esc(s.city)}, ${esc(s.country)}${locked?" (låst)":""}">
           ${s.id===nid?`<span class="next-tag">Nästa!</span>`:""}
-          <span class="emo flag" aria-hidden="true">${s.flag}</span>
+          <span class="emo flag" aria-hidden="true">${flg(s.flag)}</span>
           ${locked?`<span class="lock" aria-hidden="true">🔒</span>`:""}
           ${done?`<span class="check">✓</span>`:""}
         </button>
@@ -808,7 +812,7 @@ function renderIntro(){
         <div class="says">${avatar(s.who,"big")}<div class="bubble"><span><b>${s.who}:</b> ${esc(s.intro)}</span>${sayBtn("i", "Välkommen till "+s.city+" i "+s.country+". "+s.who+" säger: "+s.intro)}</div></div>
         <div class="facts"><span>${s.qs.length} uppgifter</span>${eco?`<span>🌱 ${eco} om hållbarhet</span>`:""}${isDone(s.id)?`<span>✓ Redan stämplad</span>`:""}</div>
       </div>
-      <div class="pc-r"><div class="stampbox" aria-hidden="true">${s.flag}</div><div class="postmark">Vykort från<br>${esc(s.city)}</div></div>
+      <div class="pc-r"><div class="stampbox" aria-hidden="true">${flg(s.flag)}</div><div class="postmark">Vykort från<br>${esc(s.city)}</div></div>
     </section>
     <div class="row end"><button class="btn green" id="go">Upptäck ${esc(s.city)}</button></div>
   </div>`;
@@ -872,7 +876,7 @@ function renderLesson(){
     <div class="ltop"><button class="x" id="quit" aria-label="Avsluta stoppet">✕</button>
       <div class="bar"><i style="width:${pct}%"></i></div><span class="hearts">❤️ ${S.hearts}</span></div>
     <section class="panel qcard">
-      <div class="qtag">${c.s.flag} ${esc(c.s.city)} · ${Math.min(L.right+1,L.total)} av ${L.total} · ${ASK[q.k]}${q.eco?`<span class="eco">🌱 Hållbart</span>`:""}</div>
+      <div class="qtag">${flg(c.s.flag)} ${esc(c.s.city)} · ${Math.min(L.right+1,L.total)} av ${L.total} · ${ASK[q.k]}${q.eco?`<span class="eco">🌱 Hållbart</span>`:""}</div>
       <div class="qhead">${avatar(c.who,"big")}<div class="bubble cue"><span>${esc(q.q)}</span>${sayBtn("q", qSpeech(c))}</div></div>
       ${bodyHtml(c)}
     </section>`;
@@ -928,13 +932,13 @@ function renderDone(){
   const contDone = STOPS.filter(x=>x.c===s.c).every(x=>isDone(x.id));
   const ns = STOPS.find(x=>x.id===nid);
   app.innerHTML = `<section class="panel done-card">
-    <div class="bigstamp"><span class="f">${s.flag}</span>${esc(s.city)}</div>
+    <div class="bigstamp"><span class="f">${flg(s.flag)}</span>${esc(s.city)}</div>
     <h2>${all?"Jorden runt! Hela passet är fullt!":contDone&&!s.home?`${esc(c.name)} är klart!`:perfect?"Felfritt stopp!":"Stämpel i passet!"}</h2>
     <div class="gain">+${L.gained} 💎${L.leaves?` · +${L.leaves} 🌱`:""}</div>
     <p>${L.total} uppgifter · ${L.mistakes} fel${perfect?" · felfri-bonus +5 💎":""}. Du har ${S.prog.xp} diamanter.${all?" Embrix, Vindle och Frostle packar upp resväskan och firar med korv och isglass.":""}</p>
     <div class="row" style="justify-content:center">
       <button class="btn ghost" id="back">Till kartan</button>
-      ${nid?`<button class="btn green" id="nextl">Res till ${esc(ns.city)} ${ns.flag}</button>`:""}
+      ${nid?`<button class="btn green" id="nextl">Res till ${esc(ns.city)} ${flg(ns.flag)}</button>`:""}
     </div></section>`;
   $("#back").onclick=()=>{ S.view="map"; render(); };
   const nl=$("#nextl"); if(nl) nl.onclick=()=>openStop(nid);
@@ -953,7 +957,7 @@ function openPass(){
   layer.innerHTML = `<div class="scrim"><div class="panel modal">
     <h2>🛂 Mitt pass <button class="x" id="mclose" aria-label="Stäng">✕</button></h2>
     <div class="pass-sum"><div><b>${n}/${STOPS.length}</b><span>Stämplar</span></div><div><b>${S.prog.leaves||0}/${ecoCount}</b><span>🌱 Gröna</span></div><div><b>${S.prog.best||0}</b><span>🔥 Bästa svit</span></div></div>
-    ${CONT.map(c=>`<div class="pass-cont"><h3>${c.emoji} ${esc(c.name)}</h3><div class="stamps">${STOPS.filter(s=>s.c===c.id).map(s=>`<div class="stampc ${isDone(s.id)?"on":""}"><div class="sf" aria-hidden="true">${s.flag}</div><small>${esc(s.city)}</small></div>`).join("")}</div></div>`).join("")}
+    ${CONT.map(c=>`<div class="pass-cont"><h3>${c.emoji} ${esc(c.name)}</h3><div class="stamps">${STOPS.filter(s=>s.c===c.id).map(s=>`<div class="stampc ${isDone(s.id)?"on":""}"><div class="sf" aria-hidden="true">${flg(s.flag)}</div><small>${esc(s.city)}</small></div>`).join("")}</div></div>`).join("")}
   </div></div>`;
   $("#mclose").onclick=()=>{ layer.innerHTML=""; };
 }
@@ -993,7 +997,7 @@ function renderTeacher(){
     <button class="btn" id="t-mail">✉️ Skriv meddelande</button></section>`;
   CONT.forEach(c=>{
     h+=`<h2 class="sect-h">${c.emoji} ${esc(c.name)}</h2><div class="tlist">`+STOPS.filter(s=>s.c===c.id).map(s=>`<div class="titem">
-      <div class="e" aria-hidden="true">${s.flag}</div>
+      <div class="e" aria-hidden="true">${flg(s.flag)}</div>
       <div class="t"><b>${esc(s.city)}, ${esc(s.country)}</b><small>${s.qs.map(q=>ASK[q.k]+(q.eco?" 🌱":"")).join(" · ")}</small></div>
       <div class="ctl"><button class="mini" data-try="${s.id}">Prova</button></div></div>`).join("")+`</div>`;
   });
