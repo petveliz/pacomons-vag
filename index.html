@@ -489,7 +489,7 @@ const S={role:null,sel:0,card:'embrix',ptab:'schema',pday:0};
 const WD_NAMES=['Måndag','Tisdag','Onsdag','Torsdag','Fredag'];
 /* Ämnen och deras ikoner (bilder/ikoner/<namn>.webp); Rast har en egen ritad ikon */
 const AMNEN={'Hemkunskap':'hemkunskap','Matte':'matte','Svenska':'svenska','Studion':'studion','Engelska':'engelska','NO':'no','SO':'so','Idrott och hälsa':'idrott','Textilslöjd':'textilslojd','Trä- och metallslöjd':'tra-och-metallslojd','Musik':'musik','Spanska':'spanska','Tyska':'tyska','Franska':'franska','Extra svenska':'extra-svenska','Modersmål':'modersmal','Lunch':'lunch','Teknik':'teknik'};
-const ikon=k=>'<img src="bilder/ikoner/'+esc(k)+'.webp" alt="" loading="lazy">';
+const ikon=k=>'<img src="bilder/ikoner/'+esc(k)+'.webp?v=2" alt="" loading="lazy">';
 const isRast=s=>s.n==='Rast';
 const icFor=s=>ikon(isRast(s)?'rast':AMNEN[s.n]||'studion');
 
