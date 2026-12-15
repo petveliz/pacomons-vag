@@ -1,6 +1,6 @@
 <!doctype html><html><head>
 <link rel="icon" href="../../bilder/embrix.jpg"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Räkna med trion – Skolleden</title>
+<title>Räkna med duon – Skolleden</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -208,7 +208,7 @@ textarea.in{resize:vertical;min-height:70px}
 .tip b{font-family:var(--f-body)!important;font-weight:900!important;font-size:15px!important;display:inline!important;color:var(--ink)!important}
 .skill{display:inline-block;background:var(--coin);color:var(--ink);border:2px solid #D9C8EC;border-radius:7px;padding:1px 7px;font-size:12px;font-weight:900;margin-top:4px}
 .streak{position:fixed;left:50%;top:38%;transform:translateX(-50%);z-index:40;pointer-events:none;font-family:var(--f-display);font-size:34px;color:#fff;text-shadow:0 4px 0 rgba(43,31,69,.45);white-space:nowrap;animation:bonepop 1.3s ease-out forwards}
-.gain{display:inline-block;background:var(--deep);color:#fff;border:3px solid #D9C8EC;border-radius:10px;padding:4px 12px;font-family:var(--f-display);font-size:22px;margin:12px 0}/* Räkna med trion: a squared maths notebook. Chalkboard HUD, the trail drawn on graph paper, uppställningar set in real squares, Frostle's explanation bubble beside each task. */
+.gain{display:inline-block;background:var(--deep);color:#fff;border:3px solid #D9C8EC;border-radius:10px;padding:4px 12px;font-family:var(--f-display);font-size:22px;margin:12px 0}/* Räkna med duon: a squared maths notebook. Chalkboard HUD, the trail drawn on graph paper, uppställningar set in real squares, Frostle's explanation bubble beside each task. */
 :root{
   --sky:#1f7a5a; --sky-2:#17634a; --deep:#173d31; --ink:#14233a;
   --panel:#ffffff; --panel-2:#edf6f0; --line:#bad8c7;
@@ -363,7 +363,7 @@ button.box:disabled{cursor:default}
 
 <header class="hud">
   <div class="hud-in">
-    <div class="logo"><span class="blk" aria-hidden="true">+−</span>Räkna med trion</div>
+    <div class="logo"><span class="blk" aria-hidden="true">+−</span>Räkna med duon</div>
     <div class="stat" title="Diamanter">💎 <span id="xp">0</span></div>
     <button class="chip-btn" id="pass-btn" aria-label="Mina medaljer">🏅 <span id="stamps">0</span></button>
     <button class="chip-btn" id="shop-btn" aria-label="Bytesboden">🪙 <span id="bones">0</span></button>
@@ -380,7 +380,7 @@ button.box:disabled{cursor:default}
 
 <script>
 (() => {
-const PH={cato:"../../bilder/frostle.jpg",cato_wow:"../../bilder/frostle.jpg",cato_grumpy:"../../bilder/frostle.jpg",cato_side:"../../bilder/frostle.jpg",paco:"../../bilder/embrix.jpg",paco_hat:"../../bilder/embrix.jpg",vindle:"../../bilder/vindle.jpg",charlie_rope:"../../bilder/vindle.jpg",tankom:"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23F3EAFB'/><text x='50' y='68' font-size='56' text-anchor='middle'>🔄</text></svg>"};
+const PH={cato:"../../bilder/frostle.jpg",cato_wow:"../../bilder/frostle.jpg",cato_grumpy:"../../bilder/frostle.jpg",cato_side:"../../bilder/frostle.jpg",paco:"../../bilder/embrix.jpg",paco_hat:"../../bilder/embrix.jpg",vindle:"../../bilder/frostle.jpg",charlie_rope:"../../bilder/frostle.jpg",tankom:"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23F3EAFB'/><text x='50' y='68' font-size='56' text-anchor='middle'>🔄</text></svg>"};
 /* ---------- Räknemotor: uppgifter, uppställningar och Frostles förklaringar ---------- */
 const R = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -484,11 +484,11 @@ const GEN = {
   sub3bb(){ const [a,b]=until(()=>[R(310,989),R(115,899)],([a,b])=>{const w=borrowAt(a,b);return a>b&&w[0]&&w[1]&&dig(a,1)>0&&a-b>20}); return colQ(MINUS,a,b); },
   ord(){
     const T=[
-      ["+",(a,b)=>`Embrix har ${a} mynt i sin hög. Vindle ger honom ${b} mynt till. Hur många mynt har Embrix nu?`,"mynt"],
+      ["+",(a,b)=>`Embrix har ${a} mynt i sin hög. Frostle ger honom ${b} mynt till. Hur många mynt har Embrix nu?`,"mynt"],
       ["+",(a,b)=>`Frostle sov ${a} minuter på måndagen och ${b} minuter på tisdagen. Hur många minuter sov Frostle sammanlagt?`,"minuter"],
-      ["+",(a,b)=>`Vindle har samlat ${a} pinnar och Embrix har samlat ${b} pinnar. Hur många pinnar har de tillsammans?`,"pinnar"],
-      [MINUS,(a,b)=>`Vindle sprang ${a} meter i parken. Embrix sprang ${b} meter. Hur många meter längre sprang Vindle?`,"meter"],
-      [MINUS,(a,b)=>`I påsen fanns ${a} godisar. Embrix och Vindle åt upp ${b} av dem. Hur många finns kvar?`,"godisar"],
+      ["+",(a,b)=>`Frostle har samlat ${a} pinnar och Embrix har samlat ${b} pinnar. Hur många pinnar har de tillsammans?`,"pinnar"],
+      [MINUS,(a,b)=>`Frostle sprang ${a} meter i parken. Embrix sprang ${b} meter. Hur många meter längre sprang Frostle?`,"meter"],
+      [MINUS,(a,b)=>`I påsen fanns ${a} godisar. Embrix och Frostle åt upp ${b} av dem. Hur många finns kvar?`,"godisar"],
       [MINUS,(a,b)=>`Embrix grävde ner ${a} mynt. Han hittade ${b} av dem igen. Hur många mynt är fortfarande gömda?`,"mynt"]];
     const [op,f,unit]=pick(T);
     const [a,b]=op==="+"?until(()=>[R(105,650),R(25,340)],([a,b])=>a+b<1000&&carries(a,b)<=1):until(()=>[R(150,950),R(25,600)],([a,b])=>a-b>20&&borrowAt(a,b).filter(Boolean).length<=1);
@@ -519,7 +519,7 @@ const GEN = {
     return numQ(`? ${MINUS} ${b} = ${d}`, b+d, `Vilket tal var det från början? Lägg tillbaka det som togs bort.`, [`Om man tar bort ${b} och får ${d}, så var det ${b} mer från början.`, `${d} + ${b} = ${b+d}.`, `Svaret är <b>${b+d}</b>.`]);
   },
   kolla(){
-    const who=pick(["Embrix","Vindle"]);
+    const who=pick(["Embrix","Frostle"]);
     if(Math.random()<.5){
       const [a,b]=until(()=>[R(210,950),R(105,700)],([a,b])=>a>b+50&&borrowAt(a,b).some(Boolean));
       const right=Math.random()<.5, shown=right?a-b:a-b+pick([10,100]);
@@ -540,13 +540,13 @@ const AREAS = [
  {id:"varm",name:"Uppvärmning",mark:"10",fact:"Tiokamrater, hela tiotal och plus och minus upp till 100 i huvudet."},
  {id:"plus",name:"Plus med uppställning",mark:"+",fact:"Ental under ental, tiotal under tiotal, hundratal under hundratal. Börja alltid till höger."},
  {id:"minus",name:"Minus med uppställning",mark:MINUS,fact:"Det största talet står överst. Räcker inte siffran till, då växlar vi."},
- {id:"prob",name:"Trions problem",mark:"?",fact:"Berättelser, uppskattningar och kluriga tal där Embrix, Vindle och Frostle behöver hjälp."}
+ {id:"prob",name:"Duons problem",mark:"?",fact:"Berättelser, uppskattningar och kluriga tal där Embrix och Frostle behöver hjälp."}
 ];
 const LEVELS = [
  {id:"tio",c:"varm",g:"tio",emoji:"🔟",kind:"Huvudräkning",name:"Tiokamrater",who:"Embrix",
   intro:"Jag har 7 mynt. Hur många fler behöver jag för att få 10?",
   learn:"Tiokamrater är två tal som blir 10 tillsammans, till exempel 7 och 3. Kan du dem blir allt annat lättare. 70 och 30 blir 100 på samma sätt."},
- {id:"tiotal",c:"varm",g:"tiotal",emoji:"💯",kind:"Huvudräkning",name:"Hela tiotal och hundratal",who:"Vindle",
+ {id:"tiotal",c:"varm",g:"tiotal",emoji:"💯",kind:"Huvudräkning",name:"Hela tiotal och hundratal",who:"Frostle",
   intro:"40 pinnar och 30 pinnar. Det är ju bara 4 + 3, fast med tiotal!",
   learn:"Räkna med tiotal och hundratal precis som med ental. 4 tiotal + 3 tiotal = 7 tiotal, alltså 70. 5 hundratal + 2 hundratal = 7 hundratal, alltså 700."},
  {id:"upp100",c:"varm",g:"upp100",emoji:"🎯",kind:"Huvudräkning",name:"Plus och minus till 100",who:"Frostle",
@@ -555,7 +555,7 @@ const LEVELS = [
  {id:"add2",c:"plus",g:"add2",emoji:"✏️",kind:"Uppställning",name:"Min första uppställning",who:"Embrix",
   intro:"Nu skriver vi talen under varandra, som riktiga matteproffs!",
   learn:"Skriv talen under varandra så att entalen hamnar under entalen och tiotalen under tiotalen. Räkna en kolumn i taget. Börja alltid längst till höger."},
- {id:"add2c",c:"plus",g:"add2c",emoji:"🧠",kind:"Uppställning",name:"Minnessiffran",who:"Vindle",
+ {id:"add2c",c:"plus",g:"add2c",emoji:"🧠",kind:"Uppställning",name:"Minnessiffran",who:"Frostle",
   intro:"Ibland blir det 10 eller mer i en kolumn. Då behöver vi en minnessiffra!",
   learn:"Blir det 10 eller mer i entalen skriver du bara entalssiffran. Tiotalet flyttar upp som en liten etta ovanför tiotalen. Den heter minnessiffra. Räkna med den när du räknar tiotalen."},
  {id:"add3",c:"plus",g:"add3",emoji:"🏠",kind:"Uppställning",name:"Hundratal i uppställningen",who:"Frostle",
@@ -564,7 +564,7 @@ const LEVELS = [
  {id:"add3c",c:"plus",g:"add3c",emoji:"⭐",kind:"Uppställning",name:"En minnessiffra",who:"Embrix",
   intro:"Någonstans gömmer sig en minnessiffra. Kan du hitta den?",
   learn:"Minnessiffran kan dyka upp i entalen eller i tiotalen. Den hamnar alltid ovanför kolumnen till vänster. Glöm inte att räkna med den!"},
- {id:"add3cc",c:"plus",g:"add3cc",emoji:"🌟",kind:"Uppställning",name:"Två minnessiffror",who:"Vindle",
+ {id:"add3cc",c:"plus",g:"add3cc",emoji:"🌟",kind:"Uppställning",name:"Två minnessiffror",who:"Frostle",
   intro:"Dubbla minnessiffror! Nu blir det spännande.",
   learn:"Här blir det 10 eller mer både i entalen och i tiotalen. Skriv en minnessiffra ovanför tiotalen och en ovanför hundratalen."},
  {id:"sub",c:"minus",g:"sub",emoji:"✂️",kind:"Uppställning",name:"Minus utan växling",who:"Frostle",
@@ -573,7 +573,7 @@ const LEVELS = [
  {id:"sub2b",c:"minus",g:"sub2b",emoji:"🔄",kind:"Uppställning",name:"Växla ett tiotal",who:"Embrix",
   intro:"Oj, 2 minus 7 går ju inte! Vad gör vi nu?",
   learn:"Är den övre siffran för liten växlar du. Ta 1 tiotal från grannen till vänster och gör det till 10 ental. Stryk den gamla siffran och skriv den nya ovanför."},
- {id:"sub3b",c:"minus",g:"sub3b",emoji:"🧱",kind:"Uppställning",name:"Växla i tresiffriga tal",who:"Vindle",
+ {id:"sub3b",c:"minus",g:"sub3b",emoji:"🧱",kind:"Uppställning",name:"Växla i tresiffriga tal",who:"Frostle",
   intro:"Samma växling som förut, fast med hundratal också.",
   learn:"Växla bara där det behövs. Ofta är det bara entalen som behöver låna från tiotalen. Hundratalen räknar du som vanligt."},
  {id:"sub3h",c:"minus",g:"sub3h",emoji:"🏗️",kind:"Uppställning",name:"Växla ett hundratal",who:"Frostle",
@@ -582,7 +582,7 @@ const LEVELS = [
  {id:"sub3bb",c:"minus",g:"sub3bb",emoji:"🔁",kind:"Uppställning",name:"Växla två gånger",who:"Embrix",
   intro:"Dubbel växling. Ta det lugnt och räkna en kolumn i taget.",
   learn:"Först växlar entalen med tiotalen. Sedan kan tiotalen behöva växla med hundratalen. Kom ihåg att tiotalen har en mindre efter första växlingen."},
- {id:"ord",c:"prob",g:"ord",emoji:"📖",kind:"Problemlösning",name:"Plus eller minus?",who:"Vindle",
+ {id:"ord",c:"prob",g:"ord",emoji:"📖",kind:"Problemlösning",name:"Plus eller minus?",who:"Frostle",
   intro:"Det här är berättelser om oss. Du får lista ut om det är plus eller minus.",
   learn:"Läs berättelsen noga. Blir det fler eller läggs något ihop är det plus. Tas något bort eller jämför man är det minus. Ställ gärna upp talen på ett papper."},
  {id:"ungefar",c:"prob",g:"ungefar",emoji:"🎈",kind:"Uppskattning",name:"Ungefär hur mycket?",who:"Frostle",
@@ -591,16 +591,16 @@ const LEVELS = [
  {id:"saknas",c:"prob",g:"saknas",emoji:"🔍",kind:"Huvudräkning",name:"Talet som saknas",who:"Embrix",
   intro:"Någon har gömt ett tal! Jag tror att det var Frostle.",
   learn:"Tänk baklänges. Om 300 + ? = 750 kan du räkna 750 − 300 = 450. Plus och minus hör ihop."},
- {id:"kolla",c:"prob",g:"kolla",emoji:"✅",kind:"Kontroll",name:"Stämmer det?",who:"Vindle",
+ {id:"kolla",c:"prob",g:"kolla",emoji:"✅",kind:"Kontroll",name:"Stämmer det?",who:"Frostle",
   intro:"Embrix och jag har räknat. Men har vi räknat rätt?",
   learn:"Du kan kolla ett minustal med plus. 512 − 237 = 275 stämmer om 275 + 237 blir 512. Ett plustal kollar du med minus."},
- {id:"prov",c:"prob",g:"prov",emoji:"🏆",kind:"Blandat",name:"Trions stora prov",who:"Frostle",n:6,final:1,
-  intro:"Det sista provet. Klarar du det får du trions guldmedalj.",
+ {id:"prov",c:"prob",g:"prov",emoji:"🏆",kind:"Blandat",name:"Duons stora prov",who:"Frostle",n:6,final:1,
+  intro:"Det sista provet. Klarar du det får du duons guldmedalj.",
   learn:"Här blandas allt du har lärt dig: minnessiffror, växling, berättelser och tal som saknas. Läs varje uppgift noga."}
 ];
-const CAST = ["Embrix","Vindle","Frostle"];
+const CAST = ["Embrix","Frostle","Frostle"];
 const ASK = {col:"Uppställning", num:"Skriv svaret", mc:"Välj rätt svar", tf:"Stämmer det?"};
-const YAY = ["Snyggt räknat!","Ja, rätt!","Embrix sprakar av glädje!","Vindle är imponerad!","Frostle brummar nöjt!","Klockrent!","Rätt på pricken!"];
+const YAY = ["Snyggt räknat!","Ja, rätt!","Embrix sprakar av glädje!","Frostle är imponerad!","Frostle brummar nöjt!","Klockrent!","Rätt på pricken!"];
 
 const $ = s => document.querySelector(s);
 const app = $("#app"), layer = $("#layer");
@@ -611,7 +611,7 @@ const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-const PIC = {Embrix:PH.paco, Vindle:PH.vindle, Frostle:PH.cato};
+const PIC = {Embrix:PH.paco, Frostle:PH.vindle, Frostle:PH.cato};
 const avatar = (who, cls="", src) => `<span class="av ${cls}"><img src="${src||PIC[who]}" alt="${who}"></span>`;
 const area = id => AREAS.find(c => c.id===id);
 const lv = id => LEVELS.find(l => l.id===id);
@@ -803,9 +803,9 @@ function renderMap(){
   const doneCount = LEVELS.filter(s=>isDone(s.id)).length, nid = nextId();
   const ns = lv(nid);
   let h = `<section class="panel hero">
-    <div class="trio" aria-hidden="true">${avatar("Embrix","big")}${avatar("Frostle","big")}${avatar("Vindle","big")}</div>
-    <div><h1>Räkna med trion</h1>
-    <p>Embrix, Vindle och Frostle räknar plus och minus upp till 1000. ${doneCount} av ${LEVELS.length} nivåer klara.${ns?` Nästa: ${esc(ns.name)} ${ns.emoji}`:""}</p>
+    <div class="trio" aria-hidden="true">${avatar("Embrix","big")}${avatar("Frostle","big")}</div>
+    <div><h1>Räkna med duon</h1>
+    <p>Embrix och Frostle räknar plus och minus upp till 1000. ${doneCount} av ${LEVELS.length} nivåer klara.${ns?` Nästa: ${esc(ns.name)} ${ns.emoji}`:""}</p>
     <p style="font-size:13px">Samla 💎 diamanter och 🏅 medaljer. ${S.cloud?"☁️ Framstegen sparas på ditt konto.":S.cloudDenied?"🔒 Du kan bara titta på den här sidan, så framstegen sparas bara i den här webbläsaren. Be läraren ändra din behörighet så att du kan använda sidan.":"💾 Framstegen sparas i den här webbläsaren."}</p></div>
     <button class="btn green" id="play-next">${nid?(doneCount?"Nästa nivå":"Börja räkna"):"Räkna igen"}</button>
   </section>`;
@@ -935,7 +935,7 @@ function renderLesson(){
     <div class="lgrid">
     <section class="panel qcard">
       <div class="qtag">${c.s.emoji} ${esc(c.s.name)} · ${Math.min(L.right+1,L.total)} av ${L.total} · ${ASK[q.k]}</div>
-      <div class="qhead">${avatar(c.who,"big",c.who==="Embrix"&&L.si%2?PH.paco_hat:c.who==="Vindle"&&L.si%2?PH.charlie_rope:null)}<div class="bubble cue qtext"><span>${esc(q.q)}</span>${sayBtn("q", qSpeech(c))}</div></div>
+      <div class="qhead">${avatar(c.who,"big",c.who==="Embrix"&&L.si%2?PH.paco_hat:c.who==="Frostle"&&L.si%2?PH.charlie_rope:null)}<div class="bubble cue qtext"><span>${esc(q.q)}</span>${sayBtn("q", qSpeech(c))}</div></div>
       ${bodyHtml(c)}
     </section>
     ${catoHtml(c)}
@@ -991,9 +991,9 @@ function renderDone(){
   const ns = lv(nid);
   app.innerHTML = `<section class="panel done-card">
     <div class="bigstamp"><span class="f">${s.emoji}</span>${esc(s.name)}</div>
-    <h2>${all?"Alla medaljer! Trion är stolt!":areaDone&&!s.final?`${esc(c.name)} är klart!`:perfect?"Felfri nivå!":"Ny medalj!"}</h2>
+    <h2>${all?"Alla medaljer! Duon är stolt!":areaDone&&!s.final?`${esc(c.name)} är klart!`:perfect?"Felfri nivå!":"Ny medalj!"}</h2>
     <div class="gain">+${L.gained} 💎</div>
-    <p>${L.total} uppgifter · ${L.mistakes} fel${perfect?" · felfri-bonus +5 💎":""}. Du har ${S.prog.xp} diamanter.${all?" Embrix och Vindle firar med korv, och Frostle får extra isglass.":""}</p>
+    <p>${L.total} uppgifter · ${L.mistakes} fel${perfect?" · felfri-bonus +5 💎":""}. Du har ${S.prog.xp} diamanter.${all?" Embrix firar med korv, och Frostle får extra isglass.":""}</p>
     <div class="row" style="justify-content:center">
       <button class="btn ghost" id="back">Till kartan</button>
       ${nid?`<button class="btn green" id="nextl">${esc(ns.name)} ${ns.emoji}</button>`:""}
@@ -1030,7 +1030,7 @@ function openShop(){
     const msg=!underLimit?"Du har hämtat 10 mynt idag. Kom tillbaka i morgon!":!canAfford?`Du behöver ${BONE_COST-xp} diamanter till. Räkna fler nivåer!`:"";
     layer.innerHTML=`<div class="scrim"><div class="panel modal">
       <h2>🪙 Bytesboden <button class="x" id="mclose" aria-label="Stäng">✕</button></h2>
-      <p class="shop-msg">Byt diamanter mot mynt till Embrix och Vindle. Frostle räknar dem noga, förstås.</p>
+      <p class="shop-msg">Byt diamanter mot mynt till Embrix. Frostle räknar dem noga, förstås.</p>
       <div class="shop-top"><div class="pile"><b>${xp}</b><span>💎 Diamanter</span></div><div class="arrow">50 💎 = 1 🪙</div><div class="pile"><b>${S.prog.bones||0}</b><span>🪙 Mynt</span></div></div>
       <div class="field" style="align-items:center"><label>Idag: ${got} av ${BONE_DAY_MAX} mynt</label>
         <div class="limit" aria-hidden="true">${[...Array(BONE_DAY_MAX).keys()].map(k=>`<i class="${k<got?"on":""}">${k<got?"🪙":""}</i>`).join("")}</div></div>
@@ -1157,9 +1157,9 @@ if (cl && cl.use) (async()=>{
 const PV='../../';
 const SALT='skolleden-26';
 const LKEY='matte';
-const IMG={petra:'../../bilder/vindle.jpg',cato:PH.cato,paco:PH.paco};
+const IMG={petra:'../../bilder/embrix.jpg',cato:PH.cato,paco:PH.paco};
 const PERKS=[
-  {id:'petra',icon:'🦊',name:'Be Vindle om hjälp',cost:30,desc:'Vindle förklarar med enkla ord och visar nästan hela svaret.'},
+  {id:'petra',icon:'🦊',name:'Be Embrix om hjälp',cost:30,desc:'Embrix förklarar med enkla ord och visar nästan hela svaret.'},
   {id:'cato',icon:'🐻‍❄️',name:'Frostle ger en ledtråd',cost:15,desc:'Frostle tar bort fel svar och visar hur svaret börjar.'},
   {id:'paco',icon:'🪙',name:'Embrix gömmer ett mynt',cost:40,desc:'Hitta myntet på sidan. Då får du spela ett spel i 5 minuter.'},
   {id:'liv',icon:'❤️',name:'Köp ett liv',cost:10,desc:'Du får ett hjärta till direkt.'}];
@@ -1297,7 +1297,7 @@ function dock(){
   const s=q?[q.key,pk.petra||0,pk.cato||0].join('|'):'';
   if(s===sig)return;sig=s;
   if(!q||!(pk.petra||pk.cato)){dk.innerHTML='';return}
-  dk.innerHTML=(pk.petra?`<button id="pvPetra" aria-label="Be Vindle om hjälp"><img src="${IMG.petra}" alt="">Hjälp <i>${pk.petra}</i></button>`:'')+
+  dk.innerHTML=(pk.petra?`<button id="pvPetra" aria-label="Be Embrix om hjälp"><img src="${IMG.petra}" alt="">Hjälp <i>${pk.petra}</i></button>`:'')+
     (pk.cato?`<button id="pvCato" aria-label="Frostle ger en ledtråd"><img src="${IMG.cato}" alt="">Ledtråd <i>${pk.cato}</i></button>`:'');
   const a=dk.querySelector('#pvPetra');if(a)a.onclick=petra;
   const b=dk.querySelector('#pvCato');if(b)b.onclick=cato;
@@ -1305,7 +1305,7 @@ function dock(){
 function curQ(){try{return S.view==='lesson'&&S.cur&&!S.result?A():null}catch(x){return null}}
 setInterval(dock,500);
 
-/* ---------- Vindle ---------- */
+/* ---------- Frostle ---------- */
 function use(id,q){S.pvUsed=S.pvUsed||{};const k=id+':'+q.key;if(S.pvUsed[k])return true;const pk=P();if(!pk[id])return false;pk[id]--;S.pvUsed[k]=1;save();sig='';dock();return true}
 const mask=s=>String(s).split(/(\s+)/).map(w=>{const L=[...w];if(!/\p{L}/u.test(w))return w;if(L.length<=2)return L[0]+'_'.repeat(L.length-1);L[1+Math.floor((L.length-2)/2)]='_';return L.join('')}).join('');
 function simple(q){
@@ -1315,14 +1315,14 @@ function simple(q){
 }
 async function petra(){
   const q=curQ();if(!q||!use('petra',q))return;
-  layer2.innerHTML=`<div class="pvscrim"><div class="pvcard" role="dialog" aria-label="Vindle hjälper dig">
-    <div class="pvtop"><div class="pvwho"><img src="${IMG.petra}" alt="Vindle"><b style="font-size:1.3rem">Vindle</b></div><button class="pvx2" id="pvC" aria-label="Stäng">✕</button></div>
-    <div class="pvbub" id="pvTxt">Vindle tänker…</div>
-    <div class="pvlinks"><button class="pvbtn alt" id="pvSay">🔊 Lyssna</button><button class="pvbtn" id="pvOk">Tack, Vindle!</button></div></div></div>`;
+  layer2.innerHTML=`<div class="pvscrim"><div class="pvcard" role="dialog" aria-label="Embrix hjälper dig">
+    <div class="pvtop"><div class="pvwho"><img src="${IMG.petra}" alt="Frostle"><b style="font-size:1.3rem">Frostle</b></div><button class="pvx2" id="pvC" aria-label="Stäng">✕</button></div>
+    <div class="pvbub" id="pvTxt">Embrix tänker…</div>
+    <div class="pvlinks"><button class="pvbtn alt" id="pvSay">🔊 Lyssna</button><button class="pvbtn" id="pvOk">Tack, Embrix!</button></div></div></div>`;
   layer2.querySelector('#pvC').onclick=close2;layer2.querySelector('#pvOk').onclick=close2;
   let txt='';
   try{const sm=window.claude&&await window.claude.use('sample');
-    if(sm){const r=await sm(`Du är Vindle, en snäll och glad lärare. Eleven är ett barn som tycker att matte är svårt. Uppgiften handlar om plus och minus upp till 1000.
+    if(sm){const r=await sm(`Du är Embrix, en snäll och glad lärare. Eleven är ett barn som tycker att matte är svårt. Uppgiften handlar om plus och minus upp till 1000.
 Hjälp eleven så mycket att svaret nästan syns. Eleven ska bara behöva räkna det sista lilla steget själv.
 Regler:
 - Skriv på lätt svenska. Korta meningar med högst 12 ord. Högst 5 meningar.
