@@ -30,7 +30,7 @@ button{cursor:pointer;touch-action:manipulation}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="pv-config.js?v=2"></script><script src="klass.js?v=2"></script>
+<script src="pv-config.js?v=2"></script><script src="klass.js?v=3"></script>
 </head>
 <body>
 
@@ -104,7 +104,7 @@ button{cursor:pointer;touch-action:manipulation}
     <label class="f">Användarnamn<input id="user" autocomplete="username" required></label>
     <label class="f">Lösenord<input id="pass" type="password" autocomplete="current-password" required></label>
     <button class="big" type="submit">Logga in</button>
-    <p class="small">Förhandsversion: inloggningen är inte kopplad ännu, alla namn och lösenord fungerar.</p>
+    <p class="small" id="loginMsg" role="status">Förhandsversion: inloggningen är inte kopplad ännu, alla namn och lösenord fungerar.</p>
   </form>
 </section>
 
@@ -552,10 +552,54 @@ function seed(){return{
  reqs:[{id:1,kind:'köp',text:'Köpt: Fika med en vuxen',t:'Igår'}],
  msgs:[{from:'Lena',to:'elev',text:'Hej! Säg till om något känns svårt idag.',t:'08:10'}],
  week:'',prog:[]}}
-let D;
-try{D=JSON.parse(localStorage.getItem(DATA_KEY)||'null')}catch(e){D=null}
-if(!D||D.v!==1||!Array.isArray(D.days)||D.days.length!==5)D=seed();
-function saveD(){try{localStorage.setItem(DATA_KEY,JSON.stringify(D))}catch(e){}}
+/* ---------- konton: elev (smeknamn + lösenord) eller lärare som öppnar en elev, se klass.js ---------- */
+const LIVE=!!(window.PVK&&PVK.live);
+const ELEV_Q=(new URLSearchParams(location.search).get('elev')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+let MODE=LIVE&&ELEV_Q?'larare':LIVE&&PVK.elev.sess()?'elev':'lokal';
+let DKEY=MODE==='larare'?'pv-data-larare-'+ELEV_Q:DATA_KEY;
+const VUXEN_KEYS=['people','days','links','lines','voice','goal','week'];
+const LPROG=['cato.prog','paco.prog','resa.prog','matte.prog'];
+function tomD(){const d=seed();d.people=[];d.days=WD_NAMES.map(()=>({greet:'',from:'',away:'',home:'',les:[]}));
+ d.coins=0;d.xp=0;d.reqs=[];d.msgs=[];d.prog=[];d.goal={target:20,reward:''};d.nomp={on:true,coins:0};d.links={};return d}
+function okD(d){return d&&d.v===1&&Array.isArray(d.days)&&d.days.length===5}
+let D,REV=0;
+try{D=JSON.parse(localStorage.getItem(DKEY)||'null');REV=+localStorage.getItem(DKEY+'-rev')||0}catch(e){D=null}
+if(!okD(D))D=MODE==='lokal'?seed():tomD();
+let moln={dirty:false,busy:false,t:0};
+function saveD(){try{localStorage.setItem(DKEY,JSON.stringify(D))}catch(e){}
+ if(MODE!=='lokal'){moln.dirty=true;clearTimeout(moln.t);moln.t=setTimeout(molnSpara,1200)}}
+function samla(){if(MODE!=='elev')return;const lp={};
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(LPROG.includes(k)||/^egen\.e[a-z]{5}$/.test(k))lp[k]=localStorage.getItem(k)}
+  D.avatar=localStorage.getItem('pv-avatar')||''}catch(e){}
+ D.lprog=lp}
+function sprid(){if(MODE!=='elev')return;try{Object.entries(D.lprog||{}).forEach(([k,v])=>{if(LPROG.includes(k)||/^egen\.e[a-z]{5}$/.test(k))localStorage.setItem(k,String(v))});
+ if(typeof D.avatar==='string'){D.avatar?localStorage.setItem('pv-avatar',D.avatar):localStorage.removeItem('pv-avatar');if(typeof setAvatar==='function')setAvatar(D.avatar)}}catch(e){}}
+function sammanfoga(s,l){const r=JSON.parse(JSON.stringify(okD(s)?s:tomD()));
+ const egna=MODE==='larare'?VUXEN_KEYS:Object.keys(l).filter(k=>!VUXEN_KEYS.includes(k));
+ egna.forEach(k=>{if(k in l)r[k]=l[k]});
+ ['reqs','msgs'].forEach(k=>{const m=new Map();((s&&s[k])||[]).concat(l[k]||[]).forEach(x=>m.set(x&&x.id!=null?'i'+x.id:JSON.stringify(x),x));r[k]=[...m.values()]});
+ return r}
+let SB=null;
+async function lararSpara(body,rev){
+ const {data,error}=await SB.from('klasser').update({data:body,rev:rev+1,data_uppdaterad:new Date().toISOString()}).eq('kod',ELEV_Q).eq('rev',rev).select('rev');
+ if(error)throw error;
+ if(data&&data.length)return{rev:data[0].rev};
+ const f=await SB.from('klasser').select('data,rev').eq('kod',ELEV_Q).single();if(f.error)throw f.error;return{konflikt:true,data:f.data.data,rev:f.data.rev}}
+async function molnSpara(){
+ if(MODE==='lokal')return;if(moln.busy){clearTimeout(moln.t);moln.t=setTimeout(molnSpara,800);return}
+ moln.busy=true;samla();const body=JSON.parse(JSON.stringify(D));moln.dirty=false;
+ try{const r=MODE==='elev'?await PVK.elev.spara(body,REV):await lararSpara(body,REV);
+  if(r&&r.fel==='session'){moln.busy=false;return utloggad('Du har blivit utloggad. Logga in igen.')}
+  if(r&&r.konflikt){D=sammanfoga(r.data,body);REV=r.rev;nyData();moln.busy=false;moln.dirty=true;return molnSpara()}
+  if(r&&r.rev!=null){REV=r.rev;try{localStorage.setItem(DKEY+'-rev',REV)}catch(e){}}
+ }catch(e){moln.dirty=true;clearTimeout(moln.t);moln.t=setTimeout(molnSpara,10000)}
+ moln.busy=false}
+function nyData(){if(!okD(D))D=tomD();try{localStorage.setItem(DKEY,JSON.stringify(D));localStorage.setItem(DKEY+'-rev',REV)}catch(e){}
+ sprid();if(typeof loadDay==='function'){loadDay();S.sel=Math.min(prog().done,DAY.length)}if(typeof route==='function'&&S.role)route()}
+function rensaElev(){try{[DATA_KEY,DATA_KEY+'-rev','pv-avatar'].concat(LPROG).forEach(k=>localStorage.removeItem(k));
+ for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/^egen\./.test(k))localStorage.removeItem(k)}}catch(e){}}
+function utloggad(msg){if(MODE==='elev'){PVK.elev.loggaUt();rensaElev()}MODE=LIVE?'lokal':'lokal';D=tomD();REV=0;S.role=null;save();
+ location.hash='logga-in';route();if(msg)$('loginMsg').textContent=msg}
 /* övningarna: egna sidor under lektioner/, kopplade till ämnena */
 const LEKT=[
  {k:'cato',img:'bilder/ikon-cato.webp?v=3',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
@@ -593,9 +637,9 @@ function renderOvn(){
  const kd=window.PVK&&PVK.data(),kk=window.PVK?PVK.kod():'';
  $('ovnBox').innerHTML='<h3>Övningar</h3><div class="ovn-g">'+lektLista().map(l=>{const x=D.lekt[l.k];
   return '<a href="'+esc(lektUrl(l.k))+'"><span class="oi" aria-hidden="true">'+(l.img?'<img src="'+l.img+'" alt="">':l.ic)+'</span><span><b>'+esc(l.n)+'</b><small>'+esc(l.sub)+(x?' · 💎 '+x.xp:'')+'</small></span></a>'}).join('')+'</div>'+
-  '<form class="ovn-k" id="klassForm">'+(kd?'<span>🏫 Klass: <b>'+esc(kd.namn||kk)+'</b></span><button type="button" id="klassByt">Byt klass</button>':
-  '<label for="klassIn">Klasskod från din lärare</label><input id="klassIn" autocomplete="off" maxlength="14" placeholder="t.ex. K7M2QX"><button>Spara</button>')+'</form>';
- const f=$('klassForm');
+  (LIVE?'':'<form class="ovn-k" id="klassForm">'+(kd?'<span>🏫 Klass: <b>'+esc(kd.namn||kk)+'</b></span><button type="button" id="klassByt">Byt klass</button>':
+  '<label for="klassIn">Klasskod från din lärare</label><input id="klassIn" autocomplete="off" maxlength="14" placeholder="t.ex. K7M2QX"><button>Spara</button>')+'</form>');
+ const f=$('klassForm');if(!f)return;
  if($('klassByt'))$('klassByt').onclick=()=>{PVK.setKod('').then(renderOvn)};
  f.onsubmit=e=>{e.preventDefault();const v=$('klassIn')&&$('klassIn').value;if(!v)return;
   PVK.setKod(v).then(r=>{if(r.ok){toast('Klassen är sparad!');renderOvn()}else toast('Den klasskoden finns inte. Fråga din lärare.')}).catch(()=>toast('Det gick inte att nå skolan just nu. Försök igen.'))};
@@ -959,10 +1003,27 @@ function pLines(){const LB={start:'Embrix: när dagen börjar',done:'Embrix: nä
 /* ---------- login + routing ---------- */
 let role='elev';
 document.querySelector('.roles').onclick=e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.role;document.querySelectorAll('.roles button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-$('loginForm').onsubmit=e=>{e.preventDefault();S.role=role;save();location.hash=role==='vuxen'?'vuxen':'vag';route()};
-$('logout').onclick=()=>{S.role=null;save();location.hash='logga-in';route()};
+$('loginForm').onsubmit=async e=>{e.preventDefault();
+ if(!LIVE){S.role=role;save();location.hash=role==='vuxen'?'vuxen':'vag';route();return}
+ if(role==='vuxen'){location.href='lararpanel/';return}
+ const b=e.target.querySelector('.big'),m=$('loginMsg');b.disabled=true;m.textContent='Loggar in…';
+ try{const r=await PVK.elev.loggaIn($('user').value,$('pass').value);
+  if(!r||!r.token){m.textContent=r&&r.fel==='last'?'För många försök. Vänta en kvart och försök igen.':'Fel användarnamn eller lösenord.';b.disabled=false;return}
+  rensaElev();MODE='elev';DKEY=DATA_KEY;REV=r.rev||0;D=okD(r.data)?r.data:tomD();S.role='elev';save();$('pass').value='';
+  nyData();if(!okD(r.data))saveD();location.hash='vag';route();m.textContent='';
+ }catch(err){m.textContent='Det gick inte att nå Skolleden just nu. Försök igen.'}
+ b.disabled=false};
+$('logout').onclick=async()=>{
+ if(MODE==='larare'){location.href='lararpanel/';return}
+ if(MODE==='elev'){if(moln.dirty){clearTimeout(moln.t);await molnSpara()}return utloggad('')}
+ S.role=null;save();location.hash='logga-in';route()};
 function save(){try{sessionStorage.setItem('pv',JSON.stringify({role:S.role}))}catch(e){}}
-try{const o=JSON.parse(sessionStorage.getItem('pv')||'{}');if(o.role==='elev'||o.role==='vuxen')S.role=o.role}catch(e){}
+try{const o=JSON.parse(sessionStorage.getItem('pv')||'{}');if(!LIVE&&(o.role==='elev'||o.role==='vuxen'))S.role=o.role}catch(e){}
+if(MODE==='elev')S.role='elev';
+if(MODE==='larare')S.role='vuxen';
+if(LIVE){$('loginMsg').textContent='Elever loggar in med användarnamnet och lösenordet från sin lärare. Vuxna loggar in i lärarpanelen.';
+ document.querySelector('.roles').addEventListener('click',()=>{const v=role==='vuxen';$('user').closest('label').hidden=$('pass').closest('label').hidden=v;
+  $('user').required=$('pass').required=!v;$('loginForm').querySelector('.big').textContent=v?'Till lärarpanelen':'Logga in'})}
 S.sel=Math.min(prog().done,DAY.length);
 sayEmbrix(prog().done?rnd(D.lines.done):rnd(D.lines.start.length?D.lines.start:['Hej!']));sayFrostle(rnd(D.lines.cold));
 function route(){
@@ -987,7 +1048,7 @@ const AVS={elev:20,vuxen:20};
 function avSrc(v){const m=typeof v==='string'&&/^av:(elev|vuxen)-(\d\d)$/.exec(v);return m?'bilder/avatarer/'+m[1]+'-'+m[2]+'.webp':null}
 function setAvatar(url){const pick=avSrc(url),ok=!!pick||(typeof url==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(url));
  const b=$('avatar');b.style.backgroundImage=ok?'url("'+(pick||url)+'")':'';b.toggleAttribute('data-has',ok);$('avatarX').hidden=!ok;setAvatar.cur=ok?url:''}
-function saveAv(v){setAvatar(v);try{v?localStorage.setItem(AV_KEY,v):localStorage.removeItem(AV_KEY)}catch(err){}}
+function saveAv(v){setAvatar(v);try{v?localStorage.setItem(AV_KEY,v):localStorage.removeItem(AV_KEY)}catch(err){}if(MODE==='elev')saveD()}
 function openPick(){const r=S.role==='vuxen'?'vuxen':'elev',g=$('avGrid');let h='';
  for(let i=1;i<=AVS[r];i++){const id='av:'+r+'-'+String(i).padStart(2,'0');h+='<button type="button" data-av="'+id+'" aria-label="Avatar '+i+'" aria-pressed="'+(setAvatar.cur===id)+'"><img src="'+avSrc(id)+'" alt="" loading="lazy"></button>'}
  g.innerHTML=h;const d=$('avPick');if(d.showModal)d.showModal();else d.setAttribute('open','')}
@@ -1014,6 +1075,18 @@ $('avatarFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)r
 $('avatarX').onclick=e=>{e.stopPropagation();saveAv('');toast('Profilbilden är borttagen')};
 window.addEventListener('hashchange',route);
 route();
+if(MODE==='elev'){PVK.elev.hamta().then(r=>{if(!r||r.fel==='session')return utloggad('Logga in igen.');
+ if(moln.dirty){D=sammanfoga(r.data,D);REV=r.rev;nyData();molnSpara()}
+ else if(r.rev!==REV||!okD(D)){D=okD(r.data)?r.data:tomD();REV=r.rev;nyData()}
+ else{sprid();renderOvn&&S.role&&route()}}).catch(()=>{})}
+if(MODE==='larare'){(async()=>{try{
+ await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ SB=supabase.createClient(PV_SB.url,PV_SB.key);const {data:ss}=await SB.auth.getSession();
+ if(!ss.session){location.href='lararpanel/';return}
+ const {data,error}=await SB.from('klasser').select('namn,data,rev').eq('kod',ELEV_Q).single();if(error)throw error;
+ D=okD(data.data)?data.data:tomD();REV=data.rev||0;nyData();PVK.useData(ELEV_Q,await PVK.fetchKlass(ELEV_Q).catch(()=>null));
+ $('logout').textContent='Till lärarpanelen';toast('Du ändrar Skolleden för '+data.namn);if(location.hash!=='#vuxen'){location.hash='vuxen'}
+}catch(e){toast('Kunde inte öppna eleven. Gå tillbaka till lärarpanelen.')}})()}
 }
 </script>
 </body>

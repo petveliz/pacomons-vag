@@ -8,7 +8,7 @@
 <link rel="icon" href="../bilder/frostle.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<script src="../pv-config.js?v=2"></script><script src="../klass.js?v=2"></script>
+<script src="../pv-config.js?v=2"></script><script src="../klass.js?v=3"></script>
 <style>
 :root{--ink:#2B1F45;--muted:#6B5B8A;--cream:#FFF8F0;--edge:#D9C8EC;--coral:#FF7A5C;--gold:#FFC857;--purple:#7B5CD6;--mint:#BFEBDD;--ok:#2FA36B;--bad:#D9434F}
 *{box-sizing:border-box}
@@ -84,7 +84,7 @@ td,th{padding:8px;border-bottom:1px solid var(--edge);text-align:left;font-size:
 </head>
 <body>
 <header><img src="../bilder/frostle.jpg" alt=""><h1>Skolleden <small>Lärarpanel</small></h1><span class="who" id="who"></span><button class="btn sm ghost hide" id="ut">Logga ut</button></header>
-<div class="demo hide" id="demo">Demoläge: databasen är inte kopplad än. Allt du gör sparas bara i den här webbläsaren. Skriv klasskoden i Skolleden i samma webbläsare för att prova.</div>
+<div class="demo hide" id="demo">Demoläge: databasen är inte kopplad än. Allt du gör sparas bara i den här webbläsaren. Logga in som eleven i Skolleden i samma webbläsare för att prova.</div>
 <main id="app"></main>
 <iframe id="exp" title="" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;width:400px;height:300px;border:0"></iframe>
 <script>
@@ -143,6 +143,27 @@ const API={
    if(!error)return data;if(error.code!=='23505')throw error;}
   throw new Error('Kunde inte skapa en unik kod. Försök igen.');
  },
+ async skapaElev(u,namn,anv,losen){
+  anv=String(anv||'').trim().toLowerCase();if(!/^[a-z0-9._-]{3,30}$/.test(anv))throw new Error('Användarnamnet får bara ha små bokstäver a–z, siffror, punkt, bindestreck och understreck, 3–30 tecken.');
+  if(String(losen||'').length<6)throw new Error('losen_kort');
+  for(let f=0;f<5;f++){const kod=nyKod();
+   if(!sb){const db=PVK.demoDb();if(db.klasser.some(k=>k.anvandarnamn===anv))throw new Error('upptaget');if(db.klasser.some(k=>k.kod===kod))continue;
+    const k={kod,namn,anvandarnamn:anv,losen,larare_id:u.id,data:null,rev:0,skapad:new Date().toISOString()};db.klasser.push(k);PVK.saveDemo(db);return k}
+   const {error}=await sb.rpc('elev_skapa',{p_kod:kod,p_namn:namn,p_anv:anv,p_losen:losen});
+   if(!error){const {data}=await sb.from('klasser').select('*').eq('kod',kod).single();return data}
+   if(error.code==='23505'&&/anvandarnamn/.test(error.message+error.details))throw new Error('upptaget');
+   if(error.code!=='23505')throw error;}
+  throw new Error('Kunde inte skapa kontot. Försök igen.');
+ },
+ async nyttLosen(kod,losen){
+  if(String(losen||'').length<6)throw new Error('losen_kort');
+  if(!sb){const db=PVK.demoDb();db.klasser.forEach(k=>{if(k.kod===kod)k.losen=losen});PVK.saveDemo(db);return}
+  const {error}=await sb.rpc('elev_nytt_losen',{p_kod:kod,p_losen:losen});if(error)throw error;
+ },
+ async elev(kod){
+  if(!sb)return PVK.demoDb().klasser.find(k=>k.kod===kod)||null;
+  const {data,error}=await sb.from('klasser').select('*').eq('kod',kod).single();if(error)throw error;return data;
+ },
  async bytNamn(kod,namn){
   if(!sb){const db=PVK.demoDb();db.klasser.forEach(k=>{if(k.kod===kod)k.namn=namn});PVK.saveDemo(db);return}
   const {error}=await sb.from('klasser').update({namn}).eq('kod',kod);if(error)throw error;
@@ -178,7 +199,9 @@ const felText=e=>{const m=String(e&&e.message||e);
  if(/Email not confirmed/i.test(m))return 'Du behöver först klicka på länken i mejlet vi skickade.';
  if(/already registered/i.test(m))return 'Det finns redan ett konto med den e-postadressen. Logga in i stället.';
  if(/Password should be/i.test(m))return 'Lösenordet behöver vara minst 8 tecken.';
- if(/row-level security|permission/i.test(m))return 'Du har inte behörighet att göra det.';
+ if(/upptaget|anvandarnamn_key/i.test(m))return 'Det användarnamnet är redan taget. Välj ett annat.';
+ if(/losen_kort/i.test(m))return 'Lösenordet behöver vara minst 6 tecken.';
+ if(/row-level security|permission|behorighet/i.test(m))return 'Du har inte behörighet att göra det.';
  if(/Failed to fetch|NetworkError/i.test(m))return 'Det gick inte att nå databasen. Kolla internet och försök igen.';
  return m;};
 
@@ -238,15 +261,20 @@ function rader(){
 }
 function render(){
  const k=S.klasser.find(x=>x.kod===S.kod);
- let side='<div class="panel"><h3>Mina klasser</h3><div class="klist">'+(S.klasser.length?S.klasser.map(x=>'<button data-k="'+esc(x.kod)+'" class="'+(x.kod===S.kod&&S.vy==='klass'?'on':'')+'">'+esc(x.namn)+'<small>'+esc(x.kod)+'</small></button>').join(''):'<p class="muted">Du har inga klasser än.</p>')+'</div>'+
-  '<form id="nk"><label for="nkn">Ny klass</label><div class="row"><input id="nkn" placeholder="t.ex. 4B" maxlength="60" required style="flex:1;min-width:0"><button class="btn sm">Skapa</button></div></form>'+
+ let side='<div class="panel"><h3>Mina elever</h3><div class="klist">'+(S.klasser.length?S.klasser.map(x=>'<button data-k="'+esc(x.kod)+'" class="'+(x.kod===S.kod&&S.vy==='klass'?'on':'')+'">'+esc(x.namn)+'<small>'+esc(x.anvandarnamn||x.kod)+'</small></button>').join(''):'<p class="muted">Du har inga elever än.</p>')+'</div>'+
+  '<details id="nkd"'+(S.klasser.length?'':' open')+'><summary class="btn sm" style="list-style:none">＋ Ny elev</summary><form id="nk" style="margin-top:6px"><label for="nkn">Namn (syns bara för dig)</label><input id="nkn" placeholder="t.ex. Elev A" maxlength="60" required>'+
+  '<label for="nka">Användarnamn för eleven</label><input id="nka" placeholder="t.ex. stjarna7" maxlength="30" required autocomplete="off" autocapitalize="none" spellcheck="false">'+
+  '<label for="nkp">Lösenord (minst 6 tecken)</label><input id="nkp" type="text" minlength="6" required autocomplete="off" spellcheck="false">'+
+  '<p class="muted" style="font-size:.8rem">Använd inte elevens riktiga namn som användarnamn. Skriv upp lösenordet och ge det till eleven.</p><button class="btn sm">Skapa elevkonto</button></form></details>'+
   (S.me.admin?'<hr style="border:0;border-top:2px dashed var(--edge);margin:16px 0"><button class="btn sec sm" id="adm">👥 Lärare</button>':'')+'</div>';
  let mid='';
  if(S.vy==='admin')mid='<div class="panel" id="admv">Laddar…</div>';
- else if(!k)mid='<div class="panel"><h2>Kom igång</h2><p>1. Skapa en klass till vänster. Den får en klasskod.</p><p>2. Eleverna skriver in klasskoden under <b>Övningar</b> på skolleden.com. De behöver inga konton.</p><p>3. Här bestämmer du sedan vilka övningar klassen ser, vad som står i dem och hur många mynt och XP de ger.</p></div>';
+ else if(!k)mid='<div class="panel"><h2>Kom igång</h2><p>1. Skapa ett elevkonto till vänster med ett användarnamn och ett lösenord.</p><p>2. Eleven loggar in på <b>skolleden.com</b> med dem. Mynt, XP, schema och framsteg sparas på kontot och följer med mellan datorer.</p><p>3. Här lägger du in elevens schema, anpassar övningarna och ser hur det går.</p></div>';
  else{
-  mid='<div class="panel"><div class="row" style="justify-content:space-between"><div><h2 id="kn">'+esc(k.namn)+'</h2><p class="muted">Eleverna skriver den här koden under Övningar i Skolleden:</p></div><div class="row"><span class="code" id="kc">'+esc(k.kod)+'</span><button class="btn ghost sm" id="kop">📋 Kopiera</button></div></div>'+
-   '<h3 style="margin-top:18px">Övningar</h3><p class="muted">Ändringarna gäller bara den här klassen. Eleverna ser dem nästa gång de öppnar Skolleden.</p><div id="exl">'+
+  mid='<div class="panel"><div class="row" style="justify-content:space-between"><div><h2 id="kn">'+esc(k.namn)+'</h2><p class="muted">'+(k.anvandarnamn?'Användarnamn: <b>'+esc(k.anvandarnamn)+'</b>':'Klasskod: <b>'+esc(k.kod)+'</b>')+'</p></div>'+
+   (k.anvandarnamn?'<a class="btn" href="../?elev='+encodeURIComponent(k.kod)+'#vuxen" target="_blank" rel="noopener">🗺️ Schema och Skolleden som vuxen</a>':'')+'</div>'+
+   (k.anvandarnamn?framsteg(k):'')+
+   '<h3 style="margin-top:18px">Övningar</h3><p class="muted">Ändringarna gäller bara den här eleven. Eleven ser dem nästa gång Skolleden öppnas.</p><div id="exl">'+
    rader().map((l,i,a)=>{const r=l.r||{},mf=r.mynt_faktor??1,xf=r.xp_faktor??1;
     const andrad=!l.egen&&r.innehall;
     return '<div class="ex'+(r.dold?' off':'')+'" data-k="'+l.k+'"><span class="ic" aria-hidden="true">'+(l.img?'<img src="'+l.img+'" alt="">':esc(l.ic))+'</span><div><b>'+esc(l.n)+'</b>'+(l.egen?'<span class="tag">Egen</span>':'')+(andrad?'<span class="tag ch">Ändrad</span>':'')+'<div class="muted">'+esc(l.sub)+'</div></div>'+
@@ -256,18 +284,21 @@ function render(){
      '<button class="btn ghost sm" data-a="upp" '+(i?'':'disabled')+' aria-label="Flytta upp">↑</button><button class="btn ghost sm" data-a="ner" '+(i<a.length-1?'':'disabled')+' aria-label="Flytta ner">↓</button>'+
      '<button class="btn sec sm" data-a="red">✏️ Redigera</button></div></div>'}).join('')+'</div>'+
    '<div class="row" style="margin-top:14px"><button class="btn" id="nyov">＋ Ny övning</button></div>'+
-   '<details style="margin-top:22px"><summary class="muted" style="cursor:pointer">Klassinställningar</summary><form id="bn" class="row" style="margin-top:10px"><input id="bnn" value="'+esc(k.namn)+'" maxlength="60" style="flex:1;min-width:0"><button class="btn ghost sm">Byt namn</button></form>'+
-   '<div class="row" style="margin-top:10px"><button class="btn warn sm" id="tbk">Ta bort klassen</button><span class="muted" id="tbkm"></span></div></details></div>';
+   '<details style="margin-top:22px"><summary class="muted" style="cursor:pointer">Kontoinställningar</summary><form id="bn" class="row" style="margin-top:10px"><input id="bnn" value="'+esc(k.namn)+'" maxlength="60" style="flex:1;min-width:0" aria-label="Namn"><button class="btn ghost sm">Byt namn</button></form>'+
+   (k.anvandarnamn?'<form id="nl" class="row" style="margin-top:10px"><input id="nlp" type="text" minlength="6" placeholder="Nytt lösenord" autocomplete="off" spellcheck="false" style="flex:1;min-width:0" aria-label="Nytt lösenord"><button class="btn ghost sm">Byt lösenord</button></form><p class="muted" style="font-size:.8rem">Eleven loggas ut på alla enheter och loggar in med det nya lösenordet.</p>':'')+
+   '<div class="row" style="margin-top:10px"><button class="btn warn sm" id="tbk">Ta bort kontot</button><span class="muted" id="tbkm"></span></div></details></div>';
  }
  $('app').innerHTML='<div class="grid">'+side+'<div>'+mid+'</div></div>';
  document.querySelectorAll('.klist button').forEach(b=>b.onclick=async()=>{S.kod=b.dataset.k;S.vy='klass';await laddaInst();render()});
- $('nk').onsubmit=async ev=>{ev.preventDefault();const n=$('nkn').value.trim();if(!n)return;try{const nk=await API.skapaKlass(S.u,n);S.klasser.push(nk);S.kod=nk.kod;S.vy='klass';await laddaInst();render()}catch(e){toast(felText(e),1)}};
+ $('nk').onsubmit=async ev=>{ev.preventDefault();const n=$('nkn').value.trim();if(!n)return;const b=ev.target.querySelector('.btn');b.disabled=true;
+  try{const nk=await API.skapaElev(S.u,n,$('nka').value,$('nkp').value);S.klasser.push(nk);S.kod=nk.kod;S.vy='klass';await laddaInst();render();toast('Elevkontot är skapat')}catch(e){b.disabled=false;toast(felText(e),1)}};
  if($('adm'))$('adm').onclick=()=>{S.vy='admin';render();visaAdmin()};
  if(!k||S.vy!=='klass')return;
- $('kop').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(k.kod).then(()=>toast('Koden är kopierad'),()=>{})};
+ if($('nl'))$('nl').onsubmit=async ev=>{ev.preventDefault();try{await API.nyttLosen(k.kod,$('nlp').value);$('nlp').value='';toast('Lösenordet är bytt')}catch(e){toast(felText(e),1)}};
+ if($('upd'))$('upd').onclick=async()=>{try{const f=await API.elev(k.kod);Object.assign(k,f);render()}catch(e){toast(felText(e),1)}};
  $('bn').onsubmit=async ev=>{ev.preventDefault();const n=$('bnn').value.trim();if(!n)return;try{await API.bytNamn(k.kod,n);k.namn=n;render();toast('Namnet är sparat')}catch(e){toast(felText(e),1)}};
- let tbkKlick=0;$('tbk').onclick=async()=>{if(!tbkKlick++){$('tbkm').textContent='Klassen och alla dess ändringar försvinner. Klicka igen för att ta bort.';$('tbk').textContent='Ja, ta bort '+k.namn;return}
-  try{await API.taBortKlass(k.kod);S.klasser=S.klasser.filter(x=>x.kod!==k.kod);S.kod=S.klasser[0]?S.klasser[0].kod:null;await laddaInst();render();toast('Klassen är borttagen')}catch(e){toast(felText(e),1)}};
+ let tbkKlick=0;$('tbk').onclick=async()=>{if(!tbkKlick++){$('tbkm').textContent='Kontot, elevens framsteg och alla ändringar försvinner för alltid. Klicka igen för att ta bort.';$('tbk').textContent='Ja, ta bort '+k.namn;return}
+  try{await API.taBortKlass(k.kod);S.klasser=S.klasser.filter(x=>x.kod!==k.kod);S.kod=S.klasser[0]?S.klasser[0].kod:null;await laddaInst();render();toast('Kontot är borttaget')}catch(e){toast(felText(e),1)}};
  $('nyov').onclick=()=>redigeraEgen(null);
  document.querySelectorAll('.ex').forEach(el=>{const key=el.dataset.k;
   el.querySelectorAll('[data-a]').forEach(c=>{const a=c.dataset.a;
@@ -276,6 +307,15 @@ function render(){
    else c.onchange=()=>andra(key,a==='vis'?{dold:!c.checked}:a==='mf'?{mynt_faktor:+c.value}:{xp_faktor:+c.value});
   })});
 }
+function tid(s){if(!s)return'aldrig';const d=new Date(s);return d.toLocaleDateString('sv-SE',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})}
+function framsteg(k){const d=k.data||{},lk=d.lekt||{},namn=Object.fromEntries(rader().map(l=>[l.k,l]));
+ const ov=Object.entries(lk).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+ const pass=(d.days||[]).reduce((n,x)=>n+((x.les||[]).filter(l=>!l.off).length),0);
+ return '<div class="ed-item" style="padding:12px 14px;margin-top:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Framsteg</h3><button class="btn ghost sm" id="upd">↻ Uppdatera</button></div>'+
+  '<div class="row" style="gap:18px;margin-top:8px"><span>🪙 <b>'+(+d.coins||0)+'</b> mynt</span><span>💎 <b>'+(+d.xp||0)+'</b> XP</span><span>📅 <b>'+pass+'</b> pass i schemat</span></div>'+
+  '<p class="muted" style="margin-top:6px">Senast inloggad: '+tid(k.senast_inloggad)+' · Senast sparat: '+tid(k.data_uppdaterad)+'</p>'+
+  (ov.length?'<table><tr><th>Övning</th><th>XP</th><th>Senast</th></tr>'+ov.map(([key,v])=>'<tr><td>'+esc((namn[key]||{}).n||key)+'</td><td>'+(+v.xp||0)+'</td><td>'+tid(v.t?new Date(v.t).toISOString():'')+'</td></tr>').join('')+'</table>':'<p class="muted">Eleven har inte gjort någon övning än.</p>')+
+  (!k.data?'<p class="muted">Eleven har inte loggat in än. Du kan lägga in schemat redan nu via knappen ovan.</p>':'')+'</div>'}
 async function andra(key,falt){
  const r=S.inst.find(i=>i.lektion===key)||{klass_kod:S.kod,lektion:key};
  try{const nr=await API.spara(Object.assign({},r,falt));S.inst=S.inst.filter(i=>i.lektion!==key).concat(nr);render();toast('Sparat')}catch(e){toast(felText(e),1);render()}

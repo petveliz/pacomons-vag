@@ -74,6 +74,64 @@
       });
     }
   };
+  /* används vid elevinloggning: elevens egna inställningar följer med kontot */
+  PVK.useData = function (k, d) {
+    k = norm(k); if (!k) return;
+    kod = k; cache = d ? { kod: k, d: d } : null;
+    ls.set(K, k); if (d) ls.set(CK, JSON.stringify({ kod: k, d: d, t: Date.now() })); else ls.del(CK);
+  };
+
+  /* ---------- elevkonton: smeknamn + lösenord ---------- */
+  var EK = 'pv-elev';
+  function rpc(fn, args) {
+    return fetch(C.url.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: (function () { var h = { apikey: C.key, 'Content-Type': 'application/json' };
+        if (/^eyJ/.test(C.key)) h.Authorization = 'Bearer ' + C.key; return h; })(),
+      body: JSON.stringify(args)
+    }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.status === 204 ? null : r.json(); });
+  }
+  function demoElev(anv) {
+    var d = demoDb(); anv = String(anv || '').trim().toLowerCase();
+    return { db: d, k: d.klasser.filter(function (x) { return x.anvandarnamn === anv; })[0] };
+  }
+  function sess() { try { return JSON.parse(ls.get(EK)) || null; } catch (e) { return null; } }
+  PVK.elev = {
+    sess: sess,
+    loggaIn: function (anv, losen) {
+      var p = LIVE ? rpc('elev_logga_in', { p_anv: anv, p_losen: losen }) : Promise.resolve((function () {
+        var r = demoElev(anv); if (!r.k || r.k.losen !== losen) return { fel: 'fel' };
+        return { token: 'demo-' + r.k.kod, kod: r.k.kod, namn: r.k.namn, data: r.k.data || null, rev: r.k.rev || 0, klass: demoKlass(r.k.kod) };
+      })());
+      return p.then(function (r) {
+        if (r && r.token) { ls.set(EK, JSON.stringify({ token: r.token, kod: r.kod, namn: r.namn })); PVK.useData(r.kod, r.klass); }
+        return r;
+      });
+    },
+    hamta: function () {
+      var s = sess(); if (!s) return Promise.resolve({ fel: 'session' });
+      var p = LIVE ? rpc('elev_hamta', { p_token: s.token }) : Promise.resolve((function () {
+        var d = demoDb(), k = d.klasser.filter(function (x) { return 'demo-' + x.kod === s.token; })[0];
+        return k ? { kod: k.kod, namn: k.namn, data: k.data || null, rev: k.rev || 0, klass: demoKlass(k.kod) } : { fel: 'session' };
+      })());
+      return p.then(function (r) { if (r && r.kod) PVK.useData(r.kod, r.klass); return r; });
+    },
+    spara: function (data, rev) {
+      var s = sess(); if (!s) return Promise.resolve({ fel: 'session' });
+      if (LIVE) return rpc('elev_spara', { p_token: s.token, p_data: data, p_rev: rev || 0 });
+      var d = demoDb(), k = d.klasser.filter(function (x) { return 'demo-' + x.kod === s.token; })[0];
+      if (!k) return Promise.resolve({ fel: 'session' });
+      if ((k.rev || 0) !== (rev || 0)) return Promise.resolve({ konflikt: true, data: k.data, rev: k.rev || 0 });
+      k.data = data; k.rev = (k.rev || 0) + 1; k.data_uppdaterad = new Date().toISOString(); saveDemo(d);
+      return Promise.resolve({ rev: k.rev });
+    },
+    loggaUt: function () {
+      var s = sess(); ls.del(EK); ls.del(K); ls.del(CK); kod = ''; cache = null;
+      if (s && LIVE) return rpc('elev_logga_ut', { p_token: s.token }).catch(function () {});
+      return Promise.resolve();
+    }
+  };
+
   window.PVK = PVK;
   if (LIVE && kod && !exportMode) {
     PVK.refresh().then(function (ch) {
