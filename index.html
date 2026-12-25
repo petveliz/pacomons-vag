@@ -565,6 +565,7 @@ function okD(d){return d&&d.v===1&&Array.isArray(d.days)&&d.days.length===5}
 let D,REV=0;
 try{D=JSON.parse(localStorage.getItem(DKEY)||'null');REV=+localStorage.getItem(DKEY+'-rev')||0}catch(e){D=null}
 if(!okD(D))D=MODE==='lokal'?seed():tomD();
+try{satBase(JSON.parse(localStorage.getItem(DKEY+'-base')||'null')||D)}catch(e){satBase(D)}
 let moln={dirty:false,busy:false,t:0};
 function saveD(){try{localStorage.setItem(DKEY,JSON.stringify(D))}catch(e){}
  if(MODE!=='lokal'){moln.dirty=true;clearTimeout(moln.t);moln.t=setTimeout(molnSpara,1200)}}
@@ -574,9 +575,11 @@ function samla(){if(MODE!=='elev')return;const lp={};
  D.lprog=lp}
 function sprid(){if(MODE!=='elev')return;try{Object.entries(D.lprog||{}).forEach(([k,v])=>{if(LPROG.includes(k)||/^egen\.e[a-z]{5}$/.test(k))localStorage.setItem(k,String(v))});
  if(typeof D.avatar==='string'){D.avatar?localStorage.setItem('pv-avatar',D.avatar):localStorage.removeItem('pv-avatar');if(typeof setAvatar==='function')setAvatar(D.avatar)}}catch(e){}}
+/* BASE = det senast synkade läget; vid krock vinner bara det som faktiskt ändrats här */
+var BASE={};
+function satBase(d){BASE={};Object.keys(d||{}).forEach(k=>BASE[k]=JSON.stringify(d[k]))}
 function sammanfoga(s,l){const r=JSON.parse(JSON.stringify(okD(s)?s:tomD()));
- const egna=MODE==='larare'?VUXEN_KEYS:Object.keys(l).filter(k=>!VUXEN_KEYS.includes(k));
- egna.forEach(k=>{if(k in l)r[k]=l[k]});
+ Object.keys(l).forEach(k=>{if(k==='reqs'||k==='msgs')return;if(JSON.stringify(l[k])!==BASE[k])r[k]=l[k]});
  ['reqs','msgs'].forEach(k=>{const m=new Map();((s&&s[k])||[]).concat(l[k]||[]).forEach(x=>m.set(x&&x.id!=null?'i'+x.id:JSON.stringify(x),x));r[k]=[...m.values()]});
  return r}
 let SB=null;
@@ -590,11 +593,11 @@ async function molnSpara(){
  moln.busy=true;samla();const body=JSON.parse(JSON.stringify(D));moln.dirty=false;
  try{const r=MODE==='elev'?await PVK.elev.spara(body,REV):await lararSpara(body,REV);
   if(r&&r.fel==='session'){moln.busy=false;return utloggad('Du har blivit utloggad. Logga in igen.')}
-  if(r&&r.konflikt){D=sammanfoga(r.data,body);REV=r.rev;nyData();moln.busy=false;moln.dirty=true;return molnSpara()}
-  if(r&&r.rev!=null){REV=r.rev;try{localStorage.setItem(DKEY+'-rev',REV)}catch(e){}}
+  if(r&&r.konflikt){D=sammanfoga(r.data,body);REV=r.rev;satBase(r.data);nyData(true);moln.busy=false;moln.dirty=true;return molnSpara()}
+  if(r&&r.rev!=null){REV=r.rev;satBase(body);try{localStorage.setItem(DKEY+'-rev',REV);localStorage.setItem(DKEY+'-base',JSON.stringify(body))}catch(e){}}
  }catch(e){moln.dirty=true;clearTimeout(moln.t);moln.t=setTimeout(molnSpara,10000)}
  moln.busy=false}
-function nyData(){if(!okD(D))D=tomD();{const T=tomD();Object.keys(T).forEach(k=>{if(D[k]==null)D[k]=T[k]})}try{localStorage.setItem(DKEY,JSON.stringify(D));localStorage.setItem(DKEY+'-rev',REV)}catch(e){}
+function nyData(behallBase){if(!okD(D))D=tomD();if(!behallBase){satBase(D);try{localStorage.setItem(DKEY+'-base',JSON.stringify(D))}catch(e){}}{const T=tomD();Object.keys(T).forEach(k=>{if(D[k]==null)D[k]=T[k]})}try{localStorage.setItem(DKEY,JSON.stringify(D));localStorage.setItem(DKEY+'-rev',REV)}catch(e){}
  sprid();if(typeof fixD==='function')fixD();if(typeof loadDay==='function'){loadDay();S.sel=Math.min(prog().done,DAY.length)}if(typeof route==='function'&&S.role)route()}
 function rensaElev(){try{[DATA_KEY,DATA_KEY+'-rev','pv-avatar'].concat(LPROG).forEach(k=>localStorage.removeItem(k));
  for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/^egen\./.test(k))localStorage.removeItem(k)}}catch(e){}}
@@ -1078,9 +1081,13 @@ $('avatarX').onclick=e=>{e.stopPropagation();saveAv('');toast('Profilbilden är 
 window.addEventListener('hashchange',route);
 route();
 if(MODE==='elev'){PVK.elev.hamta().then(r=>{if(!r||r.fel==='session')return utloggad('Logga in igen.');
- if(moln.dirty){D=sammanfoga(r.data,D);REV=r.rev;nyData();molnSpara()}
+ if(moln.dirty){D=sammanfoga(r.data,D);REV=r.rev;satBase(r.data);nyData(true);molnSpara()}
  else if(r.rev!==REV||!okD(D)){D=okD(r.data)?r.data:tomD();REV=r.rev;nyData()}
  else{sprid();renderOvn&&S.role&&route()}}).catch(()=>{})}
+async function hamtaIgen(){if(moln.dirty||moln.busy||document.hidden)return;
+ try{if(MODE==='elev'){const r=await PVK.elev.hamta();if(r&&r.kod&&r.rev!==REV&&!moln.dirty){D=okD(r.data)?r.data:tomD();REV=r.rev;nyData()}}
+  else if(MODE==='larare'&&SB){const {data}=await SB.from('klasser').select('data,rev').eq('kod',ELEV_Q).single();if(data&&data.rev!==REV&&!moln.dirty){D=okD(data.data)?data.data:tomD();REV=data.rev;nyData()}}}catch(e){}}
+document.addEventListener('visibilitychange',hamtaIgen);setInterval(hamtaIgen,60000);
 if(MODE==='larare'){(async()=>{try{
  await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
  SB=supabase.createClient(PV_SB.url,PV_SB.key);const {data:ss}=await SB.auth.getSession();
