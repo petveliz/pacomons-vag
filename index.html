@@ -1016,7 +1016,7 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();
   if(!r||!r.token){m.textContent=r&&r.fel==='last'?'För många försök. Vänta en kvart och försök igen.':'Fel användarnamn eller lösenord.';b.disabled=false;return}
   rensaElev();MODE='elev';DKEY=DATA_KEY;REV=r.rev||0;D=okD(r.data)?r.data:tomD();S.role='elev';save();$('pass').value='';
   nyData();if(!okD(r.data))saveD();location.hash='vag';route();m.textContent='';
- }catch(err){m.textContent='Det gick inte att nå Skolleden just nu. Försök igen.'}
+ }catch(err){m.textContent=/skolleden\.com$/.test(location.hostname)?'Det gick inte att nå Skolleden just nu. Försök igen.':'Inloggningen fungerar bara på skolleden.com. Öppna sidan där.'}
  b.disabled=false};
 $('logout').onclick=async()=>{
  if(MODE==='larare'){location.href='lararpanel/';return}
