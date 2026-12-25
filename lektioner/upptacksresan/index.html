@@ -4,7 +4,7 @@
 .tile .flag .flg{height:34px;border-radius:5px}
 .stampbox .flg{height:1em}
 .logo .blk.ik{width:46px;height:46px;padding:0;border:0!important;border-radius:12px;background:none!important;box-shadow:0 0 0 2px #FFE8C7!important;transform:rotate(-4deg);overflow:hidden}.logo .blk.ik img{width:100%;height:100%;object-fit:contain;display:block}
-</style><script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=3"></script><script>addEventListener("pvk-andrad",function(){try{if(!sessionStorage.getItem("pvk-rl")){sessionStorage.setItem("pvk-rl","1");location.reload()}}catch(e){}});addEventListener("load",function(){setTimeout(function(){try{sessionStorage.removeItem("pvk-rl")}catch(e){}},4000)})</script>
+</style><script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=4"></script><script>addEventListener("pvk-andrad",function(){try{if(!sessionStorage.getItem("pvk-rl")){sessionStorage.setItem("pvk-rl","1");location.reload()}}catch(e){}});addEventListener("load",function(){setTimeout(function(){try{sessionStorage.removeItem("pvk-rl")}catch(e){}},4000)})</script>
 </head><body>
 <title>Embrix och Frostle världen runt – Skolleden</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -771,7 +771,7 @@ function renderMap(){
     <div class="suitcase" aria-hidden="true"><div class="peek">${avatar("Embrix")}${avatar("Frostle")}${avatar("Vindle")}</div><span class="lbl-tag">✈ STHLM</span></div>
     <div><h1>Embrix och Frostle världen runt</h1>
     <p>Embrix, Vindle och Frostle bor i en resväska och ska resa jorden runt. ${doneCount} av ${STOPS.length} stopp klara.${ns?` Nästa: ${esc(ns.city)} ${flg(ns.flag)}`:""}</p>
-    <p style="font-size:13px">Samla 💎 diamanter, 🌱 gröna poäng och stämplar i passet. ${S.cloud?"☁️ Framstegen sparas på ditt konto.":S.cloudDenied?"🔒 Du kan bara titta på den här sidan, så framstegen sparas bara i den här webbläsaren. Be läraren ändra din behörighet så att du kan använda sidan.":"💾 Framstegen sparas i den här webbläsaren."}</p></div>
+    <p style="font-size:13px">Samla 💎 diamanter, 🌱 gröna poäng och stämplar i passet. ${S.cloud?"☁️ Framstegen sparas på ditt konto.":S.cloudDenied?"🔒 Du kan bara titta på den här sidan, så framstegen sparas bara i den här webbläsaren. Be läraren ändra din behörighet så att du kan använda sidan.":(window.PVK&&PVK.elev&&PVK.elev.sess()?"☁️ Framstegen sparas på ditt konto.":"💾 Framstegen sparas i den här webbläsaren.")}</p></div>
     <button class="btn green" id="play-next">${nid?(doneCount?"Nästa stopp":"Starta resan"):"Res igen"}</button>
   </section>`;
   let gi = 0;

@@ -132,6 +132,36 @@
     }
   };
 
+  /* övningarna: framstegen ('<övning>.prog', 'egen.*') sparas direkt på elevens konto */
+  var LP = /^(cato|paco|resa|matte)\.prog$|^egen\.e[a-z]{5}$/;
+  if (sess() && /\/lektioner\//.test(location.pathname)) {
+    var pend = {}, lpT = 0, orig = Storage.prototype.setItem;
+    var synka = function () {
+      var keys = Object.keys(pend); if (!keys.length) return;
+      var mine = pend; pend = {};
+      var forsok = function (n) {
+        return PVK.elev.hamta().then(function (r) {
+          if (!r || !r.kod || !r.data) return;
+          var d = r.data; d.lprog = d.lprog || {};
+          Object.keys(mine).forEach(function (k) { d.lprog[k] = mine[k]; });
+          return PVK.elev.spara(d, r.rev).then(function (s) { if (s && s.konflikt && n < 3) return forsok(n + 1); });
+        });
+      };
+      forsok(0).catch(function () { Object.keys(mine).forEach(function (k) { if (!(k in pend)) pend[k] = mine[k]; }); clearTimeout(lpT); lpT = setTimeout(synka, 15000); });
+    };
+    Storage.prototype.setItem = function (k, v) {
+      orig.call(this, k, v);
+      try { if (this === window.localStorage && LP.test(k)) { pend[k] = String(v); clearTimeout(lpT); lpT = setTimeout(synka, 1500); } } catch (e) {}
+    };
+    window.addEventListener('pagehide', function () { if (Object.keys(pend).length) synka(); });
+    /* hämta kontots framsteg om den här datorn saknar dem */
+    PVK.elev.hamta().then(function (r) {
+      var lp = r && r.data && r.data.lprog; if (!lp) return; var ny = false;
+      Object.keys(lp).forEach(function (k) { if (LP.test(k) && ls.get(k) == null) { orig.call(localStorage, k, String(lp[k])); ny = true; } });
+      if (ny) { try { if (!sessionStorage.getItem('pvk-lp')) { sessionStorage.setItem('pvk-lp', '1'); location.reload(); } } catch (e) {} }
+    }).catch(function () {});
+  }
+
   window.PVK = PVK;
   if (LIVE && kod && !exportMode) {
     PVK.refresh().then(function (ch) {
