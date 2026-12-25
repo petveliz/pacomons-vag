@@ -25,7 +25,9 @@
     if (!LIVE) return Promise.resolve(demoKlass(kod));
     return fetch(C.url.replace(/\/$/, '') + '/rest/v1/rpc/klass_data', {
       method: 'POST',
-      headers: { apikey: C.key, Authorization: 'Bearer ' + C.key, 'Content-Type': 'application/json' },
+      headers: (function () { var h = { apikey: C.key, 'Content-Type': 'application/json' };
+        /* gamla anon-nycklar är JWT och skickas även som Bearer; nya sb_publishable_ bara som apikey */
+        if (/^eyJ/.test(C.key)) h.Authorization = 'Bearer ' + C.key; return h; })(),
       body: JSON.stringify({ p_kod: kod })
     }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
   }
