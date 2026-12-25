@@ -557,10 +557,10 @@ const LIVE=!!(window.PVK&&PVK.live);
 const ELEV_Q=(new URLSearchParams(location.search).get('elev')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 let MODE=LIVE&&ELEV_Q?'larare':LIVE&&PVK.elev.sess()?'elev':'lokal';
 let DKEY=MODE==='larare'?'pv-data-larare-'+ELEV_Q:DATA_KEY;
-const VUXEN_KEYS=['people','days','links','lines','voice','goal','week'];
+const VUXEN_KEYS=['people','days','links','lines','voice','goal'];
 const LPROG=['cato.prog','paco.prog','resa.prog','matte.prog'];
 function tomD(){const d=seed();d.people=[];d.days=WD_NAMES.map(()=>({greet:'',from:'',away:'',home:'',les:[]}));
- d.coins=0;d.xp=0;d.reqs=[];d.msgs=[];d.prog=[];d.goal={target:20,reward:''};d.nomp={on:true,coins:0};d.links={};return d}
+ d.coins=0;d.xp=0;d.reqs=[];d.msgs=[];d.prog=[];d.goal={target:20,reward:''};d.nomp={on:true,coins:0};d.links={};d.lekt={};d.recv=[];return d}
 function okD(d){return d&&d.v===1&&Array.isArray(d.days)&&d.days.length===5}
 let D,REV=0;
 try{D=JSON.parse(localStorage.getItem(DKEY)||'null');REV=+localStorage.getItem(DKEY+'-rev')||0}catch(e){D=null}
@@ -594,8 +594,8 @@ async function molnSpara(){
   if(r&&r.rev!=null){REV=r.rev;try{localStorage.setItem(DKEY+'-rev',REV)}catch(e){}}
  }catch(e){moln.dirty=true;clearTimeout(moln.t);moln.t=setTimeout(molnSpara,10000)}
  moln.busy=false}
-function nyData(){if(!okD(D))D=tomD();try{localStorage.setItem(DKEY,JSON.stringify(D));localStorage.setItem(DKEY+'-rev',REV)}catch(e){}
- sprid();if(typeof loadDay==='function'){loadDay();S.sel=Math.min(prog().done,DAY.length)}if(typeof route==='function'&&S.role)route()}
+function nyData(){if(!okD(D))D=tomD();{const T=tomD();Object.keys(T).forEach(k=>{if(D[k]==null)D[k]=T[k]})}try{localStorage.setItem(DKEY,JSON.stringify(D));localStorage.setItem(DKEY+'-rev',REV)}catch(e){}
+ sprid();if(typeof fixD==='function')fixD();if(typeof loadDay==='function'){loadDay();S.sel=Math.min(prog().done,DAY.length)}if(typeof route==='function'&&S.role)route()}
 function rensaElev(){try{[DATA_KEY,DATA_KEY+'-rev','pv-avatar'].concat(LPROG).forEach(k=>localStorage.removeItem(k));
  for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/^egen\./.test(k))localStorage.removeItem(k)}}catch(e){}}
 function utloggad(msg){if(MODE==='elev'){PVK.elev.loggaUt();rensaElev()}MODE=LIVE?'lokal':'lokal';D=tomD();REV=0;S.role=null;save();
@@ -647,7 +647,8 @@ function renderOvn(){
 /* progress resets every new week */
 function weekKey(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-n+3);const y=new Date(Date.UTC(t.getUTCFullYear(),0,4));return t.getUTCFullYear()+'-'+Math.round(((t-y)/864e5-3+((y.getUTCDay()+6)%7))/7+1)}
 const NOW=new Date(),WK=weekKey(NOW);
-if(D.week!==WK||!Array.isArray(D.prog)||D.prog.length!==5){D.week=WK;D.prog=[0,1,2,3,4].map(()=>({done:0,rate:{},feel:[],coins:0,cards:[]}))}
+function fixD(){if(D.week!==WK||!Array.isArray(D.prog)||D.prog.length!==5){D.week=WK;D.prog=[0,1,2,3,4].map(()=>({done:0,rate:{},feel:[],coins:0,cards:[]}))}}
+fixD();
 const jsDay=NOW.getDay(),WD=jsDay>=1&&jsDay<=5?jsDay-1:0;
 const today=()=>D.days[WD],prog=()=>D.prog[WD];
 let DAY=[];
@@ -759,6 +760,7 @@ function renderDetail(){
  const day=today(),pr=prog(),now=Math.min(pr.done,DAY.length);
  if(day.away){$('detail').innerHTML='<h3>Borta idag</h3><p class="plan">'+esc(day.away)+'</p>';return}
  const s=DAY[S.sel],st=S.sel<now?'done':S.sel===now?'now':'later';
+ if(!s&&!DAY.length&&!day.away){$('detail').innerHTML='<h3>Inget schema än</h3><p class="plan">'+(MODE==='elev'?'Din lärare har inte lagt in något schema för idag. Du kan ändå göra övningarna nedanför.':'Inga pass är inlagda för idag.')+'</p>';return}
  if(!s){$('detail').innerHTML='<h3>Hemma'+(day.home?' '+esc(day.home):'')+'</h3><p class="plan">'+(now>=DAY.length?'Hela dagen är klar. Vila nu.':'När alla stopp är klara går du hem.')+'</p>'+(now>=DAY.length?'<button type="button" class="btn" id="showRep">Hemrapport</button>':'');const r=$('showRep');if(r)r.onclick=()=>openReport();return}
  let left='';if(st==='now'){const n=nowMin(),a=mins(s.t),b=mins(s.to);if(n>=a&&n<b)left='<span class="left">'+(b-n)+' min kvar</span>'}
  const lk=LEKT_SUB[s.n],link=s.link||D.links[s.n]?safeUrl(s.link||D.links[s.n]):lk?lektUrl(lk):'';
