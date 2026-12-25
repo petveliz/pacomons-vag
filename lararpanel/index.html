@@ -202,7 +202,7 @@ const felText=e=>{const m=String(e&&e.message||e);
  if(/upptaget|anvandarnamn_key/i.test(m))return 'Det användarnamnet är redan taget. Välj ett annat.';
  if(/losen_kort/i.test(m))return 'Lösenordet behöver vara minst 6 tecken.';
  if(/row-level security|permission|behorighet/i.test(m))return 'Du har inte behörighet att göra det.';
- if(/Failed to fetch|NetworkError/i.test(m))return 'Det gick inte att nå databasen. Kolla internet och försök igen.';
+ if(/Failed to fetch|NetworkError|Load failed/i.test(m))return /skolleden\.com$/.test(location.hostname)?'Det gick inte att nå databasen. Kolla internet och försök igen.':'Lärarpanelen fungerar bara på skolleden.com/lararpanel. Öppna den där.';
  return m;};
 
 /* ---------- tillstånd ---------- */
