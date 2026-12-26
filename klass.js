@@ -133,7 +133,7 @@
   };
 
   /* övningarna: framstegen ('<övning>.prog', 'egen.*') sparas direkt på elevens konto */
-  var LP = /^(cato|paco|resa|matte)\.prog$|^egen\.e[a-z]{5}$/;
+  var LP = /^[a-z]{3,6}\.prog$|^egen\.e[a-z]{5}$/;
   if (sess() && /\/lektioner\//.test(location.pathname)) {
     var pend = {}, lpT = 0, orig = Storage.prototype.setItem;
     var synka = function () {

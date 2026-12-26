@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hackis &amp; Embrix i verkstaden – Skolleden</title>
+<link rel="icon" href="../../bilder/ikoner/tra-och-metallslojd.webp?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor.css?v=1">
+<script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=5"></script>
+</head>
+<body>
+<header><span class="lg" id="lg" aria-hidden="true"></span><h1 id="rub"></h1><span class="chip" id="saldo" aria-label="Mynt">🪙</span><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main id="app"></main>
+<script>window.LEKTION = {
+ "key": "slojd",
+ "dir": "hackis-och-embrix",
+ "titel": "Hackis & Embrix i verkstaden",
+ "amne": "Trä- och metallslöjd",
+ "ikon": "../../bilder/ikoner/tra-och-metallslojd.webp?v=7",
+ "figurer": {
+  "hackis": {
+   "namn": "Hackis",
+   "emoji": "🐦",
+   "farg": "#C8743A",
+   "ratt": [
+    "Pang på spiken!",
+    "Knack knack, rätt!",
+    "Spikat!"
+   ],
+   "bild": "../../bilder/figurer/hackis.jpg"
+  },
+  "embrix": {
+   "namn": "Embrix",
+   "emoji": "🔥",
+   "farg": "#FF7A3C",
+   "bild": "../../bilder/embrix.jpg",
+   "ratt": [
+    "Fräs, rätt!",
+    "Det sprakar av rätt svar!",
+    "Hett jobbat!"
+   ]
+  }
+ },
+ "hej": "Hackis är en hackspett som är expert på trä. Embrix sköter lödkolven. Lär dig säkerhet, verktyg och att planera!",
+ "uppdrag": [
+  {
+   "id": "sakerhet",
+   "title": "Säkerhet i verkstaden",
+   "emoji": "🥽",
+   "who": "hackis",
+   "intro": "Knack knack! Jag är Hackis, hackspett och snickare. Embrix sköter lödningen. Först: säkerheten!",
+   "questions": [
+    {
+     "k": "multi",
+     "q": "Vad ska du tänka på i trä- och metallslöjden?",
+     "options": [
+      "Skyddsglasögon vid maskiner",
+      "Sätta upp långt hår",
+      "Hörselskydd vid höga ljud",
+      "Ha en halsduk som hänger löst",
+      "Springa i salen",
+      "Spänna fast arbetsstycket"
+     ],
+     "a": [
+      "Skyddsglasögon vid maskiner",
+      "Sätta upp långt hår",
+      "Hörselskydd vid höga ljud",
+      "Spänna fast arbetsstycket"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Man ska spänna fast arbetsstycket innan man borrar.",
+     "a": true
+    },
+    {
+     "k": "mc",
+     "q": "Vad gör du om du skadar dig?",
+     "a": "Säger till läraren direkt",
+     "w": [
+      "Fortsätter jobba",
+      "Döljer det",
+      "Väntar till lektionen är slut"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Är det ett träslag eller en metall?",
+     "groups": [
+      "Trä",
+      "Metall"
+     ],
+     "items": [
+      "Furu | Trä",
+      "Björk | Trä",
+      "Ek | Trä",
+      "Aluminium | Metall",
+      "Koppar | Metall",
+      "Mässing | Metall"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Man ser alltid på metall om den är varm.",
+     "a": false,
+     "tip": "Metall kan vara jättevarm utan att det syns. Ta aldrig på metall som just har värmts."
+    }
+   ]
+  },
+  {
+   "id": "verktyg",
+   "title": "Verktygen",
+   "emoji": "🔨",
+   "who": "embrix",
+   "intro": "Jag gillar lödkolven, den är varm som jag! Men vilket verktyg gör vad?",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop verktyget med vad det används till",
+     "pairs": [
+      "Fogsvans | Såga raka snitt i trä",
+      "Fil | Jämna till kanter i metall",
+      "Sandpapper | Slipa ytan slät",
+      "Tving | Hålla fast och pressa ihop",
+      "Lödkolv | Smälta tenn för att foga ihop metall",
+      "Bågfil | Såga i metall"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad kallas ringarna i trä som visar hur trädet har vuxit?",
+     "a": "Årsringar",
+     "w": [
+      "Kvistar",
+      "Spån",
+      "Bark"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vilket sandpapper är grövst?",
+     "a": "Korn 40",
+     "w": [
+      "Korn 120",
+      "Korn 240",
+      "Korn 400"
+     ],
+     "tip": "Ju lägre siffra, desto grövre papper."
+    },
+    {
+     "k": "tf",
+     "q": "En vinkelhake används för att kolla att något är i 90 grader.",
+     "a": true,
+     "emoji": "📐"
+    }
+   ]
+  },
+  {
+   "id": "projekt",
+   "title": "Från idé till föremål",
+   "emoji": "🪑",
+   "who": "hackis",
+   "intro": "Nu planerar vi något eget. Kanske en fågelholk? Jag vet någon som vill flytta in…",
+   "questions": [
+    {
+     "k": "order",
+     "q": "Lägg arbetsprocessen i rätt ordning",
+     "items": [
+      "Idé",
+      "Skiss och ritning med mått",
+      "Välja material och verktyg",
+      "Tillverka",
+      "Ytbehandla (måla eller olja)",
+      "Utvärdera"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Varför oljar eller målar man trä?",
+     "a": "Det skyddar mot fukt och slitage",
+     "w": [
+      "Det gör träet tyngre",
+      "Det gör träet mjukare",
+      "Det behövs aldrig"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Hur många millimeter är en centimeter?",
+     "a": "10",
+     "w": [
+      "100",
+      "1",
+      "1000"
+     ],
+     "emoji": "📏"
+    },
+    {
+     "k": "tf",
+     "q": "Man mäter och ritar ut innan man sågar.",
+     "a": true
+    },
+    {
+     "k": "write",
+     "q": "Planera ett trä- eller metallprojekt",
+     "hint": "Det kan vara en fågelholk, en hylla, en ljusstake, en smyckeskål eller något eget.",
+     "checklist": [
+      "Vad du vill göra och vad det ska användas till",
+      "Vilket material du behöver",
+      "Ungefärliga mått",
+      "Verktyg och arbetssteg"
+     ],
+     "min": 25
+    }
+   ]
+  }
+ ]
+};</script>
+<script src="../motor.js?v=1"></script>
+</body>
+</html>

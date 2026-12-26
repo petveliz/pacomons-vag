@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pépin &amp; Frostle i Paris – Skolleden</title>
+<link rel="icon" href="../../bilder/ikoner/franska.webp?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor.css?v=1">
+<script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=5"></script>
+</head>
+<body>
+<header><span class="lg" id="lg" aria-hidden="true"></span><h1 id="rub"></h1><span class="chip" id="saldo" aria-label="Mynt">🪙</span><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main id="app"></main>
+<script>window.LEKTION = {
+ "key": "fransk",
+ "dir": "pepin-och-frostle",
+ "titel": "Pépin & Frostle i Paris",
+ "amne": "Franska",
+ "ikon": "../../bilder/ikoner/franska.webp?v=7",
+ "figurer": {
+  "pepin": {
+   "namn": "Pépin",
+   "emoji": "🐕",
+   "farg": "#8FAEF0",
+   "ratt": [
+    "Très bien !",
+    "Magnifique !",
+    "Oui, c'est ça !"
+   ],
+   "bild": "../../bilder/figurer/pepin.jpg"
+  },
+  "frostle": {
+   "namn": "Frostle",
+   "emoji": "🐻‍❄️",
+   "farg": "#6FBDE0",
+   "bild": "../../bilder/frostle.jpg",
+   "ratt": [
+    "Hmpf. Rätt.",
+    "Iskallt rätt!",
+    "Okej, det där var bra."
+   ]
+  }
+ },
+ "hej": "Pépin är en svävande chihuahua med basker. Frostle tycker att Paris är för varmt. Lär dig franska med dem!",
+ "uppdrag": [
+  {
+   "id": "bonjour",
+   "title": "Bonjour !",
+   "emoji": "👋",
+   "who": "pepin",
+   "intro": "Bonjour ! Je m'appelle Pépin. Jag svävar runt Paris med min basker. Frostle tycker det är för varmt här, men vi lär oss franska ändå!",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop",
+     "pairs": [
+      "Bonjour | Hej, god dag",
+      "Au revoir | Hejdå",
+      "Merci | Tack",
+      "S'il te plaît | Snälla",
+      "Bonne nuit | God natt",
+      "Pardon | Förlåt"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Hur säger man \"Jag heter Noor\"?",
+     "a": "Je m'appelle Noor.",
+     "w": [
+      "Je suis appelle Noor.",
+      "Tu t'appelles Noor.",
+      "Bonjour Noor."
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "\"Comment ça va ?\" betyder…",
+     "a": "Hur mår du?",
+     "w": [
+      "Vad heter du?",
+      "Var bor du?",
+      "Hur gammal är du?"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad betyder \"J'ai treize ans\"?",
+     "a": "Jag är tretton år",
+     "w": [
+      "Jag har tretton syskon",
+      "Jag bor på nummer tretton",
+      "Klockan är tretton"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "\"Oui\" betyder ja och \"non\" betyder nej.",
+     "a": true
+    },
+    {
+     "k": "mc",
+     "q": "Hur säger du att du kommer från Sverige?",
+     "a": "Je viens de Suède.",
+     "w": [
+      "J'ai Suède.",
+      "Je m'appelle Suède.",
+      "Je suis treize."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chiffres",
+   "title": "Siffror och färger",
+   "emoji": "🎨",
+   "who": "frostle",
+   "intro": "Hmpf. Frostle här. Det är varmt i Paris. Men siffror på franska är okej. Kör.",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop siffran med ordet",
+     "pairs": [
+      "un | 1",
+      "deux | 2",
+      "trois | 3",
+      "quatre | 4",
+      "cinq | 5",
+      "dix | 10"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vilken färg är \"bleu\"?",
+     "a": "Blå",
+     "w": [
+      "Grön",
+      "Svart",
+      "Vit"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Hur säger man \"röd\" på franska?",
+     "a": "rouge",
+     "w": [
+      "jaune",
+      "vert",
+      "noir"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Räkna från minst till störst",
+     "items": [
+      "un",
+      "trois",
+      "six",
+      "huit",
+      "onze",
+      "vingt"
+     ]
+    },
+    {
+     "k": "multi",
+     "q": "Vilka ord är färger?",
+     "options": [
+      "blanc",
+      "chien",
+      "vert",
+      "noir",
+      "pain",
+      "jaune"
+     ],
+     "a": [
+      "blanc",
+      "vert",
+      "noir",
+      "jaune"
+     ],
+     "tip": "Chien betyder hund och pain betyder bröd."
+    }
+   ]
+  },
+  {
+   "id": "paris",
+   "title": "En dag i Paris",
+   "emoji": "🥐",
+   "who": "pepin",
+   "intro": "Nu svävar vi till ett café nära Eiffeltornet. Oh là là !",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop",
+     "pairs": [
+      "le pain | brödet",
+      "le fromage | osten",
+      "la pomme | äpplet",
+      "l'eau | vattnet",
+      "le chat | katten",
+      "la ville | staden"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad betyder \"Un chocolat chaud, s'il vous plaît\"?",
+     "a": "En varm choklad, tack",
+     "w": [
+      "En chokladkaka, tack",
+      "Två kakor, tack",
+      "Choklad är gott"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad heter Frankrikes huvudstad?",
+     "a": "Paris",
+     "w": [
+      "Lyon",
+      "Marseille",
+      "Nice"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "\"J'aime le chocolat\" betyder \"Jag gillar choklad\".",
+     "a": true
+    },
+    {
+     "k": "mc",
+     "q": "Vilket berömt torn finns i Paris?",
+     "a": "Eiffeltornet",
+     "w": [
+      "Lutande tornet",
+      "Big Ben",
+      "CN Tower"
+     ]
+    },
+    {
+     "k": "write",
+     "q": "Skriv några meningar om dig själv på franska",
+     "hint": "Använd Je m'appelle…, J'ai … ans, J'habite à… och J'aime…",
+     "checklist": [
+      "Vad du heter",
+      "Hur gammal du är",
+      "Var du bor",
+      "Något du gillar"
+     ],
+     "min": 10
+    }
+   ]
+  }
+ ]
+};</script>
+<script src="../motor.js?v=1"></script>
+</body>
+</html>

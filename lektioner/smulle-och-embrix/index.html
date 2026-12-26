@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smulle &amp; Embrix i köket – Skolleden</title>
+<link rel="icon" href="../../bilder/ikoner/hemkunskap.webp?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor.css?v=1">
+<script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=5"></script>
+</head>
+<body>
+<header><span class="lg" id="lg" aria-hidden="true"></span><h1 id="rub"></h1><span class="chip" id="saldo" aria-label="Mynt">🪙</span><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main id="app"></main>
+<script>window.LEKTION = {
+ "key": "hkk",
+ "dir": "smulle-och-embrix",
+ "titel": "Smulle & Embrix i köket",
+ "amne": "Hemkunskap",
+ "ikon": "../../bilder/ikoner/hemkunskap.webp?v=7",
+ "figurer": {
+  "smulle": {
+   "namn": "Smulle",
+   "emoji": "🐻",
+   "farg": "#C98B5B",
+   "ratt": [
+    "Mums, rätt!",
+    "Smaskens!",
+    "Rätt! Nu blir jag hungrig."
+   ],
+   "bild": "../../bilder/figurer/smulle.jpg"
+  },
+  "embrix": {
+   "namn": "Embrix",
+   "emoji": "🔥",
+   "farg": "#FF7A3C",
+   "bild": "../../bilder/embrix.jpg",
+   "ratt": [
+    "Fräs, rätt!",
+    "Det sprakar av rätt svar!",
+    "Hett jobbat!"
+   ]
+  }
+ },
+ "hej": "Smulle är alltid hungrig och Embrix är expert på spisen. Laga mat, sortera och skriv recept med dem!",
+ "uppdrag": [
+  {
+   "id": "redskap",
+   "title": "Köksredskapen",
+   "emoji": "🥄",
+   "who": "smulle",
+   "intro": "Hej! Jag är Smulle och jag är ALLTID hungrig. Men innan vi lagar mat måste vi veta vad sakerna i köket heter.",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop redskapet med vad det används till",
+     "pairs": [
+      "Slickepott | Skrapa ur en bunke",
+      "Durkslag | Hälla av vatten från pasta",
+      "Visp | Vispa grädde",
+      "Rivjärn | Riva ost",
+      "Stekspade | Vända pannkakor",
+      "Decilitermått | Mäta upp mjöl"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad använder du för att skala potatis snabbt och säkert?",
+     "a": "Potatisskalare",
+     "w": [
+      "Brödkniv",
+      "Gaffel",
+      "Slickepott"
+     ],
+     "emoji": "🥔"
+    },
+    {
+     "k": "mc",
+     "q": "Vilket mått är störst?",
+     "a": "1 dl",
+     "w": [
+      "1 msk",
+      "1 tsk",
+      "1 krm"
+     ],
+     "tip": "1 dl = 100 ml, 1 msk = 15 ml, 1 tsk = 5 ml och 1 krm = 1 ml."
+    },
+    {
+     "k": "order",
+     "q": "Lägg måtten från minst till störst",
+     "items": [
+      "1 krm",
+      "1 tsk",
+      "1 msk",
+      "1 dl"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Man ska skära mot handen när man skär grönsaker.",
+     "a": false,
+     "tip": "Skär alltid ifrån dig och böj in fingertopparna, som en klo.",
+     "emoji": "🔪"
+    },
+    {
+     "k": "mc",
+     "q": "Vad betyder \"msk\" i ett recept?",
+     "a": "Matsked",
+     "w": [
+      "Mellanstor skål",
+      "Minsta sked",
+      "Mjölkskvätt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "svinn",
+   "title": "Återvinning och matsvinn",
+   "emoji": "♻️",
+   "who": "embrix",
+   "intro": "Jag är Embrix! Jag älskar att laga mat på spisen, men jag hatar när mat slängs i onödan. Hjälp mig sortera!",
+   "questions": [
+    {
+     "k": "sort",
+     "q": "Var ska sakerna sorteras?",
+     "groups": [
+      "Matavfall",
+      "Plast",
+      "Papper",
+      "Glas",
+      "Metall"
+     ],
+     "items": [
+      "Bananskal | Matavfall",
+      "Mjölkpaket | Papper",
+      "Kaffesump | Matavfall",
+      "Syltburk av glas | Glas",
+      "Konservburk | Metall",
+      "Ketchupflaska av plast | Plast",
+      "Äggskal | Matavfall"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad är matsvinn?",
+     "a": "Mat som slängs fast den hade kunnat ätas",
+     "w": [
+      "Skal och ben som inte går att äta",
+      "Mat som man ger till djur",
+      "Mat som man fryser in"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "\"Bäst före\" betyder att maten är farlig att äta efter datumet.",
+     "a": false,
+     "tip": "Bäst före betyder att maten håller minst så länge. Titta, lukta och smaka först. \"Sista förbrukningsdag\" ska man däremot följa, till exempel på färsk kyckling."
+    },
+    {
+     "k": "multi",
+     "q": "Vilka tips minskar matsvinn?",
+     "options": [
+      "Planera maten för veckan",
+      "Frys in rester",
+      "Handla när du är jättehungrig",
+      "Släng allt direkt efter bäst före-datum",
+      "Gör en ny rätt av rester",
+      "Skriv en inköpslista"
+     ],
+     "a": [
+      "Planera maten för veckan",
+      "Frys in rester",
+      "Gör en ny rätt av rester",
+      "Skriv en inköpslista"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vilken temperatur bör det vara i kylskåpet?",
+     "a": "Ungefär +4 °C",
+     "w": [
+      "+12 °C",
+      "−18 °C",
+      "+20 °C"
+     ],
+     "tip": "−18 °C är temperaturen i frysen.",
+     "emoji": "🧊"
+    },
+    {
+     "k": "mc",
+     "q": "Vilken rätt är ett bra sätt att använda bröd som blivit lite torrt?",
+     "a": "Fattiga riddare",
+     "w": [
+      "Sushi",
+      "Glass",
+      "Räksallad"
+     ],
+     "emoji": "🍞"
+    }
+   ]
+  },
+  {
+   "id": "recept",
+   "title": "Skriv ett recept",
+   "emoji": "📝",
+   "who": "smulle",
+   "intro": "Nu ska du skriva ett eget recept! Men först lite träning på hur ett recept är uppbyggt.",
+   "questions": [
+    {
+     "k": "order",
+     "q": "I vilken ordning står delarna i ett recept oftast?",
+     "items": [
+      "Namn på rätten",
+      "Antal portioner",
+      "Ingredienser med mått",
+      "Gör så här, steg för steg"
+     ]
+    },
+    {
+     "k": "match",
+     "q": "Para ihop maträtten med landet den ofta förknippas med",
+     "pairs": [
+      "Pizza | Italien",
+      "Tacos | Mexiko",
+      "Sushi | Japan",
+      "Köttbullar | Sverige",
+      "Croissant | Frankrike"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad betyder \"förvärm ugnen\"?",
+     "a": "Sätt på ugnen i förväg så att den hinner bli varm",
+     "w": [
+      "Värm maten innan den ska in i ugnen",
+      "Stäng av ugnen en stund",
+      "Lägg in maten i en kall ugn"
+     ],
+     "emoji": "♨️"
+    },
+    {
+     "k": "mc",
+     "q": "Vad gör man när man \"fräser\" lök?",
+     "a": "Steker den i lite fett på ganska hög värme",
+     "w": [
+      "Kokar den i vatten",
+      "Fryser den",
+      "Mosar den rå"
+     ],
+     "emoji": "🧅"
+    },
+    {
+     "k": "tf",
+     "q": "Man ska tvätta händerna innan man lagar mat.",
+     "a": true,
+     "tip": "Och även efter att man har rört rått kött eller kyckling.",
+     "emoji": "🧼"
+    },
+    {
+     "k": "write",
+     "q": "Skriv ett recept på något du gillar att äta",
+     "hint": "Det kan vara en macka, en smoothie, pannkakor eller något du äter hemma.",
+     "checklist": [
+      "Namn på rätten",
+      "Hur många portioner det blir",
+      "Ingredienser med mått (t.ex. 2 dl mjölk)",
+      "Steg för steg hur man gör"
+     ],
+     "min": 25
+    }
+   ]
+  }
+ ]
+};</script>
+<script src="../motor.js?v=1"></script>
+</body>
+</html>

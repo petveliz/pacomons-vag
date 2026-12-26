@@ -30,7 +30,7 @@ button{cursor:pointer;touch-action:manipulation}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="pv-config.js?v=2"></script><script src="klass.js?v=4"></script>
+<script src="pv-config.js?v=2"></script><script src="klass.js?v=5"></script>
 </head>
 <body>
 
@@ -515,7 +515,7 @@ cal:'<svg viewBox="0 0 24 24" '+P+'><rect x="3.5" y="5" width="17" height="15.5"
 const S={role:null,sel:0,card:'embrix',ptab:'schema',pday:0};
 const WD_NAMES=['Måndag','Tisdag','Onsdag','Torsdag','Fredag'];
 /* Ämnen och deras ikoner (bilder/ikoner/<namn>.webp); Rast har en egen ritad ikon */
-const AMNEN={'Hemkunskap':'hemkunskap','Matte':'matte','Svenska':'svenska','Studion':'studion','Engelska':'engelska','NO':'no','SO':'so','Geografi':'so','Idrott och hälsa':'idrott','Textilslöjd':'textilslojd','Trä- och metallslöjd':'tra-och-metallslojd','Musik':'musik','Spanska':'spanska','Tyska':'tyska','Franska':'franska','Extra svenska':'extra-svenska','Modersmål':'modersmal','Lunch':'lunch','Teknik':'teknik'};
+const AMNEN={'Hemkunskap':'hemkunskap','Matte':'matte','Svenska':'svenska','Studion':'studion','Engelska':'engelska','NO':'no','SO':'so','Geografi':'so','Idrott och hälsa':'idrott','Textilslöjd':'textilslojd','Trä- och metallslöjd':'tra-och-metallslojd','Musik':'musik','Spanska':'spanska','Tyska':'tyska','Franska':'franska','Extra svenska':'extra-svenska','Modersmål':'modersmal','Lunch':'lunch','Teknik':'teknik','Idrott':'idrott','Motivationslyftet':'motivation'};
 const ikon=k=>'<img src="bilder/ikoner/'+esc(k)+'.webp?v=7" alt="" loading="lazy">';
 const isRast=s=>s.n==='Rast';
 const icFor=s=>ikon(isRast(s)?'rast':AMNEN[s.n]||'studion');
@@ -625,10 +625,21 @@ const LEKT=[
  {k:'cato',img:'bilder/ikon-cato.webp?v=7',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
  {k:'paco',img:'bilder/ikon-paco.webp?v=7',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
  {k:'resa',img:'bilder/ikon-resa.webp?v=7',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
- {k:'matte',img:'bilder/ikon-matte.webp?v=7',n:'Räkna med duon',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-duon/'}];
-const LEKT_SUB={Engelska:'cato',Svenska:'paco',Geografi:'resa',SO:'resa',Matte:'matte'};
+ {k:'matte',img:'bilder/ikon-matte.webp?v=7',n:'Räkna med duon',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-duon/'},
+ {k:'hkk',img:'bilder/ikoner/hemkunskap.webp?v=7',n:'Smulle & Embrix i köket',sub:'Hemkunskap',ic:'🐻',url:'lektioner/smulle-och-embrix/'},
+ {k:'spansk',img:'bilder/ikoner/spanska.webp?v=7',n:'Lolo & Embrix: ¡Vamos!',sub:'Spanska',ic:'🦙',url:'lektioner/lolo-och-embrix/'},
+ {k:'tyska',img:'bilder/ikoner/tyska.webp?v=7',n:'Herr Uhu & Embrix',sub:'Tyska',ic:'🦉',url:'lektioner/herr-uhu-och-embrix/'},
+ {k:'fransk',img:'bilder/ikoner/franska.webp?v=7',n:'Pépin & Frostle i Paris',sub:'Franska',ic:'🐕',url:'lektioner/pepin-och-frostle/'},
+ {k:'natur',img:'bilder/ikoner/no.webp?v=7',n:'Axel & Frostle i labbet',sub:'NO',ic:'🦎',url:'lektioner/axel-och-frostle/'},
+ {k:'teknik',img:'bilder/ikoner/teknik.webp?v=7',n:'Bävis & Embrix bygger',sub:'Teknik',ic:'🦫',url:'lektioner/bavis-och-embrix/'},
+ {k:'idrott',img:'bilder/ikoner/idrott.webp?v=7',n:'Turbo & Frostle tränar',sub:'Idrott och hälsa',ic:'🦥',url:'lektioner/turbo-och-frostle/'},
+ {k:'musik',img:'bilder/ikoner/musik.webp?v=7',n:'Oktavia & Frostle spelar',sub:'Musik',ic:'🐙',url:'lektioner/oktavia-och-frostle/'},
+ {k:'textil',img:'bilder/ikoner/textilslojd.webp?v=7',n:'Ullis & Frostle syr',sub:'Textilslöjd',ic:'🐑',url:'lektioner/ullis-och-frostle/'},
+ {k:'slojd',img:'bilder/ikoner/tra-och-metallslojd.webp?v=7',n:'Hackis & Embrix i verkstaden',sub:'Trä- och metallslöjd',ic:'🐦',url:'lektioner/hackis-och-embrix/'},
+ {k:'motiv',img:'bilder/ikoner/motivation.webp?v=7',n:'Motivationslyftet med Gira',sub:'Motivationslyftet',ic:'🦒',url:'lektioner/motivationslyftet/'}];
+const LEKT_SUB={Engelska:'cato',Svenska:'paco','Extra svenska':'paco',Geografi:'resa',SO:'resa',Matte:'matte','Hemkunskap':'hkk','Spanska':'spansk','Tyska':'tyska','Franska':'fransk','NO':'natur','Teknik':'teknik','Idrott och hälsa':'idrott','Idrott':'idrott','Musik':'musik','Textilslöjd':'textil','Trä- och metallslöjd':'slojd','Motivationslyftet':'motiv'};
 /* vilka figurer som är med i övningen: Embrix = eld, Frostle = is */
-const LEKT_FIG={cato:{is:1},paco:{eld:1},resa:{eld:1,is:1},matte:{eld:1,is:1}};
+const LEKT_FIG={cato:{is:1},paco:{eld:1},resa:{eld:1,is:1},matte:{eld:1,is:1},hkk:{eld:1},spansk:{eld:1},tyska:{eld:1},fransk:{is:1},natur:{is:1},teknik:{eld:1},idrott:{is:1},musik:{is:1},textil:{is:1},slojd:{eld:1},motiv:{eld:1,is:1}};
 function fxFor(k){const f=k&&LEKT_FIG[k];if(!f)return {cls:'',html:''};
  return {cls:(f.eld?' fx-eld':'')+(f.is?' fx-is':''),html:(f.eld?'<span class="fx eld" aria-hidden="true"></span>':'')+(f.is?'<span class="fx sno" aria-hidden="true"></span><span class="fx tapp" aria-hidden="true"></span>':'')}}
 function fxStop(s){const k=LEKT_SUB[s.n];return k&&typeof lektUrl==='function'&&lektUrl(k)?fxFor(k):{cls:'',html:''}}

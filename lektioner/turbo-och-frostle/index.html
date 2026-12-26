@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turbo &amp; Frostle tränar – Skolleden</title>
+<link rel="icon" href="../../bilder/ikoner/idrott.webp?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor.css?v=1">
+<script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=5"></script>
+</head>
+<body>
+<header><span class="lg" id="lg" aria-hidden="true"></span><h1 id="rub"></h1><span class="chip" id="saldo" aria-label="Mynt">🪙</span><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main id="app"></main>
+<script>window.LEKTION = {
+ "key": "idrott",
+ "dir": "turbo-och-frostle",
+ "titel": "Turbo & Frostle tränar",
+ "amne": "Idrott och hälsa",
+ "ikon": "../../bilder/ikoner/idrott.webp?v=7",
+ "figurer": {
+  "turbo": {
+   "namn": "Turbo",
+   "emoji": "🦥",
+   "farg": "#7FB85C",
+   "ratt": [
+    "Jaaa… rätt! Snabbt jobbat.",
+    "Pang! Rätt!",
+    "Grymt, kör vidare!"
+   ],
+   "bild": "../../bilder/figurer/turbo.jpg"
+  },
+  "frostle": {
+   "namn": "Frostle",
+   "emoji": "🐻‍❄️",
+   "farg": "#6FBDE0",
+   "bild": "../../bilder/frostle.jpg",
+   "ratt": [
+    "Hmpf. Rätt.",
+    "Iskallt rätt!",
+    "Okej, det där var bra."
+   ]
+  }
+ },
+ "hej": "Turbo är världens mest träningsglada sengångare. Frostle tycker allt är för svettigt. Lär dig om träning och hälsa!",
+ "uppdrag": [
+  {
+   "id": "traning",
+   "title": "Uppvärmning och träning",
+   "emoji": "🏃",
+   "who": "turbo",
+   "intro": "Tjaaa… ena! Jag är Turbo. Världens… snabbaste… sengångare. Typ. Jag älskar träning! Frostle tycker det är för svettigt.",
+   "questions": [
+    {
+     "k": "mc",
+     "q": "Varför ska man värma upp innan träning?",
+     "a": "Musklerna blir varma och risken för skador minskar",
+     "w": [
+      "Man blir trött direkt",
+      "Det gör ingen skillnad",
+      "Bara för att bli svettig"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Lägg träningspasset i rätt ordning",
+     "items": [
+      "Uppvärmning",
+      "Huvuddel (själva träningen)",
+      "Nedvarvning och stretch"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Pulsen går upp när man tränar.",
+     "a": true,
+     "emoji": "❤️"
+    },
+    {
+     "k": "multi",
+     "q": "Vilka aktiviteter är bra för konditionen?",
+     "options": [
+      "Simma",
+      "Springa",
+      "Cykla",
+      "Spela tv-spel",
+      "Sova",
+      "Dansa"
+     ],
+     "a": [
+      "Simma",
+      "Springa",
+      "Cykla",
+      "Dansa"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Hur mycket rekommenderas unga att röra på sig?",
+     "a": "Minst 60 minuter om dagen",
+     "w": [
+      "5 minuter om dagen",
+      "Minst 4 timmar om dagen",
+      "En gång i månaden"
+     ],
+     "tip": "Det räknas ihop under dagen: promenader, rast, idrott och fritid."
+    },
+    {
+     "k": "match",
+     "q": "Para ihop ordet med förklaringen",
+     "pairs": [
+      "Kondition | Att orka länge",
+      "Styrka | Att kunna lyfta och trycka",
+      "Rörlighet | Att vara smidig och kunna sträcka sig",
+      "Balans | Att stå stadigt utan att ramla"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "halsa",
+   "title": "Hälsa, sömn och mat",
+   "emoji": "😴",
+   "who": "frostle",
+   "intro": "Hmpf. Turbo sover 15 timmar om dygnet. Det är faktiskt också hälsa. Sömn, mat och vila är viktigt.",
+   "questions": [
+    {
+     "k": "mc",
+     "q": "Hur många timmars sömn behöver tonåringar ungefär per natt?",
+     "a": "8–10 timmar",
+     "w": [
+      "4–5 timmar",
+      "5–6 timmar",
+      "13–15 timmar"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Det är bra att dricka vatten när man tränar.",
+     "a": true,
+     "emoji": "💧"
+    },
+    {
+     "k": "mc",
+     "q": "Vad ger kroppen bra energi inför träning?",
+     "a": "Kolhydrater, till exempel pasta, bröd eller frukt",
+     "w": [
+      "Bara godis",
+      "Ingenting alls",
+      "Bara energidryck"
+     ]
+    },
+    {
+     "k": "multi",
+     "q": "Vad hjälper dig att sova bättre?",
+     "options": [
+      "Lägga undan mobilen en stund innan",
+      "Gå och lägga dig ungefär samma tid varje kväll",
+      "Dricka energidryck på kvällen",
+      "Röra på dig under dagen",
+      "Spela spel i sängen till sent"
+     ],
+     "a": [
+      "Lägga undan mobilen en stund innan",
+      "Gå och lägga dig ungefär samma tid varje kväll",
+      "Röra på dig under dagen"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Det är farligt att bli andfådd när man tränar.",
+     "a": false,
+     "tip": "Att bli andfådd är helt normalt. Det betyder att hjärtat och lungorna jobbar."
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "title": "Sporter och friluftsliv",
+   "emoji": "⛷️",
+   "who": "turbo",
+   "intro": "Nu ska vi prata om sporter. Min favorit är… klättring. Mycket långsam klättring.",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop sporten med beskrivningen",
+     "pairs": [
+      "Fotboll | Bara målvakten får ta bollen med händerna",
+      "Basket | Bollen ska i en korg",
+      "Simning | Crawl och bröstsim",
+      "Orientering | Karta och kompass",
+      "Längdskidor | Klassisk stil och fristil"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad är allemansrätten?",
+     "a": "Alla får vara i naturen, men måste ta hänsyn",
+     "w": [
+      "Man får göra vad man vill i naturen",
+      "Man måste betala för att gå i skogen",
+      "Bara markägare får vara i skogen"
+     ]
+    },
+    {
+     "k": "multi",
+     "q": "Vad får du göra enligt allemansrätten?",
+     "options": [
+      "Plocka bär och svamp",
+      "Gå på stigar i skogen",
+      "Tälta en natt på en lämplig plats",
+      "Elda var som helst och när som helst",
+      "Skräpa ner",
+      "Gå genom någons trädgård"
+     ],
+     "a": [
+      "Plocka bär och svamp",
+      "Gå på stigar i skogen",
+      "Tälta en natt på en lämplig plats"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Ett fotbollslag har 11 spelare på planen.",
+     "a": true,
+     "emoji": "⚽"
+    },
+    {
+     "k": "mc",
+     "q": "Någon i laget gör ett misstag. Vad gör en bra lagkamrat?",
+     "a": "Peppar och uppmuntrar",
+     "w": [
+      "Skriker åt hen",
+      "Slutar spela",
+      "Skrattar åt hen"
+     ]
+    },
+    {
+     "k": "write",
+     "q": "Beskriv din favoritaktivitet eller sport",
+     "hint": "Det kan vara en sport, en lek, dans, promenader eller något annat du gillar att göra.",
+     "checklist": [
+      "Vad den heter",
+      "Hur den går till",
+      "Vad den tränar i kroppen",
+      "Varför du gillar den"
+     ],
+     "min": 25
+    }
+   ]
+  }
+ ]
+};</script>
+<script src="../motor.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oktavia &amp; Frostle spelar – Skolleden</title>
+<link rel="icon" href="../../bilder/ikoner/musik.webp?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor.css?v=1">
+<script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=5"></script>
+</head>
+<body>
+<header><span class="lg" id="lg" aria-hidden="true"></span><h1 id="rub"></h1><span class="chip" id="saldo" aria-label="Mynt">🪙</span><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main id="app"></main>
+<script>window.LEKTION = {
+ "key": "musik",
+ "dir": "oktavia-och-frostle",
+ "titel": "Oktavia & Frostle spelar",
+ "amne": "Musik",
+ "ikon": "../../bilder/ikoner/musik.webp?v=7",
+ "figurer": {
+  "oktavia": {
+   "namn": "Oktavia",
+   "emoji": "🐙",
+   "farg": "#B97FDB",
+   "ratt": [
+    "Rätt ton!",
+    "Helt i takt!",
+    "Åtta armar i luften!"
+   ],
+   "bild": "../../bilder/figurer/oktavia.jpg"
+  },
+  "frostle": {
+   "namn": "Frostle",
+   "emoji": "🐻‍❄️",
+   "farg": "#6FBDE0",
+   "bild": "../../bilder/frostle.jpg",
+   "ratt": [
+    "Hmpf. Rätt.",
+    "Iskallt rätt!",
+    "Okej, det där var bra."
+   ]
+  }
+ },
+ "hej": "Oktavia är en bläckfisk med åtta armar och kan spela åtta instrument samtidigt. Frostle spelar triangel. Lär dig om musik!",
+ "uppdrag": [
+  {
+   "id": "instrument",
+   "title": "Instrumenten",
+   "emoji": "🎻",
+   "who": "oktavia",
+   "intro": "Hej hej! Jag är Oktavia. Med åtta armar kan jag spela åtta instrument samtidigt! Frostle spelar triangel. Mycket… kallt.",
+   "questions": [
+    {
+     "k": "sort",
+     "q": "Vilken instrumentgrupp hör instrumentet till?",
+     "groups": [
+      "Stråk",
+      "Blås",
+      "Slagverk",
+      "Tangent"
+     ],
+     "items": [
+      "Fiol | Stråk",
+      "Cello | Stråk",
+      "Trumpet | Blås",
+      "Flöjt | Blås",
+      "Trumset | Slagverk",
+      "Xylofon | Slagverk",
+      "Piano | Tangent"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Hur många strängar har en vanlig gitarr?",
+     "a": "6",
+     "w": [
+      "4",
+      "8",
+      "12"
+     ],
+     "emoji": "🎸"
+    },
+    {
+     "k": "tf",
+     "q": "Ett piano har både svarta och vita tangenter.",
+     "a": true,
+     "emoji": "🎹"
+    },
+    {
+     "k": "mc",
+     "q": "Vilket instrument spelar ofta basgången i ett band?",
+     "a": "Elbas",
+     "w": [
+      "Triangel",
+      "Blockflöjt",
+      "Fiol"
+     ]
+    },
+    {
+     "k": "match",
+     "q": "Para ihop instrumentet med hur man spelar det",
+     "pairs": [
+      "Gitarr | Man knäpper eller slår på strängarna",
+      "Trumpet | Man surrar med läpparna i munstycket",
+      "Trumma | Man slår med pinnar eller händer",
+      "Fiol | Man drar en stråke över strängarna"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "noter",
+   "title": "Noter och rytm",
+   "emoji": "🎵",
+   "who": "frostle",
+   "intro": "Hmpf. Oktavia säger att jag spelar i otakt. Lär dig rytm, så kan du lära mig.",
+   "questions": [
+    {
+     "k": "order",
+     "q": "Lägg notvärdena från längst till kortast",
+     "items": [
+      "Helnot",
+      "Halvnot",
+      "Fjärdedelsnot",
+      "Åttondelsnot"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Hur många fjärdedelsslag är det i en 4/4-takt?",
+     "a": "4",
+     "w": [
+      "2",
+      "3",
+      "8"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vilka toner finns i en C-durskala?",
+     "a": "C D E F G A H C",
+     "w": [
+      "C E G C",
+      "A B C D E F G A",
+      "C C# D D# E F"
+     ]
+    },
+    {
+     "k": "match",
+     "q": "Para ihop ordet med betydelsen",
+     "pairs": [
+      "Forte (f) | Starkt",
+      "Piano (p) | Svagt",
+      "Crescendo | Gradvis starkare",
+      "Tempo | Hur snabbt musiken går"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Puls är det jämna slaget i musiken som man kan klappa till.",
+     "a": true,
+     "emoji": "👏"
+    }
+   ]
+  },
+  {
+   "id": "stilar",
+   "title": "Musikstilar",
+   "emoji": "🎧",
+   "who": "oktavia",
+   "intro": "Musik finns i massor av stilar. Vilken gillar du?",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop musikstilen med beskrivningen",
+     "pairs": [
+      "Hiphop | Rap över beats",
+      "Klassisk musik | Orkester, till exempel Mozart",
+      "Reggae | Kommer från Jamaica",
+      "Jazz | Mycket improvisation, kommer från USA",
+      "Svensk folkmusik | Gamla låtar, till exempel polska på fiol"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vilken svensk grupp vann Eurovision 1974 med \"Waterloo\"?",
+     "a": "ABBA",
+     "w": [
+      "Roxette",
+      "Ace of Base",
+      "The Cardigans"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad gör en musikproducent?",
+     "a": "Leder inspelningen och formar hur låten låter",
+     "w": [
+      "Säljer konsertbiljetter",
+      "Spelar bara trummor",
+      "Skriver recensioner"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Melodin är tonerna man kan sjunga eller nynna. Ackompanjemanget är det som spelas till.",
+     "a": true
+    },
+    {
+     "k": "multi",
+     "q": "Vad kan man använda för att göra musik?",
+     "options": [
+      "Rösten",
+      "Kroppsljud, som att klappa och stampa",
+      "En dator eller app",
+      "Instrument"
+     ],
+     "a": [
+      "Rösten",
+      "Kroppsljud, som att klappa och stampa",
+      "En dator eller app",
+      "Instrument"
+     ],
+     "tip": "Allt går att göra musik av!"
+    },
+    {
+     "k": "write",
+     "q": "Beskriv en låt du gillar",
+     "hint": "Det kan vara vilken låt som helst, på vilket språk som helst.",
+     "checklist": [
+      "Vad låten heter och vem som gör den",
+      "Vilken musikstil det är",
+      "Vilka instrument eller ljud du hör",
+      "Hur låten får dig att känna"
+     ],
+     "min": 25
+    }
+   ]
+  }
+ ]
+};</script>
+<script src="../motor.js?v=1"></script>
+</body>
+</html>

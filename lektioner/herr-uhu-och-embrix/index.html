@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herr Uhu &amp; Embrix – Skolleden</title>
+<link rel="icon" href="../../bilder/ikoner/tyska.webp?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor.css?v=1">
+<script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=5"></script>
+</head>
+<body>
+<header><span class="lg" id="lg" aria-hidden="true"></span><h1 id="rub"></h1><span class="chip" id="saldo" aria-label="Mynt">🪙</span><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main id="app"></main>
+<script>window.LEKTION = {
+ "key": "tyska",
+ "dir": "herr-uhu-och-embrix",
+ "titel": "Herr Uhu & Embrix",
+ "amne": "Tyska",
+ "ikon": "../../bilder/ikoner/tyska.webp?v=7",
+ "figurer": {
+  "uhu": {
+   "namn": "Herr Uhu",
+   "emoji": "🦉",
+   "farg": "#8C7A5B",
+   "ratt": [
+    "Richtig. Hmpf.",
+    "Korrekt. Inte illa.",
+    "Genau. Mycket ordentligt."
+   ],
+   "bild": "../../bilder/figurer/uhu.jpg"
+  },
+  "embrix": {
+   "namn": "Embrix",
+   "emoji": "🔥",
+   "farg": "#FF7A3C",
+   "bild": "../../bilder/embrix.jpg",
+   "ratt": [
+    "Fräs, rätt!",
+    "Det sprakar av rätt svar!",
+    "Hett jobbat!"
+   ]
+  }
+ },
+ "hej": "Herr Uhu är en mycket noggrann (och lite trumpen) uggla. Embrix försöker få honom att le. Lär dig tyska med dem!",
+ "uppdrag": [
+  {
+   "id": "hallo",
+   "title": "Hallo und Tschüss",
+   "emoji": "👋",
+   "who": "uhu",
+   "intro": "Guten Tag. Ich bin Herr Uhu. Jag är en mycket noggrann uggla. Vi börjar med hälsningar. Ordentligt.",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop",
+     "pairs": [
+      "Guten Morgen | God morgon",
+      "Guten Tag | God dag",
+      "Tschüss | Hejdå",
+      "Danke | Tack",
+      "Bitte | Varsågod",
+      "Entschuldigung | Ursäkta"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Hur säger man \"Jag heter Ali\"?",
+     "a": "Ich heiße Ali.",
+     "w": [
+      "Ich bin heiße Ali.",
+      "Mein heiße Ali.",
+      "Du heißt Ali."
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "\"Wie alt bist du?\" betyder…",
+     "a": "Hur gammal är du?",
+     "w": [
+      "Var bor du?",
+      "Vad heter du?",
+      "Hur mår du?"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad svarar du på \"Wie geht's?\"",
+     "a": "Gut, danke!",
+     "w": [
+      "Ich heiße Uhu.",
+      "Ich bin vierzehn.",
+      "Aus Schweden."
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "På tyska skrivs alla substantiv med stor bokstav.",
+     "a": true,
+     "tip": "Der Hund, die Katze, das Haus. Alltid stor bokstav. Mycket ordentligt."
+    },
+    {
+     "k": "mc",
+     "q": "Vad betyder \"Ich komme aus Schweden\"?",
+     "a": "Jag kommer från Sverige",
+     "w": [
+      "Jag åker till Sverige",
+      "Jag bor i Tyskland",
+      "Jag gillar Sverige"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zahlen",
+   "title": "Zahlen und Tage",
+   "emoji": "📅",
+   "who": "embrix",
+   "intro": "Herr Uhu vill att allt ska vara i ordning. Kan du hjälpa mig ordna siffror och veckodagar på tyska?",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop siffran med ordet",
+     "pairs": [
+      "eins | 1",
+      "zwei | 2",
+      "drei | 3",
+      "sechs | 6",
+      "zehn | 10",
+      "zwölf | 12"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Lägg veckodagarna i rätt ordning",
+     "items": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag",
+      "Samstag",
+      "Sonntag"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vilken dag är \"Mittwoch\"?",
+     "a": "Onsdag",
+     "w": [
+      "Måndag",
+      "Torsdag",
+      "Söndag"
+     ],
+     "tip": "Mittwoch betyder ungefär \"mitten av veckan\"."
+    },
+    {
+     "k": "mc",
+     "q": "Hur säger man \"tjugo\" på tyska?",
+     "a": "zwanzig",
+     "w": [
+      "zwölf",
+      "zweihundert",
+      "zwei"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "\"Das Wochenende\" betyder helgen.",
+     "a": true
+    }
+   ]
+  },
+  {
+   "id": "familie",
+   "title": "Meine Familie",
+   "emoji": "🏠",
+   "who": "uhu",
+   "intro": "Nu går vi igenom familjen. Ordentligt. Med rätt artikel.",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop",
+     "pairs": [
+      "die Mutter | mamma",
+      "der Vater | pappa",
+      "der Bruder | bror",
+      "die Schwester | syster",
+      "die Oma | mormor eller farmor",
+      "der Hund | hunden"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vilken artikel har \"Mädchen\" (flicka)?",
+     "a": "das",
+     "w": [
+      "der",
+      "die",
+      "den"
+     ],
+     "tip": "Det heter das Mädchen. Ord som slutar på -chen har alltid das. Logiskt? Nej. Men det är regeln."
+    },
+    {
+     "k": "mc",
+     "q": "Hur säger man \"Jag har en bror\"?",
+     "a": "Ich habe einen Bruder.",
+     "w": [
+      "Ich bin einen Bruder.",
+      "Ich habe Bruder einen.",
+      "Ich heiße Bruder."
+     ]
+    },
+    {
+     "k": "multi",
+     "q": "Vilka ord är djur?",
+     "options": [
+      "die Katze",
+      "der Tisch",
+      "der Hund",
+      "das Pferd",
+      "das Buch",
+      "die Maus"
+     ],
+     "a": [
+      "die Katze",
+      "der Hund",
+      "das Pferd",
+      "die Maus"
+     ],
+     "tip": "Der Tisch är bordet och das Buch är boken."
+    },
+    {
+     "k": "write",
+     "q": "Presentera dig själv på tyska",
+     "hint": "Använd Ich heiße…, Ich bin … Jahre alt, Ich komme aus… och Ich habe…",
+     "checklist": [
+      "Vad du heter",
+      "Hur gammal du är",
+      "Var du kommer ifrån",
+      "Något om din familj eller ett djur"
+     ],
+     "min": 10
+    }
+   ]
+  }
+ ]
+};</script>
+<script src="../motor.js?v=1"></script>
+</body>
+</html>

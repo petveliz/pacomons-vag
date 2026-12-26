@@ -8,7 +8,7 @@
 <link rel="icon" href="../bilder/frostle.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<script src="../pv-config.js?v=2"></script><script src="../klass.js?v=4"></script>
+<script src="../pv-config.js?v=2"></script><script src="../klass.js?v=5"></script>
 <style>
 :root{--ink:#2B1F45;--muted:#6B5B8A;--cream:#FFF8F0;--edge:#D9C8EC;--coral:#FF7A5C;--gold:#FFC857;--purple:#7B5CD6;--mint:#BFEBDD;--ok:#2FA36B;--bad:#D9434F}
 *{box-sizing:border-box}
@@ -94,7 +94,18 @@ const STD=[
  {k:'cato',img:'../bilder/ikon-cato.webp?v=3',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',dir:'frostle-och-pip'},
  {k:'paco',img:'../bilder/ikon-paco.webp?v=3',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',dir:'embrix-och-vindle'},
  {k:'resa',img:'../bilder/ikon-resa.webp?v=3',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',dir:'upptacksresan'},
- {k:'matte',img:'../bilder/ikon-matte.webp?v=3',n:'Räkna med duon',sub:'Matte',ic:'➕',dir:'rakna-med-duon'}];
+ {k:'matte',img:'../bilder/ikon-matte.webp?v=3',n:'Räkna med duon',sub:'Matte',ic:'➕',dir:'rakna-med-duon'},
+ {k:'hkk',img:'../bilder/ikoner/hemkunskap.webp?v=7',n:'Smulle & Embrix i köket',sub:'Hemkunskap',ic:'🐻',dir:'smulle-och-embrix'},
+ {k:'spansk',img:'../bilder/ikoner/spanska.webp?v=7',n:'Lolo & Embrix: ¡Vamos!',sub:'Spanska',ic:'🦙',dir:'lolo-och-embrix'},
+ {k:'tyska',img:'../bilder/ikoner/tyska.webp?v=7',n:'Herr Uhu & Embrix',sub:'Tyska',ic:'🦉',dir:'herr-uhu-och-embrix'},
+ {k:'fransk',img:'../bilder/ikoner/franska.webp?v=7',n:'Pépin & Frostle i Paris',sub:'Franska',ic:'🐕',dir:'pepin-och-frostle'},
+ {k:'natur',img:'../bilder/ikoner/no.webp?v=7',n:'Axel & Frostle i labbet',sub:'NO',ic:'🦎',dir:'axel-och-frostle'},
+ {k:'teknik',img:'../bilder/ikoner/teknik.webp?v=7',n:'Bävis & Embrix bygger',sub:'Teknik',ic:'🦫',dir:'bavis-och-embrix'},
+ {k:'idrott',img:'../bilder/ikoner/idrott.webp?v=7',n:'Turbo & Frostle tränar',sub:'Idrott och hälsa',ic:'🦥',dir:'turbo-och-frostle'},
+ {k:'musik',img:'../bilder/ikoner/musik.webp?v=7',n:'Oktavia & Frostle spelar',sub:'Musik',ic:'🐙',dir:'oktavia-och-frostle'},
+ {k:'textil',img:'../bilder/ikoner/textilslojd.webp?v=7',n:'Ullis & Frostle syr',sub:'Textilslöjd',ic:'🐑',dir:'ullis-och-frostle'},
+ {k:'slojd',img:'../bilder/ikoner/tra-och-metallslojd.webp?v=7',n:'Hackis & Embrix i verkstaden',sub:'Trä- och metallslöjd',ic:'🐦',dir:'hackis-och-embrix'},
+ {k:'motiv',img:'../bilder/ikoner/motivation.webp?v=7',n:'Motivationslyftet med Gira',sub:'Motivationslyftet',ic:'🦒',dir:'motivationslyftet'}];
 const FAKT=[[0,'Inga'],[0.5,'Hälften'],[1,'Normalt'],[2,'Dubbelt'],[3,'Tredubbelt']];
 const KODTECKEN='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const nyKod=()=>Array.from(crypto.getRandomValues(new Uint32Array(6)),x=>KODTECKEN[x%KODTECKEN.length]).join('');
@@ -308,6 +319,10 @@ function render(){
   })});
 }
 function tid(s){if(!s)return'aldrig';const d=new Date(s);return d.toLocaleDateString('sv-SE',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})}
+function skrivSvar(d){const lp=d.lprog||{},namn=Object.fromEntries(rader().map(l=>[l.k,l]));let h='';
+ Object.keys(lp).filter(x=>/\.prog$/.test(x)).forEach(x=>{let p;try{p=JSON.parse(lp[x])}catch(e){return}const t=p&&p.t;if(!t||typeof t!=='object')return;
+  Object.entries(t).filter(([,v])=>v&&String(v).trim()).forEach(([id,v])=>{h+='<details class="ed-item" style="margin-top:8px"><summary><span>📝</span><span class="t">'+esc((namn[x.replace('.prog','')]||{}).n||x)+'</span><span class="n">'+esc(id)+'</span></summary><div class="ed-body" style="white-space:pre-wrap">'+esc(String(v))+'</div></details>'})});
+ return h?'<h4 style="margin:14px 0 4px">Skrivuppgifter</h4>'+h:''}
 function framsteg(k){const d=k.data||{},lk=d.lekt||{},namn=Object.fromEntries(rader().map(l=>[l.k,l]));
  const ov=Object.entries(lk).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
  const pass=(d.days||[]).reduce((n,x)=>n+((x.les||[]).filter(l=>!l.off).length),0);
@@ -315,7 +330,7 @@ function framsteg(k){const d=k.data||{},lk=d.lekt||{},namn=Object.fromEntries(ra
   '<div class="row" style="gap:18px;margin-top:8px"><span>🪙 <b>'+(+d.coins||0)+'</b> mynt</span><span>💎 <b>'+(+d.xp||0)+'</b> XP</span><span>📅 <b>'+pass+'</b> pass i schemat</span></div>'+
   '<p class="muted" style="margin-top:6px">Senast inloggad: '+tid(k.senast_inloggad)+' · Senast sparat: '+tid(k.data_uppdaterad)+'</p>'+
   (ov.length?'<table><tr><th>Övning</th><th>XP</th><th>Senast</th></tr>'+ov.map(([key,v])=>'<tr><td>'+esc((namn[key]||{}).n||key)+'</td><td>'+(+v.xp||0)+'</td><td>'+tid(v.t?new Date(v.t).toISOString():'')+'</td></tr>').join('')+'</table>':'<p class="muted">Eleven har inte gjort någon övning än.</p>')+
-  (!k.data?'<p class="muted">Eleven har inte loggat in än. Du kan lägga in schemat redan nu via knappen ovan.</p>':'')+'</div>'}
+  skrivSvar(d)+(!k.data?'<p class="muted">Eleven har inte loggat in än. Du kan lägga in schemat redan nu via knappen ovan.</p>':'')+'</div>'}
 async function andra(key,falt){
  const r=S.inst.find(i=>i.lektion===key)||{klass_kod:S.kod,lektion:key};
  try{const nr=await API.spara(Object.assign({},r,falt));S.inst=S.inst.filter(i=>i.lektion!==key).concat(nr);render();toast('Sparat')}catch(e){toast(felText(e),1);render()}
@@ -347,8 +362,8 @@ function hamtaStandard(l){
 /* ---------- redigeraren ---------- */
 const LBL={title:'Rubrik',name:'Namn',emoji:'Emoji',questions:'Frågor',qs:'Frågor',en:'Engelska meningen (rätt svar)',sv:'Svenska betydelsen',wrongEn:'Fel svar på engelska (ett per rad)',wrongSv:'Fel svar på svenska (ett per rad)',
  kind:'Typ',k:'Typ',answer:'Rätt mening',cue:'Uppmaning',tip:'Tips när man svarar fel',wrong:'Fel svar (ett per rad)',pics:'Bildstöd (emojis)',skill:'Färdighet',q:'Fråga',a:'Rätt svar',w:'Fel svar (ett per rad)',
- intro:'Introduktion',learn:'Förklaring',city:'Stad',country:'Land',flag:'Flagga',who:'Vem pratar',fact:'Fakta',sentence:'Mening',gap:'Ordet som saknas',words:'Ord (ett per rad)',options:'Alternativ (ett per rad)',hint:'Ledtråd',text:'Text',items:'Delar (en per rad)'};
-const TYP={choose:'Välj rätt mening',build:'Bygg meningen',gap:'Lucka',mc:'Flerval',tf:'Sant eller falskt',multi:'Välj alla som stämmer',order:'Lägg i rätt ordning',match:'Para ihop',num:'Skriv svaret',col:'Uppställning'};
+ intro:'Introduktion',learn:'Förklaring',city:'Stad',country:'Land',flag:'Flagga',who:'Vem pratar',fact:'Fakta',sentence:'Mening',gap:'Ordet som saknas',words:'Ord (ett per rad)',options:'Alternativ (ett per rad)',hint:'Ledtråd',text:'Text',items:'Delar (en per rad). Vid sortering: sak | grupp',pairs:'Par (vänster | höger, ett per rad)',groups:'Grupper (en per rad)',checklist:'Checklista (en per rad)',min:'Minsta antal ord',hint:'Ledtråd'};
+const TYP={choose:'Välj rätt mening',build:'Bygg meningen',gap:'Lucka',mc:'Flerval',tf:'Sant eller falskt',multi:'Välj alla som stämmer',order:'Lägg i rätt ordning',match:'Para ihop',num:'Skriv svaret',col:'Uppställning',sort:'Sortera',write:'Skriv själv'};
 const HIDE=new Set(['id','imageId','order','c','g','createdAt','updatedAt']);
 const LANG=new Set(['intro','learn','tip','cue','fact','text','q','en','sv','answer']);
 const rubrik=o=>o&&typeof o==='object'?(o.title||o.name||o.city||o.q||o.en||o.answer||o.sv||o.text||''):'';

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motivationslyftet med Gira – Skolleden</title>
+<link rel="icon" href="../../bilder/ikoner/motivation.webp?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor.css?v=1">
+<script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=5"></script>
+</head>
+<body>
+<header><span class="lg" id="lg" aria-hidden="true"></span><h1 id="rub"></h1><span class="chip" id="saldo" aria-label="Mynt">🪙</span><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main id="app"></main>
+<script>window.LEKTION = {
+ "key": "motiv",
+ "dir": "motivationslyftet",
+ "titel": "Motivationslyftet med Gira",
+ "amne": "Motivationslyftet",
+ "ikon": "../../bilder/ikoner/motivation.webp?v=7",
+ "figurer": {
+  "gira": {
+   "namn": "Gira",
+   "emoji": "🦒",
+   "farg": "#E9B44C",
+   "ratt": [
+    "Rätt! Jag visste att du kunde.",
+    "Precis så!",
+    "Fint tänkt!"
+   ],
+   "bild": "../../bilder/figurer/gira.jpg"
+  },
+  "embrix": {
+   "namn": "Embrix",
+   "emoji": "🔥",
+   "farg": "#FF7A3C",
+   "bild": "../../bilder/embrix.jpg",
+   "ratt": [
+    "Fräs, rätt!",
+    "Det sprakar av rätt svar!",
+    "Hett jobbat!"
+   ]
+  },
+  "frostle": {
+   "namn": "Frostle",
+   "emoji": "🐻‍❄️",
+   "farg": "#6FBDE0",
+   "bild": "../../bilder/frostle.jpg",
+   "ratt": [
+    "Hmpf. Rätt.",
+    "Iskallt rätt!",
+    "Okej, det där var bra."
+   ]
+  }
+ },
+ "hej": "Gira ser långt med sin långa hals. Med Embrix och Frostle pratar hon om styrkor, kompisar, känslor och att vara säker på nätet.",
+ "uppdrag": [
+  {
+   "id": "sjalvkansla",
+   "title": "Självkänsla och styrkor",
+   "emoji": "💛",
+   "who": "gira",
+   "intro": "Hej, jag heter Gira! Med min långa hals ser jag långt. Och jag ser att alla har styrkor, även du. Embrix och Frostle är väldigt olika, men båda är bra precis som de är.",
+   "questions": [
+    {
+     "k": "tf",
+     "q": "Självkänsla handlar om att tycka om sig själv som man är, inte bara för det man presterar.",
+     "a": true
+    },
+    {
+     "k": "multi",
+     "q": "Vilka är styrkor som en människa kan ha?",
+     "options": [
+      "Att vara snäll",
+      "Att inte ge upp",
+      "Att vara rolig",
+      "Att lyssna bra",
+      "Att vara kreativ"
+     ],
+     "a": [
+      "Att vara snäll",
+      "Att inte ge upp",
+      "Att vara rolig",
+      "Att lyssna bra",
+      "Att vara kreativ"
+     ],
+     "tip": "Alla är styrkor! Det finns många sätt att vara bra på."
+    },
+    {
+     "k": "mc",
+     "q": "Frostle säger: \"Jag är dålig på allt.\" Vad kan du säga för att hjälpa?",
+     "a": "Du är bra på att vara ärlig, och man kan bli bättre på saker genom att öva.",
+     "w": [
+      "Ja, det är du nog.",
+      "Strunta i det.",
+      "Det är inte mitt problem."
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad kan du säga till dig själv när något känns svårt?",
+     "a": "Jag kan inte det här än, men jag kan lära mig.",
+     "w": [
+      "Jag är värdelös.",
+      "Jag ger upp.",
+      "Alla andra är bättre."
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Hjälper eller stjälper tanken?",
+     "groups": [
+      "Hjälper mig",
+      "Stjälper mig"
+     ],
+     "items": [
+      "Jag klarade det där bra | Hjälper mig",
+      "Jag gör alltid fel | Stjälper mig",
+      "Misstag är ett sätt att lära sig | Hjälper mig",
+      "Ingen gillar mig | Stjälper mig",
+      "Jag får ta en paus och försöka igen | Hjälper mig",
+      "Jag borde inte ens försöka | Stjälper mig"
+     ]
+    },
+    {
+     "k": "write",
+     "q": "Skriv tre saker du är bra på eller gillar med dig själv",
+     "hint": "Det kan vara små saker, som att du är bra på att få andra att skratta.",
+     "checklist": [
+      "Minst tre saker",
+      "Ett exempel på när du visade en av dem"
+     ],
+     "min": 15
+    }
+   ]
+  },
+  {
+   "id": "kompisar",
+   "title": "Kompisar och känslor",
+   "emoji": "🤝",
+   "who": "embrix",
+   "intro": "Jag blir lätt arg och het. Frostle blir sur och kall. Men vi är bästa vänner ändå! Hur är man en bra kompis?",
+   "questions": [
+    {
+     "k": "multi",
+     "q": "Vad gör en bra kompis?",
+     "options": [
+      "Lyssnar",
+      "Håller det hen lovar",
+      "Pratar skit bakom ryggen",
+      "Säger förlåt efter att ha gjort fel",
+      "Bryr sig när du är ledsen",
+      "Bestämmer allt"
+     ],
+     "a": [
+      "Lyssnar",
+      "Håller det hen lovar",
+      "Säger förlåt efter att ha gjort fel",
+      "Bryr sig när du är ledsen"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Din kompis är tyst och ledsen. Vad kan du göra?",
+     "a": "Fråga hur hen mår och lyssna",
+     "w": [
+      "Låtsas att du inte ser",
+      "Skratta åt hen",
+      "Berätta för alla"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Embrix blir arg. Vad är ett bra sätt att lugna sig?",
+     "a": "Andas djupt och räkna till tio",
+     "w": [
+      "Kasta något",
+      "Skrika på någon",
+      "Slå i väggen"
+     ]
+    },
+    {
+     "k": "match",
+     "q": "Para ihop känslan med hur den kan kännas",
+     "pairs": [
+      "Glad | Det pirrar och man vill le",
+      "Arg | Det känns varmt och man knyter nävarna",
+      "Ledsen | Man känner sig tung och vill gråta",
+      "Nervös | Det fladdrar i magen",
+      "Stolt | Man känner att man har klarat något"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Det är okej att känna alla känslor, även ilska.",
+     "a": true,
+     "tip": "Alla känslor är okej. Det viktiga är vad man gör med dem."
+    },
+    {
+     "k": "mc",
+     "q": "Någon i klassen blir utfrusen. Vad kan du göra?",
+     "a": "Fråga om hen vill vara med, eller säga till en vuxen",
+     "w": [
+      "Göra som de andra",
+      "Filma det",
+      "Ingenting, det angår inte mig"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "internet",
+   "title": "Internetvett",
+   "emoji": "📱",
+   "who": "frostle",
+   "intro": "Hmpf. Jag har inte ens mobil. Men Gira säger att du ska kunna vara säker på nätet. Kör.",
+   "questions": [
+    {
+     "k": "multi",
+     "q": "Vad ska du INTE dela med okända på nätet?",
+     "options": [
+      "Din adress",
+      "Ditt lösenord",
+      "Ditt mobilnummer",
+      "Bilder på dig själv",
+      "Vilken skola du går på",
+      "Din favoritfärg"
+     ],
+     "a": [
+      "Din adress",
+      "Ditt lösenord",
+      "Ditt mobilnummer",
+      "Bilder på dig själv",
+      "Vilken skola du går på"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "En person du inte känner skriver och vill träffas. Vad gör du?",
+     "a": "Svarar inte och berättar för en vuxen du litar på",
+     "w": [
+      "Går dit själv",
+      "Ger hen din adress",
+      "Håller det hemligt"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Det man lägger ut på nätet kan finnas kvar för alltid, även om man raderar det.",
+     "a": true,
+     "tip": "Någon kan ha tagit en skärmdump."
+    },
+    {
+     "k": "mc",
+     "q": "Vad är ett starkt lösenord?",
+     "a": "Långt och svårt att gissa, gärna flera ord med siffror och tecken",
+     "w": [
+      "Ditt namn",
+      "123456",
+      "Ditt födelsedatum"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Någon skriver elaka kommentarer till dig. Vad är ett bra första steg?",
+     "a": "Spara bevis, blockera och berätta för en vuxen",
+     "w": [
+      "Skriva något elakt tillbaka",
+      "Radera allt och inte säga något",
+      "Tro att det är ditt fel"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Allt man läser på nätet är sant.",
+     "a": false,
+     "tip": "Kolla vem som har skrivit det och jämför med andra källor."
+    },
+    {
+     "k": "sort",
+     "q": "Är det okej att dela?",
+     "groups": [
+      "Okej",
+      "Inte okej"
+     ],
+     "items": [
+      "En bild på din teckning | Okej",
+      "En bild på en kompis utan att fråga | Inte okej",
+      "Ditt lösenord | Inte okej",
+      "Ett tips om en bra bok | Okej",
+      "Din hemadress | Inte okej",
+      "Ett grattis till en kompis | Okej"
+     ]
+    }
+   ]
+  }
+ ]
+};</script>
+<script src="../motor.js?v=1"></script>
+</body>
+</html>

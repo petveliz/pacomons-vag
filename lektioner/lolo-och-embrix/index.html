@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lolo &amp; Embrix: ¡Vamos! – Skolleden</title>
+<link rel="icon" href="../../bilder/ikoner/spanska.webp?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor.css?v=1">
+<script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=5"></script>
+</head>
+<body>
+<header><span class="lg" id="lg" aria-hidden="true"></span><h1 id="rub"></h1><span class="chip" id="saldo" aria-label="Mynt">🪙</span><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main id="app"></main>
+<script>window.LEKTION = {
+ "key": "spansk",
+ "dir": "lolo-och-embrix",
+ "titel": "Lolo & Embrix: ¡Vamos!",
+ "amne": "Spanska",
+ "ikon": "../../bilder/ikoner/spanska.webp?v=7",
+ "figurer": {
+  "lolo": {
+   "namn": "Lolo",
+   "emoji": "🦙",
+   "farg": "#E8A93E",
+   "ratt": [
+    "¡Muy bien!",
+    "¡Perfecto!",
+    "¡Sí, correcto!"
+   ],
+   "bild": "../../bilder/figurer/lolo.jpg"
+  },
+  "embrix": {
+   "namn": "Embrix",
+   "emoji": "🔥",
+   "farg": "#FF7A3C",
+   "bild": "../../bilder/embrix.jpg",
+   "ratt": [
+    "Fräs, rätt!",
+    "Det sprakar av rätt svar!",
+    "Hett jobbat!"
+   ]
+  }
+ },
+ "hej": "Lolo tar med Embrix på resa genom Spanien. Hälsa, räkna och beställ mat på spanska!",
+ "uppdrag": [
+  {
+   "id": "saludos",
+   "title": "Hälsa och presentera dig",
+   "emoji": "👋",
+   "who": "lolo",
+   "intro": "¡Hola! Jag heter Lolo. Följ med mig och Embrix till Spanien! Vi börjar med att hälsa.",
+   "questions": [
+    {
+     "k": "mc",
+     "q": "Vad betyder \"¡Hola!\"?",
+     "a": "Hej",
+     "w": [
+      "Hejdå",
+      "Tack",
+      "Förlåt"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Hur säger du \"Jag heter Sara\"?",
+     "a": "Me llamo Sara.",
+     "w": [
+      "Yo tengo Sara.",
+      "Soy de Sara.",
+      "Hola Sara."
+     ]
+    },
+    {
+     "k": "match",
+     "q": "Para ihop",
+     "pairs": [
+      "Buenos días | God morgon",
+      "Buenas noches | God natt",
+      "Adiós | Hejdå",
+      "Gracias | Tack",
+      "Por favor | Snälla",
+      "¿Qué tal? | Hur är läget?"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Någon frågar \"¿Cómo te llamas?\". Vad frågar de?",
+     "a": "Vad heter du?",
+     "w": [
+      "Hur gammal är du?",
+      "Var bor du?",
+      "Hur mår du?"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Någon frågar \"¿De dónde eres?\". Vad svarar du?",
+     "a": "Soy de Suecia.",
+     "w": [
+      "Tengo trece años.",
+      "Me llamo Lolo.",
+      "Muy bien, gracias."
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "\"Tengo catorce años\" betyder \"Jag är fjorton år\".",
+     "a": true,
+     "tip": "På spanska säger man ordagrant \"jag har fjorton år\"."
+    }
+   ]
+  },
+  {
+   "id": "numeros",
+   "title": "Siffror och färger",
+   "emoji": "🎨",
+   "who": "embrix",
+   "intro": "Embrix här! Lolo har lärt mig räkna på spanska. Uno, dos, tres… Nu är det din tur!",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop siffran med ordet",
+     "pairs": [
+      "uno | 1",
+      "dos | 2",
+      "tres | 3",
+      "cinco | 5",
+      "diez | 10",
+      "veinte | 20"
+     ]
+    },
+    {
+     "k": "order",
+     "q": "Räkna från minst till störst",
+     "items": [
+      "uno",
+      "cuatro",
+      "siete",
+      "nueve",
+      "doce",
+      "quince"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vilken färg är \"rojo\"?",
+     "a": "Röd",
+     "w": [
+      "Gul",
+      "Blå",
+      "Grön"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Hur säger man \"blå\" på spanska?",
+     "a": "azul",
+     "w": [
+      "verde",
+      "amarillo",
+      "negro"
+     ]
+    },
+    {
+     "k": "multi",
+     "q": "Vilka ord är färger?",
+     "options": [
+      "verde",
+      "blanco",
+      "perro",
+      "amarillo",
+      "casa",
+      "negro"
+     ],
+     "a": [
+      "verde",
+      "blanco",
+      "amarillo",
+      "negro"
+     ],
+     "tip": "Perro betyder hund och casa betyder hus."
+    },
+    {
+     "k": "mc",
+     "q": "Hur skriver man 15 på spanska?",
+     "a": "quince",
+     "w": [
+      "cinco",
+      "cincuenta",
+      "catorce"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "comida",
+   "title": "Mat på café",
+   "emoji": "🥘",
+   "who": "lolo",
+   "intro": "¡Tengo hambre! Jag är hungrig! Vi går till ett café i Madrid och beställer.",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop",
+     "pairs": [
+      "el agua | vattnet",
+      "el pan | brödet",
+      "la manzana | äpplet",
+      "el queso | osten",
+      "el pollo | kycklingen",
+      "la leche | mjölken"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Hur beställer du en läsk artigt?",
+     "a": "Un refresco, por favor.",
+     "w": [
+      "Un refresco, adiós.",
+      "Refresco, hola.",
+      "Un refresco, de nada."
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad betyder \"La cuenta, por favor\"?",
+     "a": "Notan, tack",
+     "w": [
+      "Menyn, tack",
+      "Ett bord, tack",
+      "Mer vatten, tack"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "\"Me gusta el chocolate\" betyder \"Jag gillar choklad\".",
+     "a": true
+    },
+    {
+     "k": "mc",
+     "q": "Vilket ord betyder \"frukost\"?",
+     "a": "el desayuno",
+     "w": [
+      "la cena",
+      "el almuerzo",
+      "la merienda"
+     ],
+     "tip": "La cena är middag och el almuerzo är lunch."
+    },
+    {
+     "k": "write",
+     "q": "Skriv en kort presentation av dig själv på spanska",
+     "hint": "Använd till exempel Me llamo…, Tengo … años, Soy de… och Me gusta…",
+     "checklist": [
+      "Vad du heter",
+      "Hur gammal du är",
+      "Var du kommer ifrån",
+      "Något du gillar (Me gusta…)"
+     ],
+     "min": 10
+    }
+   ]
+  }
+ ]
+};</script>
+<script src="../motor.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bävis &amp; Embrix bygger – Skolleden</title>
+<link rel="icon" href="../../bilder/ikoner/teknik.webp?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor.css?v=1">
+<script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=5"></script>
+</head>
+<body>
+<header><span class="lg" id="lg" aria-hidden="true"></span><h1 id="rub"></h1><span class="chip" id="saldo" aria-label="Mynt">🪙</span><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main id="app"></main>
+<script>window.LEKTION = {
+ "key": "teknik",
+ "dir": "bavis-och-embrix",
+ "titel": "Bävis & Embrix bygger",
+ "amne": "Teknik",
+ "ikon": "../../bilder/ikoner/teknik.webp?v=7",
+ "figurer": {
+  "bavis": {
+   "namn": "Bävis",
+   "emoji": "🦫",
+   "farg": "#A7825A",
+   "ratt": [
+    "Rätt konstruerat!",
+    "Klockrent!",
+    "Det håller!"
+   ],
+   "bild": "../../bilder/figurer/bavis.jpg"
+  },
+  "embrix": {
+   "namn": "Embrix",
+   "emoji": "🔥",
+   "farg": "#FF7A3C",
+   "bild": "../../bilder/embrix.jpg",
+   "ratt": [
+    "Fräs, rätt!",
+    "Det sprakar av rätt svar!",
+    "Hett jobbat!"
+   ]
+  }
+ },
+ "hej": "Bävis är en ingenjörsbäver som bygger allt. Embrix bidrar med energi, men får inte komma för nära träet!",
+ "uppdrag": [
+  {
+   "id": "konstruktion",
+   "title": "Starka konstruktioner",
+   "emoji": "🌉",
+   "who": "bavis",
+   "intro": "Tjena! Jag är Bävis, ingenjörsbäver. Jag bygger dammar, broar och allt möjligt. Embrix hjälper till, men får inte komma nära träet…",
+   "questions": [
+    {
+     "k": "mc",
+     "q": "Vilken form är stabilast och används mycket i broar och lyftkranar?",
+     "a": "Triangeln",
+     "w": [
+      "Kvadraten",
+      "Cirkeln",
+      "Rektangeln"
+     ],
+     "tip": "En triangel går inte att trycka snett. Därför byggs fackverk av trianglar.",
+     "emoji": "🏗️"
+    },
+    {
+     "k": "match",
+     "q": "Para ihop brotypen med beskrivningen",
+     "pairs": [
+      "Balkbro | En rak balk vilar på stöd",
+      "Hängbro | Vägbanan hänger i kablar från höga torn",
+      "Bågbro | En böjd form för ner kraften i stöden",
+      "Klaffbro | Kan öppnas så att båtar kommer förbi"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Wellpapp är stark för att den har ett vågigt lager i mitten.",
+     "a": true
+    },
+    {
+     "k": "mc",
+     "q": "Vad kallas ett material som leder elektricitet bra?",
+     "a": "Ledare",
+     "w": [
+      "Isolator",
+      "Magnet",
+      "Batteri"
+     ]
+    },
+    {
+     "k": "sort",
+     "q": "Leder materialet ström eller inte?",
+     "groups": [
+      "Leder ström",
+      "Isolerar"
+     ],
+     "items": [
+      "Koppar | Leder ström",
+      "Plast | Isolerar",
+      "Aluminiumfolie | Leder ström",
+      "Trä | Isolerar",
+      "Gummi | Isolerar",
+      "Järnspik | Leder ström"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "el",
+   "title": "Ström och kretsar",
+   "emoji": "💡",
+   "who": "embrix",
+   "intro": "Jag är full av energi! Men el är en annan sorts energi. Kan du få lampan att lysa?",
+   "questions": [
+    {
+     "k": "mc",
+     "q": "Vad behövs för att en lampa ska lysa i en enkel krets?",
+     "a": "Batteri, lampa och sladdar i en sluten krets",
+     "w": [
+      "Bara en lampa",
+      "Ett batteri utan sladdar",
+      "Två lampor och ingen ström"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Strömmen kan gå runt även om kretsen är bruten.",
+     "a": false,
+     "tip": "Kretsen måste vara sluten. En strömbrytare fungerar genom att bryta kretsen."
+    },
+    {
+     "k": "match",
+     "q": "Para ihop delen med vad den gör",
+     "pairs": [
+      "Batteri | Ger energi",
+      "Strömbrytare | Slår på och av",
+      "Lampa | Ger ljus",
+      "Sladd | Leder strömmen"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad mäts i volt (V)?",
+     "a": "Spänning",
+     "w": [
+      "Effekt",
+      "Ström",
+      "Vikt"
+     ],
+     "tip": "Ström mäts i ampere (A) och effekt i watt (W)."
+    },
+    {
+     "k": "multi",
+     "q": "Vilka energikällor är förnybara?",
+     "options": [
+      "Sol",
+      "Vind",
+      "Vatten",
+      "Olja",
+      "Kol",
+      "Naturgas"
+     ],
+     "a": [
+      "Sol",
+      "Vind",
+      "Vatten"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad är en LED-lampa bra på jämfört med en gammal glödlampa?",
+     "a": "Den drar mycket mindre el",
+     "w": [
+      "Den blir varmare",
+      "Den lyser bara blått",
+      "Den behöver ingen ström"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vardag",
+   "title": "Teknik i vardagen",
+   "emoji": "⚙️",
+   "who": "bavis",
+   "intro": "Teknik är allt människor har hittat på för att lösa problem. Även en dragkedja!",
+   "questions": [
+    {
+     "k": "order",
+     "q": "Lägg uppfinningarna i ordning, från äldst till nyast",
+     "items": [
+      "Hjulet",
+      "Boktryckarkonsten",
+      "Ångmaskinen",
+      "Telefonen",
+      "Internet",
+      "Smarttelefonen"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vilken mekanism hjälper dig att lyfta något tungt med liten kraft?",
+     "a": "Hävstång",
+     "w": [
+      "Dragkedja",
+      "Magnet",
+      "Spegel"
+     ]
+    },
+    {
+     "k": "match",
+     "q": "Para ihop mekanismen med ett exempel",
+     "pairs": [
+      "Kugghjul | Cykelns växlar",
+      "Hävstång | En kofot eller gungbräda",
+      "Hjul och axel | En skottkärra",
+      "Lutande plan | En ramp"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Ett tekniskt system består av delar som samverkar, till exempel en cykel.",
+     "a": true
+    },
+    {
+     "k": "mc",
+     "q": "Vad är en prototyp?",
+     "a": "En första testversion av en produkt",
+     "w": [
+      "En färdig produkt i butik",
+      "En sorts robot",
+      "En ritning av ett hus"
+     ]
+    },
+    {
+     "k": "write",
+     "q": "Uppfinn något! Beskriv en sak som löser ett problem du har i vardagen",
+     "hint": "Det får gärna vara lite galet, men tänk på hur det skulle fungera.",
+     "checklist": [
+      "Vilket problem den löser",
+      "Hur den ser ut",
+      "Vilket material den är gjord av",
+      "Hur den fungerar"
+     ],
+     "min": 25
+    }
+   ]
+  }
+ ]
+};</script>
+<script src="../motor.js?v=1"></script>
+</body>
+</html>

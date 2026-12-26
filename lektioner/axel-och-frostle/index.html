@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Axel &amp; Frostle i labbet – Skolleden</title>
+<link rel="icon" href="../../bilder/ikoner/no.webp?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor.css?v=1">
+<script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=5"></script>
+</head>
+<body>
+<header><span class="lg" id="lg" aria-hidden="true"></span><h1 id="rub"></h1><span class="chip" id="saldo" aria-label="Mynt">🪙</span><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main id="app"></main>
+<script>window.LEKTION = {
+ "key": "natur",
+ "dir": "axel-och-frostle",
+ "titel": "Axel & Frostle i labbet",
+ "amne": "NO",
+ "ikon": "../../bilder/ikoner/no.webp?v=7",
+ "figurer": {
+  "axel": {
+   "namn": "Axel",
+   "emoji": "🦎",
+   "farg": "#F08DB0",
+   "ratt": [
+    "Bubblande rätt!",
+    "Vetenskapligt korrekt!",
+    "Rätt! Mina gälar viftar av glädje."
+   ],
+   "bild": "../../bilder/figurer/axel.jpg"
+  },
+  "frostle": {
+   "namn": "Frostle",
+   "emoji": "🐻‍❄️",
+   "farg": "#6FBDE0",
+   "bild": "../../bilder/frostle.jpg",
+   "ratt": [
+    "Hmpf. Rätt.",
+    "Iskallt rätt!",
+    "Okej, det där var bra."
+   ]
+  }
+ },
+ "hej": "Axel är en axolotl med labbrock och Frostle är nästan gjord av is. Utforska vatten, kroppen och naturen!",
+ "uppdrag": [
+  {
+   "id": "materia",
+   "title": "Is, vatten och ånga",
+   "emoji": "🧊",
+   "who": "frostle",
+   "intro": "Hmpf. Jag är nästan gjord av is. Axel säger att vatten kan vara is, vatten och ånga. Det vet jag ju redan.",
+   "questions": [
+    {
+     "k": "order",
+     "q": "Is värms upp. Lägg formerna i rätt ordning",
+     "items": [
+      "Is (fast form)",
+      "Vatten (flytande form)",
+      "Vattenånga (gasform)"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vid vilken temperatur fryser vatten till is?",
+     "a": "0 °C",
+     "w": [
+      "10 °C",
+      "−18 °C",
+      "100 °C"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vid vilken temperatur kokar vatten vid vanligt lufttryck?",
+     "a": "100 °C",
+     "w": [
+      "50 °C",
+      "80 °C",
+      "200 °C"
+     ]
+    },
+    {
+     "k": "match",
+     "q": "Para ihop ordet med förklaringen",
+     "pairs": [
+      "Smälta | Fast blir flytande",
+      "Frysa | Flytande blir fast",
+      "Avdunsta | Flytande blir gas",
+      "Kondensera | Gas blir flytande"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Is flyter på vatten.",
+     "a": true,
+     "tip": "Is har lägre densitet än vatten, alltså är den lite \"lättare\". Därför flyter isberg."
+    },
+    {
+     "k": "sort",
+     "q": "Vilken form har sakerna i rumstemperatur?",
+     "groups": [
+      "Fast",
+      "Flytande",
+      "Gas"
+     ],
+     "items": [
+      "Sten | Fast",
+      "Mjölk | Flytande",
+      "Luft | Gas",
+      "Trä | Fast",
+      "Olja | Flytande",
+      "Syrgas | Gas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kroppen",
+   "title": "Människokroppen",
+   "emoji": "❤️",
+   "who": "axel",
+   "intro": "Hej! Jag är Axel, en axolotl. Jag kan faktiskt få nya ben om jag tappar ett! Människor kan inte det, men er kropp är ändå supercool.",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop organet med vad det gör",
+     "pairs": [
+      "Hjärtat | Pumpar runt blodet",
+      "Lungorna | Tar upp syre från luften",
+      "Magsäcken | Bryter ner maten",
+      "Hjärnan | Styr kroppen och tänker",
+      "Skelettet | Håller upp kroppen"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Ungefär hur många ben finns det i en vuxen människas kropp?",
+     "a": "Cirka 200",
+     "w": [
+      "Cirka 50",
+      "Cirka 1 000",
+      "Cirka 20"
+     ],
+     "tip": "En vuxen har 206 ben.",
+     "emoji": "🦴"
+    },
+    {
+     "k": "mc",
+     "q": "Vilken gas andas vi ut mer av än vi andas in?",
+     "a": "Koldioxid",
+     "w": [
+      "Syre",
+      "Kväve",
+      "Helium"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Hjärtat är en muskel.",
+     "a": true
+    },
+    {
+     "k": "order",
+     "q": "Lägg i ordning: vägen maten tar genom kroppen",
+     "items": [
+      "Munnen",
+      "Matstrupen",
+      "Magsäcken",
+      "Tunntarmen",
+      "Tjocktarmen"
+     ]
+    },
+    {
+     "k": "multi",
+     "q": "Vilka hör till de fem sinnena?",
+     "options": [
+      "Syn",
+      "Hörsel",
+      "Smak",
+      "Lukt",
+      "Känsel",
+      "Minne",
+      "Fantasi"
+     ],
+     "a": [
+      "Syn",
+      "Hörsel",
+      "Smak",
+      "Lukt",
+      "Känsel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "natur",
+   "title": "Djur och natur",
+   "emoji": "🌱",
+   "who": "axel",
+   "intro": "Nu tittar vi på naturen. Vem äter vem? Och vad behöver växter?",
+   "questions": [
+    {
+     "k": "multi",
+     "q": "Vad behöver en växt för att göra fotosyntes?",
+     "options": [
+      "Solljus",
+      "Vatten",
+      "Koldioxid",
+      "Socker",
+      "Mörker",
+      "Syre"
+     ],
+     "a": [
+      "Solljus",
+      "Vatten",
+      "Koldioxid"
+     ],
+     "tip": "Växten tillverkar socker och syre av solljus, vatten och koldioxid."
+    },
+    {
+     "k": "order",
+     "q": "Lägg näringskedjan i Östersjön i rätt ordning",
+     "items": [
+      "Alger",
+      "Djurplankton",
+      "Strömming",
+      "Säl"
+     ],
+     "tip": "Algerna äts av djurplankton, som äts av strömming, som äts av sälen."
+    },
+    {
+     "k": "sort",
+     "q": "Är djuret ett däggdjur, en fågel eller en fisk?",
+     "groups": [
+      "Däggdjur",
+      "Fågel",
+      "Fisk"
+     ],
+     "items": [
+      "Val | Däggdjur",
+      "Fladdermus | Däggdjur",
+      "Pingvin | Fågel",
+      "Lunnefågel | Fågel",
+      "Gädda | Fisk",
+      "Haj | Fisk"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Axolotler är fiskar.",
+     "a": false,
+     "tip": "Jag är ett groddjur, en sorts salamander, precis som grodor och salamandrar!"
+    },
+    {
+     "k": "mc",
+     "q": "Vad kallas djur som bara äter växter?",
+     "a": "Växtätare",
+     "w": [
+      "Rovdjur",
+      "Allätare",
+      "Asätare"
+     ]
+    },
+    {
+     "k": "write",
+     "q": "Välj ett djur och beskriv det",
+     "hint": "Det kan vara ett husdjur, ett djur i svensk natur eller ett exotiskt djur.",
+     "checklist": [
+      "Vilken djurgrupp det tillhör",
+      "Var det lever",
+      "Vad det äter",
+      "Något coolt om djuret"
+     ],
+     "min": 25
+    }
+   ]
+  }
+ ]
+};</script>
+<script src="../motor.js?v=1"></script>
+</body>
+</html>

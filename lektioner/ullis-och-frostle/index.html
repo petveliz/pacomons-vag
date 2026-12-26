@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ullis &amp; Frostle syr – Skolleden</title>
+<link rel="icon" href="../../bilder/ikoner/textilslojd.webp?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../motor.css?v=1">
+<script src="../../pv-config.js?v=2"></script><script src="../../klass.js?v=5"></script>
+</head>
+<body>
+<header><span class="lg" id="lg" aria-hidden="true"></span><h1 id="rub"></h1><span class="chip" id="saldo" aria-label="Mynt">🪙</span><a class="chip" id="hem" href="../../">🏠 Skolleden</a></header>
+<main id="app"></main>
+<script>window.LEKTION = {
+ "key": "textil",
+ "dir": "ullis-och-frostle",
+ "titel": "Ullis & Frostle syr",
+ "amne": "Textilslöjd",
+ "ikon": "../../bilder/ikoner/textilslojd.webp?v=7",
+ "figurer": {
+  "ullis": {
+   "namn": "Ullis",
+   "emoji": "🐑",
+   "farg": "#EBA5C6",
+   "ratt": [
+    "Bäää-ra jobbat!",
+    "Snyggt sytt!",
+    "Rätt, maskan sitter!"
+   ],
+   "bild": "../../bilder/figurer/ullis.jpg"
+  },
+  "frostle": {
+   "namn": "Frostle",
+   "emoji": "🐻‍❄️",
+   "farg": "#6FBDE0",
+   "bild": "../../bilder/frostle.jpg",
+   "ratt": [
+    "Hmpf. Rätt.",
+    "Iskallt rätt!",
+    "Okej, det där var bra."
+   ]
+  }
+ },
+ "hej": "Ullis är ett får vars ull blir garn. Frostle behöver en mössa (fast han säger att han inte fryser). Lär dig textilslöjd!",
+ "uppdrag": [
+  {
+   "id": "redskap",
+   "title": "Redskapen i textilsalen",
+   "emoji": "✂️",
+   "who": "ullis",
+   "intro": "Bäää-hej! Jag är Ullis. Min ull blir garn, och garn blir tröjor. Frostle behöver en mössa, så vi kör!",
+   "questions": [
+    {
+     "k": "match",
+     "q": "Para ihop redskapet med vad det används till",
+     "pairs": [
+      "Symaskin | Syr snabba och raka sömmar",
+      "Tygsax | Klipper tyg",
+      "Knappnål | Håller ihop tyget innan man syr",
+      "Måttband | Mäter",
+      "Sprättare | Tar bort fel stygn"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Man kan gärna klippa papper med tygsaxen.",
+     "a": false,
+     "tip": "Papper gör saxen slö. Använd tygsaxen bara till tyg."
+    },
+    {
+     "k": "mc",
+     "q": "Vad är en sömsmån?",
+     "a": "Kanten mellan sömmen och tygets kant",
+     "w": [
+      "En sorts knapp",
+      "Ett broderimönster",
+      "En sorts tyg"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad använder man för att virka?",
+     "a": "Virknål",
+     "w": [
+      "Stickor",
+      "Symaskin",
+      "Vävstol"
+     ],
+     "emoji": "🧶"
+    },
+    {
+     "k": "mc",
+     "q": "Varför stryker man tyget innan man syr?",
+     "a": "Tyget blir slätt, så det blir lättare att mäta och sy rakt",
+     "w": [
+      "Så att tyget krymper",
+      "Så att färgen försvinner",
+      "Det gör ingen skillnad"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "material",
+   "title": "Fibrer och material",
+   "emoji": "🧶",
+   "who": "frostle",
+   "intro": "Hmpf. Ullis säger att ull håller värmen. Jag behöver ingen värme. Men okej, vi lär oss om material.",
+   "questions": [
+    {
+     "k": "sort",
+     "q": "Kommer fibern från en växt, ett djur eller är den konstgjord?",
+     "groups": [
+      "Växt",
+      "Djur",
+      "Konstgjord"
+     ],
+     "items": [
+      "Bomull | Växt",
+      "Lin | Växt",
+      "Ull | Djur",
+      "Silke | Djur",
+      "Polyester | Konstgjord",
+      "Akryl | Konstgjord"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Varför håller ull värmen bra?",
+     "a": "Fibrerna är krusiga och håller kvar luft",
+     "w": [
+      "Ull är alltid tjock",
+      "Ull är gjord av plast",
+      "Ull värms upp av sig själv"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Det går åt mycket vatten för att odla bomull.",
+     "a": true,
+     "tip": "Därför är det smart att laga, återanvända och köpa second hand."
+    },
+    {
+     "k": "multi",
+     "q": "Vad kan du göra för att kläderna ska hålla längre?",
+     "options": [
+      "Laga hål",
+      "Tvätta enligt tvättrådet på lappen",
+      "Sy fast knappar som trillat av",
+      "Slänga plagget vid första fläcken",
+      "Tvätta allt i 90 grader"
+     ],
+     "a": [
+      "Laga hål",
+      "Tvätta enligt tvättrådet på lappen",
+      "Sy fast knappar som trillat av"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad betyder det att köpa second hand?",
+     "a": "Att köpa något som är begagnat",
+     "w": [
+      "Att köpa två av samma",
+      "Att köpa något på rea",
+      "Att köpa med vänster hand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "projekt",
+   "title": "Planera ett projekt",
+   "emoji": "📐",
+   "who": "ullis",
+   "intro": "Nu ska vi planera ett eget slöjdprojekt, precis som i slöjdsalen.",
+   "questions": [
+    {
+     "k": "order",
+     "q": "Lägg arbetsprocessen i rätt ordning",
+     "items": [
+      "Idé och inspiration",
+      "Skiss och planering",
+      "Tillverkning (sy, sticka eller virka)",
+      "Utvärdering"
+     ]
+    },
+    {
+     "k": "mc",
+     "q": "Vad är en skiss?",
+     "a": "En enkel teckning av idén",
+     "w": [
+      "Ett färdigt plagg",
+      "En sorts tråd",
+      "Ett tygprov"
+     ]
+    },
+    {
+     "k": "tf",
+     "q": "Man ska mäta två gånger och klippa en gång.",
+     "a": true,
+     "tip": "Ett gammalt slöjdtips som sparar mycket tyg!"
+    },
+    {
+     "k": "mc",
+     "q": "Vad är ett mönster i textilslöjd?",
+     "a": "En mall som visar hur tygbitarna ska klippas",
+     "w": [
+      "Bara en dekoration",
+      "En sorts tråd",
+      "En del av symaskinen"
+     ]
+    },
+    {
+     "k": "write",
+     "q": "Planera ett eget textilprojekt",
+     "hint": "Det kan vara en mössa, en kudde, en väska, en pennfodral eller något helt eget.",
+     "checklist": [
+      "Vad du vill göra",
+      "Vilket material du behöver",
+      "Vilka redskap du ska använda",
+      "Arbetsstegen i ordning"
+     ],
+     "min": 25
+    }
+   ]
+  }
+ ]
+};</script>
+<script src="../motor.js?v=1"></script>
+</body>
+</html>
