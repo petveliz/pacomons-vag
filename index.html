@@ -502,7 +502,7 @@ const S={role:null,sel:0,card:'embrix',ptab:'schema',pday:0};
 const WD_NAMES=['Måndag','Tisdag','Onsdag','Torsdag','Fredag'];
 /* Ämnen och deras ikoner (bilder/ikoner/<namn>.webp); Rast har en egen ritad ikon */
 const AMNEN={'Hemkunskap':'hemkunskap','Matte':'matte','Svenska':'svenska','Studion':'studion','Engelska':'engelska','NO':'no','SO':'so','Geografi':'so','Idrott och hälsa':'idrott','Textilslöjd':'textilslojd','Trä- och metallslöjd':'tra-och-metallslojd','Musik':'musik','Spanska':'spanska','Tyska':'tyska','Franska':'franska','Extra svenska':'extra-svenska','Modersmål':'modersmal','Lunch':'lunch','Teknik':'teknik'};
-const ikon=k=>'<img src="bilder/ikoner/'+esc(k)+'.webp?v=5" alt="" loading="lazy">';
+const ikon=k=>'<img src="bilder/ikoner/'+esc(k)+'.webp?v=6" alt="" loading="lazy">';
 const isRast=s=>s.n==='Rast';
 const icFor=s=>ikon(isRast(s)?'rast':AMNEN[s.n]||'studion');
 
@@ -608,10 +608,10 @@ function utloggad(msg){if(MODE==='elev'){PVK.elev.loggaUt();rensaElev()}MODE=LIV
  location.hash='logga-in';route();if(msg)$('loginMsg').textContent=msg}
 /* övningarna: egna sidor under lektioner/, kopplade till ämnena */
 const LEKT=[
- {k:'cato',img:'bilder/ikon-cato.webp?v=5',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
- {k:'paco',img:'bilder/ikon-paco.webp?v=5',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
- {k:'resa',img:'bilder/ikon-resa.webp?v=5',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
- {k:'matte',img:'bilder/ikon-matte.webp?v=5',n:'Räkna med duon',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-duon/'}];
+ {k:'cato',img:'bilder/ikon-cato.webp?v=6',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
+ {k:'paco',img:'bilder/ikon-paco.webp?v=6',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
+ {k:'resa',img:'bilder/ikon-resa.webp?v=6',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
+ {k:'matte',img:'bilder/ikon-matte.webp?v=6',n:'Räkna med duon',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-duon/'}];
 const LEKT_SUB={Engelska:'cato',Svenska:'paco',Geografi:'resa',SO:'resa',Matte:'matte'};
 const L_SALT='skolleden-26',h3=s=>{let h=5381;for(const ch of s)h=(((h<<5)+h)^ch.charCodeAt(0))>>>0;return ('000'+h.toString(36)).slice(-3)};
 if(D.links&&D.links.Matte==='https://nomp.se')delete D.links.Matte;
