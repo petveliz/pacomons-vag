@@ -84,6 +84,8 @@ td,th{padding:8px;border-bottom:1px solid var(--edge);text-align:left;font-size:
 </head>
 <body>
 <header><img src="../bilder/frostle.jpg" alt=""><h1>Skolleden <small>Lärarpanel</small></h1><span class="who" id="who"></span><button class="btn sm ghost hide" id="ut">Logga ut</button></header>
+<div class="demo" id="kopia" style="display:none">Du är i en kopia av lärarpanelen, och här går det inte att spara något. <a href="https://skolleden.com/lararpanel/" target="_blank" rel="noopener" style="color:inherit;font-weight:800">Öppna skolleden.com/lararpanel</a></div>
+<script>if(!/(^|\.)skolleden\.com$/.test(location.hostname)&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.getElementById('kopia').style.display='block'</script>
 <div class="demo hide" id="demo">Demoläge: databasen är inte kopplad än. Allt du gör sparas bara i den här webbläsaren. Logga in som eleven i Skolleden i samma webbläsare för att prova.</div>
 <main id="app"></main>
 <iframe id="exp" title="" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;width:400px;height:300px;border:0"></iframe>
@@ -205,7 +207,9 @@ const API={
   const {error}=await sb.from('larare').update({godkand:ja}).eq('id',id);if(error)throw error;
  }
 };
+const PA_SKOLLEDEN=/(^|\.)skolleden\.com$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const felText=e=>{const m=String(e&&e.message||e);
+ if(!PA_SKOLLEDEN&&!/losen_kort|upptaget|Användarnamnet/.test(m))return 'Det här fungerar bara på skolleden.com/lararpanel. Du är i en kopia av sidan. Öppna skolleden.com/lararpanel och försök där.';
  if(/Invalid login/i.test(m))return 'Fel e-postadress eller lösenord.';
  if(/Email not confirmed/i.test(m))return 'Du behöver först klicka på länken i mejlet vi skickade.';
  if(/already registered/i.test(m))return 'Det finns redan ett konto med den e-postadressen. Logga in i stället.';
