@@ -460,9 +460,23 @@ dialog.pop::backdrop{background:rgba(12,8,28,.7);backdrop-filter:blur(4px)}
 .row img,.wl img{box-shadow:0 0 0 2px #FFE8C7;object-fit:contain}
 .ovn a .oi{box-shadow:0 0 0 2px #FFE8C7}
 .oi img{object-fit:contain}
-.stop,.stop.home{border-radius:50%!important}
+.stop,.stop.home{border-radius:24%!important}
 .stop>img{border-radius:0;filter:none!important}
 .row img,.wl img{border-radius:0!important;box-shadow:none!important}
+.stop .fx,.oi .fx{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
+.stop>img{z-index:1}
+.oi>img{position:relative;z-index:1}
+.stop .fx.eld,.oi .fx.eld{left:-14%;right:-14%;top:-46%;height:62%;background-image:url(bilder/fx/eld.svg);z-index:0;transform-origin:50% 100%;animation:fxFlamma 1.1s ease-in-out infinite alternate}
+.stop .fx.sno,.oi .fx.sno{left:2%;right:2%;top:-9%;height:24%;background-image:url(bilder/fx/sno.svg);z-index:2}
+.stop .fx.tapp,.oi .fx.tapp{left:6%;right:6%;bottom:-20%;height:30%;background-image:url(bilder/fx/istappar.svg);z-index:2}
+.stop.fx-eld{filter:drop-shadow(0 0 8px rgba(255,130,50,.85));animation:fxGlod 1.6s ease-in-out infinite alternate}
+.stop.fx-is{filter:drop-shadow(0 0 7px rgba(150,215,255,.85))}
+.stop.fx-eld.fx-is{filter:drop-shadow(0 0 7px rgba(255,140,60,.7)) drop-shadow(0 0 6px rgba(150,215,255,.7))}
+.oi{position:relative;overflow:visible!important}
+.oi .fx.eld{top:-40%}
+@keyframes fxFlamma{0%{transform:scaleY(.9) scaleX(1.02)}50%{transform:scaleY(1.08) scaleX(.97)}100%{transform:scaleY(.95) scaleX(1.03)}}
+@keyframes fxGlod{from{filter:drop-shadow(0 0 6px rgba(255,130,50,.7))}to{filter:drop-shadow(0 0 13px rgba(255,110,40,.95))}}
+@media (prefers-reduced-motion:reduce){.stop .fx.eld,.oi .fx.eld,.stop.fx-eld{animation:none}}
 </style>
 <nav class="nav glass" id="nav" aria-label="Meny" hidden></nav>
 <div id="toast" hidden></div>
@@ -502,7 +516,7 @@ const S={role:null,sel:0,card:'embrix',ptab:'schema',pday:0};
 const WD_NAMES=['Måndag','Tisdag','Onsdag','Torsdag','Fredag'];
 /* Ämnen och deras ikoner (bilder/ikoner/<namn>.webp); Rast har en egen ritad ikon */
 const AMNEN={'Hemkunskap':'hemkunskap','Matte':'matte','Svenska':'svenska','Studion':'studion','Engelska':'engelska','NO':'no','SO':'so','Geografi':'so','Idrott och hälsa':'idrott','Textilslöjd':'textilslojd','Trä- och metallslöjd':'tra-och-metallslojd','Musik':'musik','Spanska':'spanska','Tyska':'tyska','Franska':'franska','Extra svenska':'extra-svenska','Modersmål':'modersmal','Lunch':'lunch','Teknik':'teknik'};
-const ikon=k=>'<img src="bilder/ikoner/'+esc(k)+'.webp?v=6" alt="" loading="lazy">';
+const ikon=k=>'<img src="bilder/ikoner/'+esc(k)+'.webp?v=7" alt="" loading="lazy">';
 const isRast=s=>s.n==='Rast';
 const icFor=s=>ikon(isRast(s)?'rast':AMNEN[s.n]||'studion');
 
@@ -608,11 +622,16 @@ function utloggad(msg){if(MODE==='elev'){PVK.elev.loggaUt();rensaElev()}MODE=LIV
  location.hash='logga-in';route();if(msg)$('loginMsg').textContent=msg}
 /* övningarna: egna sidor under lektioner/, kopplade till ämnena */
 const LEKT=[
- {k:'cato',img:'bilder/ikon-cato.webp?v=6',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
- {k:'paco',img:'bilder/ikon-paco.webp?v=6',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
- {k:'resa',img:'bilder/ikon-resa.webp?v=6',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
- {k:'matte',img:'bilder/ikon-matte.webp?v=6',n:'Räkna med duon',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-duon/'}];
+ {k:'cato',img:'bilder/ikon-cato.webp?v=7',n:'Frostle & Pip',sub:'Engelska',ic:'🐻‍❄️',url:'lektioner/frostle-och-pip/'},
+ {k:'paco',img:'bilder/ikon-paco.webp?v=7',n:'Embrix & Vindle',sub:'Svenska',ic:'🦊',url:'lektioner/embrix-och-vindle/'},
+ {k:'resa',img:'bilder/ikon-resa.webp?v=7',n:'Embrix och Frostle världen runt',sub:'Geografi',ic:'🧳',url:'lektioner/upptacksresan/'},
+ {k:'matte',img:'bilder/ikon-matte.webp?v=7',n:'Räkna med duon',sub:'Matte',ic:'➕',url:'lektioner/rakna-med-duon/'}];
 const LEKT_SUB={Engelska:'cato',Svenska:'paco',Geografi:'resa',SO:'resa',Matte:'matte'};
+/* vilka figurer som är med i övningen: Embrix = eld, Frostle = is */
+const LEKT_FIG={cato:{is:1},paco:{eld:1},resa:{eld:1,is:1},matte:{eld:1,is:1}};
+function fxFor(k){const f=k&&LEKT_FIG[k];if(!f)return {cls:'',html:''};
+ return {cls:(f.eld?' fx-eld':'')+(f.is?' fx-is':''),html:(f.eld?'<span class="fx eld" aria-hidden="true"></span>':'')+(f.is?'<span class="fx sno" aria-hidden="true"></span><span class="fx tapp" aria-hidden="true"></span>':'')}}
+function fxStop(s){const k=LEKT_SUB[s.n];return k&&typeof lektUrl==='function'&&lektUrl(k)?fxFor(k):{cls:'',html:''}}
 const L_SALT='skolleden-26',h3=s=>{let h=5381;for(const ch of s)h=(((h<<5)+h)^ch.charCodeAt(0))>>>0;return ('000'+h.toString(36)).slice(-3)};
 if(D.links&&D.links.Matte==='https://nomp.se')delete D.links.Matte;
 D.lekt=D.lekt||{};D.recv=D.recv||[];
@@ -642,7 +661,7 @@ addEventListener('pvk-andrad',()=>{try{renderOvn()}catch(e){}});
 function renderOvn(){
  const kd=window.PVK&&PVK.data(),kk=window.PVK?PVK.kod():'';
  $('ovnBox').innerHTML='<h3>Övningar</h3><div class="ovn-g">'+lektLista().map(l=>{const x=D.lekt[l.k];
-  return '<a href="'+esc(lektUrl(l.k))+'"><span class="oi" aria-hidden="true">'+(l.img?'<img src="'+l.img+'" alt="">':l.ic)+'</span><span><b>'+esc(l.n)+'</b><small>'+esc(l.sub)+(x?' · 💎 '+x.xp:'')+'</small></span></a>'}).join('')+'</div>'+
+  return '<a href="'+esc(lektUrl(l.k))+'"><span class="oi'+fxFor(l.k).cls+'" aria-hidden="true">'+fxFor(l.k).html+(l.img?'<img src="'+l.img+'" alt="">':l.ic)+'</span><span><b>'+esc(l.n)+'</b><small>'+esc(l.sub)+(x?' · 💎 '+x.xp:'')+'</small></span></a>'}).join('')+'</div>'+
   (LIVE?'':'<form class="ovn-k" id="klassForm">'+(kd?'<span>🏫 Klass: <b>'+esc(kd.namn||kk)+'</b></span><button type="button" id="klassByt">Byt klass</button>':
   '<label for="klassIn">Klasskod från din lärare</label><input id="klassIn" autocomplete="off" maxlength="14" placeholder="t.ex. K7M2QX"><button>Spara</button>')+'</form>');
  const f=$('klassForm');if(!f)return;
@@ -745,8 +764,8 @@ function renderDay(){
  if(day.away){$('awayT').textContent='Borta idag';$('awayS').textContent=day.away}
  if(S.sel>DAY.length)S.sel=now;
  $('stops').innerHTML=day.away?'':DAY.map((s,i)=>{const st=i<now?'done':i===now?'now':'';
-  const cl=['stop',st,i===S.sel?'sel':'',s.n==='Lunch'?'lunch':'',s.fav?'fav':'',hasChg(s)?'chg':'',isRast(s)?'rast':''].filter(Boolean).join(' ');
-  return '<button type="button" class="'+cl+'" data-i="'+i+'" aria-label="'+esc(s.t+' '+s.n)+'">'+(st==='now'?'<span class="now-ring"></span>':'')+ikon(isRast(s)?'rast':AMNEN[s.n]||'studion')+(st==='done'?'<span class="ck">'+IC.check+'</span>':'')+'<small><span class="tm">'+esc(s.t)+' </span>'+esc(s.n)+'</small></button>'}).join('')+
+  const fx=fxStop(s),cl=['stop',st,i===S.sel?'sel':'',s.n==='Lunch'?'lunch':'',s.fav?'fav':'',hasChg(s)?'chg':'',isRast(s)?'rast':''].filter(Boolean).join(' ')+fx.cls;
+  return '<button type="button" class="'+cl+'" data-i="'+i+'" aria-label="'+esc(s.t+' '+s.n)+'">'+(st==='now'?'<span class="now-ring"></span>':'')+fx.html+ikon(isRast(s)?'rast':AMNEN[s.n]||'studion')+(st==='done'?'<span class="ck">'+IC.check+'</span>':'')+'<small><span class="tm">'+esc(s.t)+' </span>'+esc(s.n)+'</small></button>'}).join('')+
  '<button type="button" class="stop home'+(now>=DAY.length?' done':'')+'" data-i="'+DAY.length+'" aria-label="Hem '+esc(day.home)+'">'+ikon('hem')+'<small>'+esc(day.home?day.home+' Hem':'Hem')+'</small></button>';
  place();
  $('dayCount').textContent=day.away?'Bortadag':now+' av '+DAY.length+' klara';
